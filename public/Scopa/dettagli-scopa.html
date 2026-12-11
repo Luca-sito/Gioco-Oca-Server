@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Come giocare a Scopa su Giochi Società. Distribuzione delle carte, prese, settebello, primiera e punteggio.">
+<title>Scopa - Dettagli del gioco | GIOCHI SOCIETÀ</title>
+<style>
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:#111;font-family:Arial,Helvetica,sans-serif;line-height:1.65}
+.header{background:#111;color:#fff;border-bottom:4px solid #ffd400;padding:28px 20px}
+.header-inner{width:min(1120px,calc(100% - 32px));margin:0 auto}
+.brand{display:inline-block;color:#ffd400;font-size:14px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+.header h1{margin:0;font-size:clamp(30px,5vw,48px);line-height:1.1;font-weight:900}
+.header p{margin:10px 0 0;color:#ccc;font-size:15px}
+.container{width:min(1120px,calc(100% - 32px));margin:0 auto;padding:45px 0 70px}
+.indice{background:#111;border-radius:16px;padding:24px;margin-bottom:36px;border-left:6px solid #ffd400}
+.indice h2{margin:0 0 14px;color:#ffd400;font-size:18px}
+.indice-griglia{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 24px}
+.indice a{display:block;color:#fff;text-decoration:none;padding:7px 0;font-size:14px;transition:color .2s}
+.indice a:hover{color:#ffd400}
+.sezione{margin-bottom:46px}
+.sezione h2{position:relative;margin:0 0 18px;padding-bottom:10px;font-size:27px;line-height:1.2;font-weight:900;text-transform:uppercase}
+.sezione h2::after{content:"";display:block;width:62px;height:4px;background:#ffd400;margin-top:10px}
+.sezione p{margin:0 0 16px;font-size:16px}
+.introduzione{background:#f6f6f6;border:1px solid #ddd;border-radius:16px;padding:24px;margin-bottom:28px}
+.introduzione p:last-child{margin-bottom:0}
+.due-colonne{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:center}
+.diagramma-box{background:#fff;border:1px solid #ddd;border-radius:16px;padding:18px;text-align:center}
+.diagramma-box svg{width:100%;height:auto;max-width:336px;display:block;margin:0 auto}
+.diagramma-didascalia{margin-top:10px;color:#555;font-size:13px;font-weight:700}
+.diagramma-doppio{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
+.diagramma-doppio svg{width:100%;height:auto;display:block}
+.diagramma-freccia{color:#ffd400;font-size:30px;font-weight:900}
+.regola{display:flex;align-items:flex-start;gap:16px;padding:18px 0;border-bottom:1px solid #e4e4e4}
+.regola:last-child{border-bottom:none}
+.regola-numero{flex:0 0 42px;width:42px;height:42px;border-radius:12px;background:#ffd400;color:#111;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px}
+.regola-testo{flex:1;font-size:16px}
+.box-evidenza{background:#111;color:#fff;border-radius:16px;padding:26px;border-left:6px solid #ffd400}
+.box-evidenza strong{color:#ffd400}
+.caselle-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.casella{background:#fff;border:1px solid #ddd;border-radius:14px;padding:18px;display:flex;gap:14px;align-items:flex-start;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.casella:hover{transform:translateY(-2px);border-color:#ffd400;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.casella-numero{flex:0 0 48px;width:48px;height:48px;background:#111;color:#ffd400;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900}
+.casella-testo{flex:1;font-size:15px}
+.casella-testo strong{display:block;margin-bottom:3px;color:#111}
+.priorita{counter-reset:p;list-style:none;margin:0;padding:0}
+.priorita li{counter-increment:p;position:relative;padding:15px 18px 15px 60px;border:1px solid #ddd;border-radius:12px;margin-bottom:10px;background:#fafafa}
+.priorita li::before{content:counter(p);position:absolute;left:16px;top:13px;width:30px;height:30px;border-radius:9px;background:#111;color:#ffd400;display:flex;align-items:center;justify-content:center;font-weight:900}
+.notazione{display:inline-block;background:#111;color:#ffd400;padding:3px 8px;border-radius:7px;font-weight:800;font-family:Consolas,monospace}
+.footer{background:#111;color:#aaa;text-align:center;padding:28px 20px;border-top:4px solid #ffd400;font-size:13px}
+.footer strong{color:#ffd400}
+.nota-fonti{font-size:13px;color:#666;border-top:1px solid #ddd;padding-top:16px;margin-top:22px}
+@media(max-width:760px){
+.container{padding-top:30px}
+.caselle-grid,.indice-griglia{grid-template-columns:1fr}
+.due-colonne{grid-template-columns:1fr}
+.diagramma-box svg{max-width:290px}
+.regola{gap:12px}
+.regola-numero{flex-basis:38px;width:38px;height:38px;border-radius:10px}
+.sezione h2{font-size:23px}
+.sezione p,.regola-testo{font-size:15px}
+}
+@media(max-width:480px){
+.header{padding:22px 16px}
+.container{width:min(100% - 22px,1120px)}
+.indice,.introduzione,.box-evidenza{padding:18px}
+.casella{padding:14px}
+}
+:focus-visible{outline:2px solid #9a7600;outline-offset:3px}
+.indice a:focus-visible{outline-color:#ffd400}
+.diagramma-box{margin:0}
+.esempio-carte{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
+.esempio-carte img{width:clamp(42px,15vw,74px);height:auto}
+.esempio-carte span{font-size:20px;font-weight:bold}
+.punti{margin:0;padding:0;list-style:none}
+.punti li{padding:10px 0;border-bottom:1px solid #e4e4e4}
+.azioni{margin:22px 0 0}
+.gioca{display:inline-block;background:#ffd400;border:1px solid #bba200;color:#111;font-weight:800;text-decoration:none;padding:9px 18px;border-radius:8px}
+.gioca:hover{background:#ffdf40}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.indice a,.casella{transition:none}}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="header-inner">
+    <div class="brand">GIOCHI SOCIETÀ</div>
+    <h1>SCOPA</h1>
+    <p>Regole della Scopa a due giocatori.</p>
+  </div>
+</header>
+<main class="container">
+  <nav class="indice" aria-label="Indice dei dettagli">
+    <h2>INDICE</h2>
+    <div class="indice-griglia">
+      <a href="#inizio">Obiettivo e distribuzione</a>
+      <a href="#prese">Come si prende</a>
+      <a href="#scopa">Scopa e ultima presa</a>
+      <a href="#punti">Punti e primiera</a>
+    </div>
+  </nav>
+
+  <section class="sezione" id="inizio">
+    <h2>Obiettivo e distribuzione</h2>
+    <div class="introduzione">
+      <p>Vince chi, alla fine di una smazzata, ha <strong>almeno 11 punti</strong> ed è in vantaggio. In caso di parità si gioca un’altra smazzata.</p>
+      <p>Si usano 40 carte divise in denari, coppe, spade e bastoni. L’asso vale 1, le carte dal 2 al 7 valgono il loro numero, il fante vale 8, il cavallo 9 e il re 10.</p>
+    </div>
+    <p>Il mazziere distribuisce tre carte a testa e ne scopre quattro sul tavolo. Comincia l’altro giocatore. Quando entrambi hanno finito le carte in mano, ricevono altre tre carte ciascuno, fino a esaurire il mazzo. A ogni nuova smazzata cambia il mazziere.</p>
+    <p>Puoi scegliere le tue carte regionali nella lobby o durante la partita, in <strong>Menu partita → Opzioni gioco → Mazzo di carte</strong>. Con i semi francesi, la donna vale 9 e il sette di quadri è il settebello. <a href="mazzi.html">Sfoglia i mazzi e le fonti</a>.</p>
+  </section>
+
+  <section class="sezione" id="prese">
+    <h2>Come si prende</h2>
+    <p>Al tuo turno scegli una carta della mano. Le possibilità dipendono dalle carte scoperte sul tavolo.</p>
+    <ol class="priorita">
+      <li><strong>C’è una carta dello stesso valore.</strong> Devi prenderla. Se ce ne sono più di una, scegli quale prendere.</li>
+      <li><strong>Puoi raggiungere il valore con una somma.</strong> Se manca una carta dello stesso valore, devi prendere una combinazione che dia il valore della tua carta. Scegli tu fra le combinazioni disponibili.</li>
+      <li><strong>Nessuna presa possibile.</strong> Lascia la carta scoperta sul tavolo. L’avversario potrà usarla per la sua prossima presa.</li>
+    </ol>
+    <figure class="diagramma-box" style="margin-top:20px">
+      <div class="esempio-carte" aria-hidden="true">
+        <img src="mazzi/napoletane/coppe-7.webp" alt=""><span>=</span>
+        <img src="mazzi/napoletane/bastoni-3.webp" alt=""><span>+</span><img src="mazzi/napoletane/spade-4.webp" alt="">
+      </div>
+      <figcaption class="diagramma-didascalia">Con il sette di coppe puoi prendere il tre di bastoni e il quattro di spade. Se sul tavolo c’è anche un sette, devi prendere quel sette.</figcaption>
+    </figure>
+  </section>
+
+  <section class="sezione" id="scopa">
+    <h2>Scopa e ultima presa</h2>
+    <div class="box-evidenza">Quando una presa lascia il tavolo vuoto, fai <strong>scopa</strong> e guadagni un punto. L’ultima carta giocata nella smazzata è l’unica eccezione.</div>
+    <p style="margin-top:16px">Alla fine, le carte rimaste sul tavolo vanno a chi ha effettuato l’ultima presa.</p>
+  </section>
+
+  <section class="sezione" id="punti">
+    <h2>Punti e primiera</h2>
+    <p>A fine smazzata si contano le scope e si confrontano le prese dei due giocatori.</p>
+    <ul class="punti">
+      <li><strong>Carte.</strong> Un punto a chi ha raccolto più carte.</li>
+      <li><strong>Denari.</strong> Un punto a chi ha raccolto più denari.</li>
+      <li><strong>Settebello.</strong> Un punto a chi ha preso il sette di denari.</li>
+      <li><strong>Primiera.</strong> Un punto a chi ha il totale più alto scegliendo la propria carta migliore per ogni seme. Servono tutti e quattro i semi.</li>
+      <li><strong>Scope.</strong> Ogni scopa vale un punto.</li>
+    </ul>
+    <p style="margin-top:16px">Per la primiera, il sette vale 21, il sei 18, l’asso 16, il cinque 15, il quattro 14, il tre 13, il due 12 e ogni figura 10. Se carte, denari o primiera sono pari, il relativo punto resta senza assegnazione.</p>
+    <div class="azioni"><a class="gioca" href="stanzescopa.html">Vai alle stanze di Scopa</a></div>
+  </section>
+</main>
+<footer class="footer"><strong>GIOCHI SOCIETÀ</strong> · Dettagli del gioco Scopa</footer>
+</body>
+</html>

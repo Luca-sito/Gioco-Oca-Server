@@ -1,0 +1,53 @@
+[
+  {
+    "id": "romagnole",
+    "nome": "Romagnole",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Carte_romagnole.jpg",
+    "autore": "Vittorio Nieri",
+    "licenza": "Pubblico dominio",
+    "urlLicenza": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "nota": "Scansione del 2009, ritaglio delle singole carte e conversione WebP."
+  },
+  {
+    "id": "napoletane",
+    "nome": "Napoletane",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Carte_napoletane_al_completo.jpg",
+    "autore": "Florixc",
+    "licenza": "Pubblico dominio",
+    "urlLicenza": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "nota": "Scansione del 2009, ritaglio delle singole carte, ridimensionamento e conversione WebP."
+  },
+  {
+    "id": "piacentine",
+    "nome": "Piacentine",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Carte_piacentine_al_completo.jpg",
+    "autore": "Florixc, con correzione di Sesquipedale",
+    "licenza": "Pubblico dominio",
+    "urlLicenza": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "nota": "Scansione del 2009, ritaglio delle singole carte, ridimensionamento e conversione WebP."
+  },
+  {
+    "id": "sarde",
+    "nome": "Sarde",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Carte_sarde.jpg",
+    "autore": "GattoFigaro",
+    "licenza": "CC BY-SA 4.0",
+    "urlLicenza": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "nota": "Fotografia del 2019. Le carte ritagliate, raddrizzate e convertite in WebP sono distribuite con la stessa licenza. Gli indici stampati 10, 11 e 12 corrispondono in Scopa ai valori 8, 9 e 10."
+  },
+  {
+    "id": "siciliane",
+    "nome": "Siciliane",
+    "fonte": "https://commons.wikimedia.org/wiki/Category:Sicily_deck",
+    "autore": "Matsoftware",
+    "licenza": "CC BY-SA 3.0",
+    "urlLicenza": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "nota": "Scansioni dei quattro semi. Le singole carte ritagliate, ridimensionate e convertite in WebP sono distribuite con la stessa licenza.",
+    "fonti": [
+      "https://commons.wikimedia.org/wiki/File:Carte_da_gioco_siciliane_-_denari.jpg",
+      "https://commons.wikimedia.org/wiki/File:Carte_da_gioco_siciliane_-_coppe.jpg",
+      "https://commons.wikimedia.org/wiki/File:Carte_da_gioco_siciliane_-_bastoni.jpg",
+      "https://commons.wikimedia.org/wiki/File:Carte_da_gioco_siciliane_-_spade.jpg"
+    ]
+  }
+]

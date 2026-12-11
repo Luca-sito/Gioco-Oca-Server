@@ -1,0 +1,56 @@
+[
+  {
+    "id": "bergamasche",
+    "nome": "Bergamasche",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Carte_bergamasche.jpg",
+    "autore": "Pietro Masenghini (carte), Luigi Chiesa (scansione)",
+    "licenza": "Pubblico dominio",
+    "urlLicenza": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "nota": "Ritaglio e conversione WebP della tavola. Le figure valgono 8, 9 e 10 nella Scopa."
+  },
+  {
+    "id": "bresciane",
+    "nome": "Bresciane",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Carte_bresciane_al_completo.png",
+    "autore": "Florixc",
+    "licenza": "Pubblico dominio",
+    "urlLicenza": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "nota": "Ritaglio e conversione WebP della tavola. Le figure valgono 8, 9 e 10 nella Scopa. Sono utilizzate 40 delle 52 carte del mazzo."
+  },
+  {
+    "id": "trentine",
+    "nome": "Trentine",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Trentine_pattern.png",
+    "autore": "Countakeshi",
+    "licenza": "CC BY-SA 4.0",
+    "urlLicenza": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "nota": "Ritaglio e conversione WebP della tavola. Le figure valgono 8, 9 e 10 nella Scopa. Sono utilizzate 40 delle 52 carte del mazzo."
+  },
+  {
+    "id": "trevisane",
+    "nome": "Trevisane",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Carte_trevisane.jpg",
+    "autore": "Vittorio Nieri",
+    "licenza": "Pubblico dominio",
+    "urlLicenza": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "nota": "Ritaglio e conversione WebP della tavola. Le figure valgono 8, 9 e 10 nella Scopa."
+  },
+  {
+    "id": "triestine",
+    "nome": "Triestine",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Carte_triestine.jpg",
+    "autore": "GattoFigaro",
+    "licenza": "CC BY-SA 4.0",
+    "urlLicenza": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "nota": "Ritaglio e conversione WebP della tavola. Le figure valgono 8, 9 e 10 nella Scopa."
+  },
+  {
+    "id": "primiera-bolognese",
+    "nome": "Primiera bolognese",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Carte_primiera_bolognese_al_completo.png",
+    "autore": "Florixc",
+    "licenza": "Pubblico dominio",
+    "urlLicenza": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "nota": "Ritaglio e conversione WebP della tavola. Le figure valgono 8, 9 e 10 nella Scopa."
+  }
+]

@@ -9102,8 +9102,8 @@ app.get("/api/giochi/dama/me", richiediAuth, async (req, res) => {
 
 
 
-// Stanze, partite e classifiche per Othello e Scacchi. Ogni istanza conserva i propri dati.
-function creaModuloGiocoDaTavolo(deps, { gioco, nomeGioco, coloreIniziale, tempoMinimo, tempoPredefinito, regoleScacchi }) {
+// Stanze, partite e classifiche per i giochi a due. Ogni istanza conserva i propri dati.
+function creaModuloGiocoDaTavolo(deps, { gioco, nomeGioco, coloreIniziale, tempoMinimo, tempoPredefinito, regoleScacchi, regoleScopa }) {
   const {
     WebSocket,
     socketsPerId,
@@ -9279,14 +9279,16 @@ function creaModuloGiocoDaTavolo(deps, { gioco, nomeGioco, coloreIniziale, tempo
     return risultato;
   }
 
-  function serializzaPartitaClient(partita) {
+  function serializzaPartitaClient(partita, uid = null) {
     return {
       id: partita.id,
       stanza: partita.stanza,
       fase: partita.fase,
       iniziata: partita.iniziata === true,
       turno: partita.turno || coloreIniziale,
-      tavola: partita.tavola || (regoleScacchi ? regoleScacchi.tavola(regoleScacchi.creaMotore()) : creaTavolaIniziale()),
+      ...(regoleScopa
+        ? { ...regoleScopa.vista(partita, uid), chatAttiva: partita.chatAttiva !== false }
+        : { tavola: partita.tavola || (regoleScacchi ? regoleScacchi.tavola(regoleScacchi.creaMotore()) : creaTavolaIniziale()) }),
       ...(regoleScacchi ? {
         ...regoleScacchi.serializza(partita.motoreScacchi, partita.fase === "in_corso"),
         notazione: partita.notazione || [],
@@ -9333,6 +9335,7 @@ function creaModuloGiocoDaTavolo(deps, { gioco, nomeGioco, coloreIniziale, tempo
       turno: partita.turno || coloreIniziale,
       tavola: partita.tavola || null,
       ...(regoleScacchi ? { notazione: partita.notazione || [] } : {}),
+      ...(regoleScopa ? regoleScopa.salva(partita) : {}),
       numeroMossa: Number(partita.numeroMossa || 0),
       ultimoMovimento: partita.ultimoMovimento || null,
       tempoInizioTurno: partita.tempoInizioTurno || null,
@@ -9491,7 +9494,7 @@ function creaModuloGiocoDaTavolo(deps, { gioco, nomeGioco, coloreIniziale, tempo
     }
 
     const storicoRef = db.ref(`giochi/${gioco}/storicoPartite`).push();
-    const conteggio = regoleScacchi ? null : contaDischi(partita.tavola);
+    const conteggio = regoleScacchi || regoleScopa ? null : contaDischi(partita.tavola);
     aggiornamenti[`giochi/${gioco}/storicoPartite/${storicoRef.key}`] = {
       id: storicoRef.key,
       data: Date.now(),
@@ -9502,7 +9505,15 @@ function creaModuloGiocoDaTavolo(deps, { gioco, nomeGioco, coloreIniziale, tempo
       pareggio: pareggio === true,
       ...(regoleScacchi
         ? { notazione: partita.notazione || [], motivoFine: partita.motivoFine }
-        : { dischiNero: conteggio.nero, dischiBianco: conteggio.bianco }),
+        : regoleScopa
+          ? {
+            punti: Object.fromEntries(uids.map(uid => [
+              uid, partita.motoreScopa.scores[partita.giocatori[uid].colore === "bianco" ? 0 : 1]
+            ])),
+            numeroSmazzate: partita.motoreScopa.round,
+            motivoFine: partita.motivoFine
+          }
+          : { dischiNero: conteggio.nero, dischiBianco: conteggio.bianco }),
       partecipanti: uids.map(uid => ({ uid, nome: partita.giocatori[uid]?.nome || "Giocatore" })),
       risultatiElo
     };
@@ -9518,8 +9529,8 @@ function creaModuloGiocoDaTavolo(deps, { gioco, nomeGioco, coloreIniziale, tempo
   async function inviaStatoPartita(partita) {
     const stato = serializzaPartitaClient(partita);
     spettatori.pubblica(partita, { tipo: `${gioco}_stato`, partita: stato });
-    for (const g of Object.values(partita.giocatori || {})) {
-      inviaSocket(g.socket, { tipo: `${gioco}_stato`, partita: stato });
+    for (const [uid, g] of Object.entries(partita.giocatori || {})) {
+      inviaSocket(g.socket, { tipo: `${gioco}_stato`, partita: regoleScopa ? serializzaPartitaClient(partita, uid) : stato });
     }
   }
 
@@ -9543,10 +9554,10 @@ function creaModuloGiocoDaTavolo(deps, { gioco, nomeGioco, coloreIniziale, tempo
 
     const stato = serializzaPartitaClient(partita);
     spettatori.pubblica(partita, { tipo: `${gioco}_fine`, partita: stato, vincitoreUid, motivo, pareggio });
-    for (const g of Object.values(partita.giocatori || {})) {
+    for (const [uid, g] of Object.entries(partita.giocatori || {})) {
       inviaSocket(g.socket, {
         tipo: `${gioco}_fine`,
-        partita: stato,
+        partita: regoleScopa ? serializzaPartitaClient(partita, uid) : stato,
         vincitoreUid: pareggio ? null : vincitoreUid,
         motivo: motivo || null,
         pareggio: pareggio === true,
@@ -9612,7 +9623,10 @@ function creaModuloGiocoDaTavolo(deps, { gioco, nomeGioco, coloreIniziale, tempo
       return;
     }
     // altrimenti l'avversario passa: partita.turno resta invariato
+    await continuaDalProssimoTurno(partita);
+  }
 
+  async function continuaDalProssimoTurno(partita) {
     avviaTimer(partita, false);
     try { await salvaPartita(partita); }
     catch (errore) { console.error(`${nomeGioco}: errore salvataggio mossa:`, errore.message); }
@@ -9624,11 +9638,23 @@ function creaModuloGiocoDaTavolo(deps, { gioco, nomeGioco, coloreIniziale, tempo
     const giocatore = partita.giocatori?.[uid];
     if (!giocatore || giocatore.colore !== partita.turno) return { ok: false, errore: "Non è il tuo turno." };
 
-    if (regoleScacchi) {
-      if (partita.scadenzaTurno && Date.now() >= partita.scadenzaTurno) {
-        await concludiPartita(partita, uidPerColore(partita, coloreAvversario(partita.turno)), "Tempo esaurito.", false);
-        return { ok: true };
+    if ((regoleScacchi || regoleScopa) && partita.scadenzaTurno && Date.now() >= partita.scadenzaTurno) {
+      await concludiPartita(partita, uidPerColore(partita, coloreAvversario(partita.turno)), "Tempo esaurito.", false);
+      return { ok: true };
+    }
+
+    if (regoleScopa) {
+      const risultato = regoleScopa.gioca(partita, uid, dati);
+      if (!risultato.ok) return risultato;
+      if (risultato.vincitore) {
+        await concludiPartita(partita, uidPerColore(partita, risultato.vincitore), "Traguardo di punti raggiunto.");
+      } else {
+        await continuaDalProssimoTurno(partita);
       }
+      return risultato;
+    }
+
+    if (regoleScacchi) {
       const movimento = regoleScacchi.eseguiMossa(partita.motoreScacchi, dati, uid);
       if (!movimento) return { ok: false, errore: "Mossa non consentita." };
       partita.tavola = regoleScacchi.tavola(partita.motoreScacchi);
@@ -9666,14 +9692,16 @@ function creaModuloGiocoDaTavolo(deps, { gioco, nomeGioco, coloreIniziale, tempo
 
     partita.giocatori[uidNero].colore = "nero";
     partita.giocatori[uidBianco].colore = "bianco";
-    if (regoleScacchi) {
+    partita.turno = coloreIniziale;
+    if (regoleScopa) {
+      regoleScopa.avvia(partita);
+    } else if (regoleScacchi) {
       partita.motoreScacchi = regoleScacchi.creaMotore();
       partita.notazione = [];
       partita.tavola = regoleScacchi.tavola(partita.motoreScacchi);
     } else {
       partita.tavola = creaTavolaIniziale();
     }
-    partita.turno = coloreIniziale;
     partita.fase = "in_corso";
     partita.iniziata = true;
     partita.iniziataIl = Date.now();
@@ -9753,6 +9781,14 @@ function creaModuloGiocoDaTavolo(deps, { gioco, nomeGioco, coloreIniziale, tempo
         timerTurno: null
       };
 
+      if (regoleScopa && partita.iniziata === true) {
+        try {
+          regoleScopa.ripristina(partita);
+        } catch (errore) {
+          console.error("Scopa: errore nel ripristino della partita:", id, errore.message);
+          continue;
+        }
+      }
       if (regoleScacchi && partita.iniziata === true) {
         try {
           partita.notazione = Array.isArray(dati.notazione) ? dati.notazione : [];
@@ -9769,7 +9805,7 @@ function creaModuloGiocoDaTavolo(deps, { gioco, nomeGioco, coloreIniziale, tempo
       stanzeGioco[dati.stanza].partite[id] = partita;
       ripristinate++;
 
-      if (partita.fase === "in_corso" && partita.iniziata === true && partita.tavola) {
+      if (partita.fase === "in_corso" && partita.iniziata === true && (partita.tavola || partita.motoreScopa)) {
         avviaTimer(partita, true);
       }
     }
@@ -10246,7 +10282,7 @@ function creaModuloGiocoDaTavolo(deps, { gioco, nomeGioco, coloreIniziale, tempo
         tipo: `${gioco}_stato`,
         uid,
         colore: giocatore.colore,
-        partita: serializzaPartitaClient(partita)
+        partita: serializzaPartitaClient(partita, uid)
       });
       mediaTavolo.collega(partita, uid, socket, tipoDispositivo);
       inviaConteggioStanze();
@@ -10256,7 +10292,7 @@ function creaModuloGiocoDaTavolo(deps, { gioco, nomeGioco, coloreIniziale, tempo
     if (tipo === `${gioco}_mossa`) {
       const trovato = trovaPartita(dati.partitaId);
       if (!trovato || !trovato.partita.giocatori?.[uid]) return true;
-      if (regoleScacchi && trovato.partita.giocatori[uid].socket !== socket) return true;
+      if ((regoleScacchi || regoleScopa) && trovato.partita.giocatori[uid].socket !== socket) return true;
       const risultato = await eseguiMossa(trovato.partita, uid, dati);
       if (!risultato.ok) {
         inviaSocket(socket, { tipo: `${gioco}_errore`, errore: risultato.errore || "Mossa non valida." });
@@ -10267,7 +10303,7 @@ function creaModuloGiocoDaTavolo(deps, { gioco, nomeGioco, coloreIniziale, tempo
     if (tipo === `${gioco}_chat`) {
       const trovato = trovaPartita(dati.partitaId);
       if (!trovato || !trovato.partita.giocatori?.[uid]) return true;
-      if (regoleScacchi && trovato.partita.chatAttiva === false) return true;
+      if ((regoleScacchi || regoleScopa) && trovato.partita.chatAttiva === false) return true;
       const testo = pulisciTesto(dati.messaggio, 250);
       if (!testo) return true;
 
@@ -10495,7 +10531,11 @@ const scacchi = creaModuloGiocoDaTavolo(dipendenzeGiochiDaTavolo, {
   gioco: "scacchi", nomeGioco: "Scacchi", coloreIniziale: "bianco", tempoMinimo: 15, tempoPredefinito: 60,
   regoleScacchi: require("./scacchi-server")
 });
-const giochiDaTavolo = [othello, scacchi];
+const scopa = creaModuloGiocoDaTavolo(dipendenzeGiochiDaTavolo, {
+  gioco: "scopa", nomeGioco: "Scopa", coloreIniziale: "bianco", tempoMinimo: 15, tempoPredefinito: 60,
+  regoleScopa: require("./scopa/server.cjs")(JWT_SECRET)
+});
+const giochiDaTavolo = [othello, scacchi, scopa];
 
 function partiteDelGiocatore(stanzeDelGioco, uid) {
   const partite = [];
@@ -10545,7 +10585,7 @@ wss.on("connection", (socket, request) => {
 
   let stanzaAttuale = null, nickname = null, mioAvatar = null;
   const tokenDalCookie = estraiTokenDaCookieHeader(request.headers.cookie);
-  const tokenGiocoDaQuery = [DAMA_ID_GIOCO, "othello", "scacchi"].includes(giocoRichiestoSocket)
+  const tokenGiocoDaQuery = [DAMA_ID_GIOCO, "othello", "scacchi", "scopa"].includes(giocoRichiestoSocket)
     ? damaTokenDaRequest(request)
     : null;
   const datiTokenIniziali = verificaToken(tokenDalCookie || tokenGiocoDaQuery);
