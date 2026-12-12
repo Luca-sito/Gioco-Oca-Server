@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="../videochiamata-due.css?v=layout-privacy-20261123">
   <link rel="stylesheet" href="../musica-youtube.css?v=rientro-lobby-1">
   <link rel="stylesheet" href="../spettatore.css?v=spettatori-20261123">
-  <link rel="stylesheet" href="scopa.css?v=2">
+  <link rel="stylesheet" href="scopa.css?v=3">
 </head>
 <body class="caricamento-in-corso">
 
@@ -101,22 +101,22 @@
 <main id="scena">
   <div id="mondo-ruotato">
     <section id="area-tabellone" aria-label="Tavolo di Scopa">
-      <header class="intestazione-tavolo">
-        <h2>Scopa</h2><span id="smazzata">Partita a 11 punti</span>
-        <button type="button" class="link-punteggio" id="apri-punti" hidden>Ultimi punti</button>
-      </header>
+      <div class="marchio-panno" aria-hidden="true">GIOCHI<br>SOCIETÀ</div>
+      <div id="mazzo" class="mazzo"><img src="carte/back.svg" alt=""><span id="rimaste">40</span></div>
+      <button type="button" class="link-punteggio" id="apri-punti" hidden>Ultimi punti</button>
       <section class="postazione avversario" aria-label="Avversario">
-        <div class="targhetta"><strong id="nome-altro">Avversario</strong><span id="punti-altro"></span></div>
+        <div class="targhetta"><div class="orologio"></div><strong id="nome-altro">Avversario</strong><span id="punti-altro"></span></div>
         <div id="mano-altra" class="mano-coperta"></div>
-        <div id="mazzo" class="mazzo"><img src="carte/back.svg" alt=""><span id="rimaste"></span></div>
+        <div id="prese-altro" class="pila-prese"><img src="carte/back.svg" alt=""><div><small>Prese</small><span>0</span></div></div>
       </section>
       <div id="carte-tavolo" class="carte-tavolo" role="group" aria-label="Carte sul tavolo"></div>
       <div id="ultima-giocata" class="ultima-giocata" aria-live="polite"></div>
       <section class="postazione giocatore" aria-label="Giocatore">
-        <div class="targhetta"><strong id="nome-locale">Tu</strong><span id="punti-locali"></span></div>
+        <div class="targhetta"><div class="orologio"></div><strong id="nome-locale">Tu</strong><span id="punti-locali"></span></div>
         <div id="mano-locale" class="mano-locale" role="group" aria-label="La tua mano"></div>
+        <div id="prese-locali" class="pila-prese"><img src="carte/back.svg" alt=""><div><small>Prese</small><span>0</span></div></div>
       </section>
-      <div class="azioni-tavolo"><span id="istruzione-turno" role="status">Attesa dei giocatori…</span><button id="gioca-carta" type="button" disabled>Gioca</button></div>
+      <div class="azioni-tavolo"><span id="istruzione-turno" role="status">Attesa dei giocatori…</span></div>
     </section>
   </div>
 
@@ -152,6 +152,7 @@
 
   <aside id="pannello-giocatori" aria-label="Giocatori della partita">
     <div id="riga-turno" aria-live="polite">Caricamento…</div>
+    <div id="smazzata">Partita a 11 punti</div>
     <div id="lista-giocatori"></div>
   </aside>
 
@@ -255,6 +256,7 @@
 <script src="../menu-partita.js?v=menu-partita-1"></script>
 <script src="catalogo-mazzi.js"></script>
 <script src="preferenza-mazzo.js"></script>
-<script src="scopa.js?v=2"></script>
+<script src="movimenti-carte.js?v=1"></script>
+<script src="scopa.js?v=3"></script>
 </body>
 </html>

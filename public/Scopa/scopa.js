@@ -309,8 +309,7 @@ document.addEventListener("webkitfullscreenchange", () => {
 function aggiornaLayoutTabellone() {
   const larghezza = window.visualViewport?.width || window.innerWidth;
   const altezza = window.visualViewport?.height || window.innerHeight;
-  const verticale = larghezza <= 650 && altezza > larghezza;
-  const comandiLaterali = !verticale && altezza < 490;
+  const comandiLaterali = altezza < 490 && larghezza > altezza;
   const tabletVideo = tipoDispositivoMediaLocale === "tablet" && mediaPartitaAttiva && larghezza < 900 && !comandiLaterali;
   const laterale = mediaPartitaAttiva && !clientCellulareAudioOnly && !tabletVideo && larghezza >= 600;
   const stile = document.documentElement.style;
@@ -320,17 +319,15 @@ function aggiornaLayoutTabellone() {
   mondo.style.width = larghezza + "px";
   mondo.style.height = altezza + "px";
   const video = Math.min(148, Math.round(altezza * .15));
-  const sopra = tabletVideo ? video + 68 : comandiLaterali ? 10 : 64;
-  const sotto = comandiLaterali ? 10 : 64;
+  const sopra = tabletVideo ? video + 68 : 6;
+  const sotto = 6;
   mondo.style.top = "calc(50% + " + ((sopra - sotto) / 2) + "px)";
-  const spazioUI = comandiLaterali ? 140 : verticale ? 12 : 32;
-  const naturale = Math.min(950, larghezza - spazioUI, Math.max(270, (altezza - sopra - sotto) * 1.65));
+  const naturale = Math.min(larghezza - 12, Math.max(270, altezza * 1.85));
   const ampiezza = window.VideochiamataDue.dimensiona(larghezza, naturale, laterale);
   area.style.width = ampiezza + "px";
-  area.style.height = "min(690px, calc(" + (altezza - sopra - sotto) + "px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))";
+  area.style.height = "calc(" + (altezza - sopra - sotto) + "px - env(safe-area-inset-top) - env(safe-area-inset-bottom))";
   stile.setProperty("--othello-larghezza-video", Math.round(video * 4 / 3) + "px");
   document.body.classList.toggle("othello-video-sopra", tabletVideo);
-  document.body.classList.toggle("modalita-desktop", larghezza - ampiezza >= 570 && tipoDispositivoMediaLocale === "computer");
 }
 let timerDebounceResize = null;
 function gestisciResize() {
@@ -1378,6 +1375,7 @@ function chiudiPresentazioneSfida() {
     overlay.classList.remove("aperto");
     overlay.setAttribute("aria-hidden", "true");
   }
+  if (stato.fase === "in_corso" && stato.numeroMossa === 0) window.MovimentiScopa.dopo(null, null, stato);
 }
 
 document.getElementById("btn-entra-partita")?.addEventListener("click", () => chiudiPresentazioneSfida(false));
@@ -1491,37 +1489,148 @@ function cartaVisibile(carta, zona, selezionata, abilitata) {
   bottone.append(img);
   return bottone;
 }
-function scegliCarta(evento) {
-  const bottone = evento.target.closest("button[data-carta]");
-  if (!bottone || bottone.disabled || !mioTurno()) return;
-  const carta = bottone.dataset.carta;
-  if (bottone.dataset.zona === "mano") {
-    cartaScelta = cartaScelta === carta ? null : carta;
-    const prese = stato.scopa.legalMoves[cartaScelta] || [];
-    cartePrese = prese.length === 1 ? [...prese[0]] : [];
-  } else {
-    cartePrese = cartePrese.includes(carta) ? cartePrese.filter(c => c !== carta) : [...cartePrese, carta];
+function scegliDallaMano(carta, daTastiera = false, bersaglio = null) {
+  if (!mioTurno() || !stato.scopa.hand.includes(carta)) return;
+  const gruppi = stato.scopa.legalMoves[carta] || [];
+  if (gruppi.length < 2) {
+    giocaCarta(carta, gruppi[0] || []);
+    return;
+  }
+  const annulla = cartaScelta === carta && !bersaglio;
+  cartaScelta = annulla ? null : carta;
+  cartePrese = [];
+  if (bersaglio && gruppi.some(gruppo => gruppo.includes(bersaglio))) {
+    scegliDalTavolo(bersaglio);
+    return;
   }
   renderTavolo();
-  const nuovo = el(bottone.dataset.zona === "mano" ? "mano-locale" : "carte-tavolo").querySelector('[data-carta="' + carta + '"]');
-  nuovo?.focus({ preventScroll: true });
+  if (daTastiera) {
+    const prossimo = annulla ? el("mano-locale").querySelector('[data-carta="' + carta + '"]') :
+      el("carte-tavolo").querySelector("button:enabled");
+    prossimo?.focus({preventScroll:true});
+  }
 }
-el("mano-locale").addEventListener("click", scegliCarta);
-el("carte-tavolo").addEventListener("click", scegliCarta);
+function scegliDalTavolo(carta, daTastiera = false) {
+  if (!mioTurno() || !cartaScelta) return;
+  const gruppo = cartePrese.includes(carta) ? cartePrese.filter(c => c !== carta) : [...cartePrese, carta];
+  const prese = stato.scopa.legalMoves[cartaScelta];
+  if (!prese.some(presa => gruppo.every(c => presa.includes(c)))) return;
+  if (prese.some(presa => stessaPresa(presa, gruppo))) {
+    giocaCarta(cartaScelta, gruppo);
+    return;
+  }
+  cartePrese = gruppo;
+  renderTavolo();
+  if (daTastiera) el("carte-tavolo").querySelector("button:enabled:not(.scelta)")?.focus({preventScroll:true});
+}
+el("mano-locale").addEventListener("click", evento => {
+  const bottone = evento.target.closest("button[data-carta]");
+  if (bottone && !bottone.disabled) scegliDallaMano(bottone.dataset.carta, evento.detail === 0);
+});
+el("carte-tavolo").addEventListener("click", evento => {
+  const bottone = evento.target.closest("button[data-carta]");
+  if (bottone && !bottone.disabled) scegliDalTavolo(bottone.dataset.carta, evento.detail === 0);
+});
+el("area-tabellone").addEventListener("keydown", evento => {
+  if (evento.key !== "Escape" || !mioTurno() || !cartaScelta) return;
+  const carta = cartaScelta;
+  azzeraScelta();
+  renderTavolo();
+  el("mano-locale").querySelector('[data-carta="' + carta + '"]')?.focus({preventScroll:true});
+});
+
+function abilitaTrascinamento() {
+  const mano = el("mano-locale");
+  const tavolo = el("carte-tavolo");
+  let gesto = null;
+  let ignoraClick = false;
+  function termina() {
+    if (!gesto) return;
+    const { carta, copia, puntatore } = gesto;
+    gesto = null;
+    copia?.remove();
+    carta.classList.remove("trascinata");
+    tavolo.classList.remove("destinazione");
+    for (const evidenziata of tavolo.querySelectorAll(".suggerita")) evidenziata.classList.remove("suggerita");
+    if (mano.hasPointerCapture(puntatore)) mano.releasePointerCapture(puntatore);
+  }
+  mano.addEventListener("pointerdown", evento => {
+    const carta = evento.target.closest("button:enabled[data-carta]");
+    if (!carta || !evento.isPrimary || evento.button !== 0 || !mioTurno()) return;
+    termina();
+    gesto = { carta, puntatore:evento.pointerId, x:evento.clientX, y:evento.clientY, copia:null };
+  });
+  window.addEventListener("pointermove", evento => {
+    if (!gesto || evento.pointerId !== gesto.puntatore) return;
+    if (!gesto.carta.isConnected || !mioTurno()) return termina();
+    if (!gesto.copia) {
+      if (Math.hypot(evento.clientX - gesto.x, evento.clientY - gesto.y) < 8) return;
+      const rect = gesto.carta.getBoundingClientRect();
+      gesto.offsetX = gesto.x - rect.left;
+      gesto.offsetY = gesto.y - rect.top;
+      const copia = gesto.carta.querySelector("img").cloneNode();
+      copia.className = "carta-in-volo";
+      copia.setAttribute("aria-hidden", "true");
+      copia.style.width = rect.width + "px";
+      copia.style.height = rect.height + "px";
+      document.body.append(copia);
+      gesto.copia = copia;
+      gesto.carta.classList.add("trascinata");
+      tavolo.classList.add("destinazione");
+      const gruppi = stato.scopa.legalMoves[gesto.carta.dataset.carta] || [];
+      for (const sulTavolo of tavolo.querySelectorAll("[data-carta]")) {
+        sulTavolo.classList.toggle("suggerita", gruppi.some(gruppo => gruppo.includes(sulTavolo.dataset.carta)));
+      }
+      mano.setPointerCapture(evento.pointerId);
+    }
+    gesto.copia.style.left = (evento.clientX - gesto.offsetX) + "px";
+    gesto.copia.style.top = (evento.clientY - gesto.offsetY) + "px";
+  });
+  window.addEventListener("pointerup", evento => {
+    if (!gesto || evento.pointerId !== gesto.puntatore) return;
+    const trascinata = Boolean(gesto.copia);
+    const carta = gesto.carta.dataset.carta;
+    termina();
+    if (!trascinata) return;
+    ignoraClick = true;
+    setTimeout(() => { ignoraClick = false; }, 0);
+    const sotto = document.elementFromPoint(evento.clientX, evento.clientY);
+    if (sotto && tavolo.contains(sotto)) scegliDallaMano(carta, false, sotto.closest("[data-carta]")?.dataset.carta);
+  });
+  window.addEventListener("pointercancel", evento => {
+    if (gesto?.puntatore === evento.pointerId) termina();
+  });
+  window.addEventListener("blur", termina);
+  mano.addEventListener("lostpointercapture", evento => {
+    if (gesto?.puntatore === evento.pointerId && evento.target === mano) termina();
+  });
+  mano.addEventListener("click", evento => {
+    if (ignoraClick && evento.detail !== 0) evento.stopImmediatePropagation();
+  }, true);
+}
+abilitaTrascinamento();
 
 function renderTavolo() {
   const s = stato.scopa;
   if (!s) return;
   const posto = s.seat === 1 ? 1 : 0;
   const altro = 1 - posto;
-  el("nome-locale").textContent = spettatore ? nomePosto(posto) : "Tu";
+  el("nome-locale").textContent = nomePosto(posto);
   el("nome-altro").textContent = nomePosto(altro);
   for (const [indice, id] of [[posto,"punti-locali"],[altro,"punti-altro"]]) {
     const scope = s.sweeps[indice];
     el(id).textContent = s.scores[indice] + " pt · " + scope + (scope === 1 ? " scopa" : " scope");
+    const attivo = stato.fase === "in_corso" && s.phase === "playing" && s.turn === indice;
+    el(id).closest(".postazione").classList.toggle("di-mano", attivo);
+    el(id).closest(".postazione").querySelector(".orologio").textContent = nomePosto(indice).slice(0, 1).toUpperCase();
+    const pila = el(indice === posto ? "prese-locali" : "prese-altro");
+    const numero = s.capturedCounts[indice];
+    pila.querySelector("span").textContent = String(numero);
+    pila.classList.toggle("vuota", numero === 0);
+    pila.setAttribute("aria-label", numero + " carte prese da " + nomePosto(indice));
   }
   el("smazzata").textContent = "Smazzata " + s.round + " · a " + s.target + " punti";
-  el("rimaste").textContent = String(s.deckCount);
+  el("rimaste").textContent = s.deckCount ? String(s.deckCount) : "";
   el("mazzo").setAttribute("aria-label", s.deckCount + " carte nel mazzo");
   const mani = el("mano-altra");
   mani.setAttribute("aria-label", s.handCounts[altro] + " carte coperte");
@@ -1542,22 +1651,30 @@ function renderTavolo() {
   const ultima = s.lastMove;
   el("ultima-giocata").textContent = ultima ? nomePosto(ultima.seat) + (ultima.scopa ? " fa scopa con " : " gioca ") + nomeCarta(ultima.card) +
     (ultima.captured.length && !ultima.scopa ? " e prende " + ultima.captured.map(nomeCarta).join(", ") : "") : "";
-  const azione = el("gioca-carta");
-  const valida = Boolean(cartaScelta && (!opzioni.length || opzioni.some(gruppo => stessaPresa(gruppo,cartePrese))));
-  azione.disabled = !turno || !valida;
-  azione.hidden = Boolean(spettatore);
-  azione.textContent = opzioni.length ? "Conferma presa" : "Cala carta";
   let messaggio = s.turn === 0 || s.turn === 1 ? "Turno di " + nomePosto(s.turn) : "Smazzata conclusa";
-  if (turno) messaggio = !cartaScelta ? "Scegli una carta dalla tua mano." : !valida ? "Seleziona le carte da prendere." : opzioni.length ? "Presa selezionata." : "Lascia la carta sul tavolo.";
+  if (turno) {
+    if (!cartaScelta) messaggio = "Gioca una carta con un tocco o trascinala sul tavolo.";
+    else if (!cartePrese.length) messaggio = "Più prese possibili. Tocca le carte che vuoi raccogliere.";
+    else {
+      const somma = cartePrese.reduce((totale, carta) => totale + Number(carta.split("-")[1]), 0);
+      messaggio = "Presa " + somma + " su " + cartaScelta.split("-")[1] + " · Tocca la prossima carta.";
+    }
+  }
   if (mossaInAttesa) messaggio = "Giocata inviata…";
   el("istruzione-turno").textContent = messaggio;
+  el("istruzione-turno").parentElement.classList.toggle("scegli-presa", Boolean(turno && cartaScelta));
+  aggiornaCountdownTurno();
   const haRisultati = Boolean(s.roundResult || stato.ultimaSmazzata);
   el("apri-punti").hidden = !haRisultati;
   el("punti-finali").hidden = !haRisultati;
 }
-function giocaCarta() {
-  if (!mioTurno() || !cartaScelta || el("gioca-carta").disabled) return;
-  if (!inviaSocket({ tipo:"scopa_mossa", partitaId, numeroMossa:stato.numeroMossa, card:cartaScelta, capture:cartePrese })) return;
+function giocaCarta(carta, presa) {
+  if (!mioTurno() || !stato.scopa.hand.includes(carta)) return;
+  const opzioni = stato.scopa.legalMoves[carta] || [];
+  if (opzioni.length ? !opzioni.some(opzione => stessaPresa(opzione, presa)) : presa.length > 0) return;
+  if (!inviaSocket({ tipo:"scopa_mossa", partitaId, numeroMossa:stato.numeroMossa, card:carta, capture:presa })) return;
+  cartaScelta = carta;
+  cartePrese = presa;
   mossaInAttesa = true;
   timerMossaInAttesa = setTimeout(() => {
     // Una nuova istantanea conferma la giocata anche se la risposta è andata persa.
@@ -1565,7 +1682,6 @@ function giocaCarta() {
   }, 3500);
   renderTavolo();
 }
-el("gioca-carta").addEventListener("click",giocaCarta);
 function apriRiepilogo() {
   const risultati = stato.scopa?.roundResult || stato.ultimaSmazzata;
   if (!risultati) return;
@@ -1691,8 +1807,10 @@ function applicaStato(partita) {
   if (!attesaSnapshot && partita.numeroMossa < stato.numeroMossa) return;
   const precedente = stato;
   const mossaNuova = partita.numeroMossa > precedente.numeroMossa;
-  const nuovaDistribuzione = partita.scopa && (partita.scopa.round !== precedente.scopa?.round ||
-    partita.scopa.deckCount < precedente.scopa?.deckCount);
+  const primoAvvio = !precedente.scopa && partita.numeroMossa === 0;
+  const passoSingolo = !attesaSnapshot && partita.numeroMossa === precedente.numeroMossa + 1;
+  const geometria = (primoAvvio || passoSingolo || (precedente.fase !== "in_corso" && partita.fase === "in_corso" && partita.numeroMossa === 0))
+    ? window.MovimentiScopa.prima() : null;
   if (attesaSnapshot || mossaNuova || partita.fase !== "in_corso") azzeraScelta();
   attesaSnapshot = false;
   mossaInAttesa = false;
@@ -1701,9 +1819,7 @@ function applicaStato(partita) {
   sincronizzaIdentitaDaPartita(stato);
   if (!spettatore) aggiornaNomiPartecipanti({giocatori:giocatoriStato()});
   render();
-  if (nuovaDistribuzione && !spettatore) {
-    for (const carta of el("mano-locale").children) carta.classList.add("distribuita");
-  }
+  if (geometria) window.MovimentiScopa.dopo(geometria, precedente, stato);
   if (mossaNuova && stato.fase === "in_corso") {
     if (stato.scopa?.lastMove?.scopa) mostraMessaggioGiocoGrande("Scopa!", {dettaglio:nomePosto(stato.scopa.lastMove.seat), durata:1050});
     if (stato.scopa?.round !== precedente.scopa?.round && precedente.scopa) mostraNotificaGioco("Nuova smazzata. I punti sono disponibili in «Ultimi punti».");
@@ -1716,15 +1832,21 @@ function applicaStato(partita) {
 }
 function aggiornaCountdownTurno() {
   const el = document.getElementById("countdown-turno");
-  if (!el) return;
   if (!stato.scadenzaTurno || stato.fase !== "in_corso") {
-    el.textContent = "⏱ --s";
+    if (el) el.textContent = "⏱ --s";
     return;
   }
 
   const secondi = Math.max(0, Math.ceil((Number(stato.scadenzaTurno) - Date.now()) / 1000));
-  el.textContent = "⏱ " + secondi + "s";
-  el.classList.toggle("countdown-scaduto", secondi <= 5);
+  const orologio = document.querySelector(".postazione.di-mano .orologio");
+  if (orologio) {
+    orologio.textContent = String(secondi);
+    orologio.style.setProperty("--residuo", Math.min(100, secondi * 100000 / (stato.durataTurnoMs || 60000)) + "%");
+  }
+  if (el) {
+    el.textContent = "⏱ " + secondi + "s";
+    el.classList.toggle("countdown-scaduto", secondi <= 5);
+  }
 
   const chiave = stato.numeroMossa + ":" + stato.turno;
   if (secondi <= 10 && secondi > 0 && avvisoTempoChiave !== chiave && stato.turno === coloreUtenteDaPartita(stato)) {
