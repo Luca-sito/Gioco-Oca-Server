@@ -2,11 +2,11 @@
   {
     "id": "milanesi",
     "nome": "Milanesi",
-    "fonte": "https://commons.wikimedia.org/wiki/File:Cards_Milan.jpg",
-    "autore": "Goemon",
-    "licenza": "Pubblico dominio",
-    "urlLicenza": "https://creativecommons.org/publicdomain/mark/1.0/",
-    "nota": "Ritaglio e conversione WebP della tavola. Il sette di quadri è il settebello. La scansione di origine ha risoluzione ridotta.",
+    "fonte": "https://github.com/GiulianoSpaghetti/wxBriscola/releases/download/0.5.2/wxbriscola-mazzi-hd-lombardo_0.5.2-franca_all.deb",
+    "autore": "Modiano (carte), Giulio Sorrentino (pacchetto wxBriscola 0.5.2)",
+    "licenza": "GPL-3.0 o successiva",
+    "urlLicenza": "mazzi/GPL-3.0.txt",
+    "nota": "Scansioni del mazzo tradizionale dalla raccolta Carte di De Agostini. Conversione senza perdita in WebP del 12 dicembre 2026. Il sette di quadri è il settebello.",
     "tipo": "francese"
   }
 ]

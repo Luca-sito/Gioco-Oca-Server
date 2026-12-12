@@ -2,14 +2,17 @@
   "use strict";
 
   const retro = "carte/back.svg";
+  const posa = 250;
+  const evidenzaPresa = 800;
+  const raccolta = 360;
   const area = document.getElementById("area-tabellone");
   const inCorso = new Set();
-  const timerMazzo = new Set();
+  const timerAttivi = new Set();
   let conteggioFinale = null;
-  const riduci = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   function attivi() {
-    return document.body.classList.contains("animazioni-carte") && !riduci.matches &&
+    // La classe riflette l'opzione di gioco, con la preferenza di sistema come valore iniziale.
+    return document.body.classList.contains("animazioni-carte") &&
       !document.hidden && typeof Element.prototype.animate === "function";
   }
 
@@ -17,10 +20,19 @@
     document.getElementById("rimaste").textContent = numero ? String(numero) : "";
   }
 
+  function programma(ritardo, azione) {
+    const timer = setTimeout(() => {
+      timerAttivi.delete(timer);
+      azione();
+    }, ritardo);
+    timerAttivi.add(timer);
+  }
+
   function ferma() {
     for (const animazione of inCorso) animazione.cancel();
-    for (const timer of timerMazzo) clearTimeout(timer);
-    timerMazzo.clear();
+    inCorso.clear();
+    for (const timer of timerAttivi) clearTimeout(timer);
+    timerAttivi.clear();
     if (conteggioFinale !== null) {
       mostraConteggio(conteggioFinale);
       conteggioFinale = null;
@@ -83,25 +95,33 @@
     };
   }
 
-  function fotogramma(posizione) {
-    return {
-      left: posizione.x + "px", top: posizione.y + "px", width: posizione.w + "px", height: posizione.h + "px",
-      transform: "translate(-50%, -50%) rotate(" + posizione.angolo + "deg)",
-      visibility: "visible", easing: "ease-in-out"
-    };
-  }
-
-  function vola(src, fotogrammi, durata, ritardo = 0) {
+  function vola(src, percorso, durata, ritardo = 0, evidenzia = false) {
     if (!src) return;
     const img = document.createElement("img");
     img.src = src;
     img.alt = "";
     img.setAttribute("aria-hidden", "true");
     img.className = "scopa-carta-in-volo";
-    img.style.cssText = "position:absolute;pointer-events:none;z-index:1;object-fit:contain;border-radius:6%;margin:0;max-width:none;max-height:none;visibility:hidden;";
+    img.style.cssText = "position:absolute;pointer-events:none;z-index:1;object-fit:contain;border-radius:6%;margin:0;max-width:none;max-height:none;opacity:0;";
     if (src === retro) img.style.filter = "grayscale(1) contrast(1.13)";
+    // Fissa il formato più grande per evitare di ridimensionare e ridisegnare l'immagine a ogni frame.
+    const base = percorso.reduce((prima, seconda) => prima.h >= seconda.h ? prima : seconda);
+    img.style.width = base.w + "px";
+    img.style.height = base.h + "px";
+    img.style.left = -base.w / 2 + "px";
+    img.style.top = -base.h / 2 + "px";
+    const fotogrammi = percorso.map(p => ({
+      offset: p.offset,
+      transform: `translate3d(${p.x}px, ${p.y}px, 0) rotate(${p.angolo}deg) scale(${p.w / base.w}, ${p.h / base.h})`,
+      opacity: 1,
+      easing: "ease-in-out"
+    }));
     area.append(img);
     anima(img, fotogrammi, {duration: durata, delay: ritardo}, () => img.remove());
+    if (evidenzia) {
+      const alone = {boxShadow:"0 0 0 2px #c12450, 0 0 13px 3px #ab134aa8"};
+      anima(img, [alone, alone], {duration: evidenzaPresa, delay: posa});
+    }
   }
 
   function nascondiFino(elemento, durata) {
@@ -125,14 +145,13 @@
     mostraConteggio(iniziale);
     carte.forEach((carta, indice) => {
       const partenza = ritardo + indice * 190;
-      const timer = setTimeout(() => {
-        timerMazzo.delete(timer);
+      programma(partenza, () => {
         mostraConteggio(iniziale - indice - 1);
-        if (!timerMazzo.size) conteggioFinale = null;
-      }, partenza);
-      timerMazzo.add(timer);
+        if (indice === carte.length - 1) conteggioFinale = null;
+        window.suonaCarta?.("distribuzione");
+      });
       nascondiFino(carta.elemento, partenza + 280);
-      vola(retro, [fotogramma(vista.mazzo), fotogramma(carta.posizione)], 280, partenza);
+      vola(retro, [vista.mazzo, carta.posizione], 280, partenza);
     });
   }
 
@@ -154,6 +173,16 @@
     };
   }
 
+  function riposiziona(vecchia, nuova, ritardo = 0) {
+    if (!nuova) return;
+    const da = vecchia.posizione;
+    const a = nuova.posizione;
+    anima(nuova.elemento, [
+      {translate: `${da.x - a.x}px ${da.y - a.y}px`, rotate: da.angolo + "deg", scale: String(da.h / a.h)},
+      {translate:"0px 0px", rotate: a.angolo + "deg", scale: "1"}
+    ], {delay: ritardo, duration: posa, fill:"backwards", easing:"ease-out"});
+  }
+
   function gioca(vecchia, nuova, attuale, nuovaSmazzata) {
     const stato = attuale.scopa;
     const mossa = stato.lastMove || attuale.ultimoMovimento;
@@ -162,53 +191,49 @@
     const mano = locale ? vecchia.locale : vecchia.altro;
     const origine = mano.find(c => c.id === mossa.card) || mano[mano.length - 1];
     if (!origine || !nuova.centro) return 0;
-    const sulTavolo = nuova.tavolo.find(c => c.id === mossa.card);
+    const sulTavolo = !nuovaSmazzata && nuova.tavolo.find(c => c.id === mossa.card);
     const immaginePubblica = origine.id ? origine.src :
       (sulTavolo?.src || window.immagineCarta(mossa.card));
     const catturate = vecchia.tavolo.filter(c => mossa.captured.includes(c.id));
+    const presa = catturate.length > 0;
     const pila = destinazioneMano(vecchia, locale);
-    const bersaglio = catturate.length
-      ? posizionePresa(vecchia.tavolo, origine.posizione, nuova.centro, locale)
-      : sulTavolo?.posizione || {...origine.posizione, x: nuova.centro.x, y: nuova.centro.y};
     const risultato = nuovaSmazzata ? attuale.ultimaSmazzata : stato.roundResult;
     const ultimaPila = destinazioneMano(vecchia, risultato?.lastCapture === (stato.seat === 1 ? 1 : 0));
     const avanzi = risultato?.leftovers || [];
-    const arrivo = catturate.length ? pila : avanzi.includes(mossa.card) ? ultimaPila : null;
-    const posa = 250;
-    const attesa = posa + (arrivo ? 800 : 0);
-    const durata = attesa + (arrivo || avanzi.length ? 360 : 0);
-    const alone = "0 0 0 2px #c12450, 0 0 13px 3px #ab134aa8";
-    const posata = fotogramma(bersaglio);
-    const percorso = [fotogramma(origine.posizione), {...posata, offset: posa / durata}];
-    if (arrivo) {
-      percorso[1].boxShadow = alone;
-      percorso.push({...posata, offset: attesa / durata, boxShadow: alone}, {...fotogramma(arrivo), boxShadow:"none"});
-    }
-    vola(immaginePubblica, percorso, durata);
-    if (sulTavolo && !nuovaSmazzata) nascondiFino(sulTavolo.elemento, posa);
+    const ultimoScarto = avanzi.includes(mossa.card);
+    const bersaglio = (presa || ultimoScarto) && vecchia.tavolo.length
+      ? posizionePresa(vecchia.tavolo, origine.posizione, nuova.centro, locale)
+      : sulTavolo?.posizione || {...origine.posizione, x: nuova.centro.x, y: nuova.centro.y};
+    const inizioPresa = posa + evidenzaPresa;
+    const finePresa = inizioPresa + raccolta;
+    // Gli scarti finali spettano a chi ha preso per ultimo e si raccolgono a parte, senza alone.
+    const inizioAvanzi = (presa ? finePresa : posa) + 200;
+    const fineAvanzi = inizioAvanzi + raccolta;
+    if (presa) programma(inizioPresa, () => window.suonaCarta?.("raccolta"));
+    if (avanzi.length) programma(inizioAvanzi, () => window.suonaCarta?.("raccolta"));
+    const durata = presa ? finePresa : ultimoScarto ? fineAvanzi : posa;
+    const percorso = [origine.posizione, {...bersaglio, offset: posa / durata}];
+    if (presa) percorso.push({...bersaglio, offset: inizioPresa / durata}, pila);
+    if (ultimoScarto) percorso.push({...bersaglio, offset: inizioAvanzi / durata}, ultimaPila);
+    vola(immaginePubblica, percorso, durata, 0, presa);
+    const nuovaMano = locale ? nuova.locale : nuova.altro;
+    mano.filter(carta => carta !== origine).forEach((carta, indice) => riposiziona(carta, nuovaMano[indice]));
+    if (sulTavolo) nascondiFino(sulTavolo.elemento, posa);
     for (const carta of vecchia.tavolo) {
-      if (catturate.includes(carta) || avanzi.includes(carta.id)) {
-        const raccolta = catturate.includes(carta);
-        const iniziale = fotogramma(carta.posizione);
-        const evidenziata = {...iniziale, boxShadow: raccolta ? alone : "none"};
+      const inclusa = catturate.includes(carta);
+      if (inclusa || avanzi.includes(carta.id)) {
+        const fine = inclusa ? finePresa : fineAvanzi;
         vola(carta.src, [
-          {...iniziale, boxShadow:"none"},
-          {...evidenziata, offset: posa / durata},
-          {...evidenziata, offset: attesa / durata},
-          {...fotogramma(raccolta ? pila : ultimaPila), boxShadow:"none"}
-        ], durata);
+          carta.posizione,
+          {...carta.posizione, offset: (fine - raccolta) / fine},
+          inclusa ? pila : ultimaPila
+        ], fine, 0, inclusa);
       } else {
         const rimasta = nuova.tavolo.find(restante => restante.id === carta.id);
-        if (!rimasta) continue;
-        const dx = carta.posizione.x - rimasta.posizione.x;
-        const dy = carta.posizione.y - rimasta.posizione.y;
-        anima(rimasta.elemento, [
-          {translate: dx + "px " + dy + "px", rotate: carta.posizione.angolo + "deg"},
-          {translate:"0px 0px", rotate: rimasta.posizione.angolo + "deg"}
-        ], {delay: catturate.length ? attesa : 0, duration: posa, fill:"backwards", easing:"ease-out"});
+        riposiziona(carta, rimasta, presa ? inizioPresa : 0);
       }
     }
-    return durata;
+    return avanzi.length ? fineAvanzi : durata;
   }
 
   function dopo(vecchia, precedente, attuale) {
@@ -227,13 +252,13 @@
     if (stato.phase === "playing" && (nuovaSmazzata || stato.deckCount < precedente.scopa.deckCount)) {
       distribuisci(nuova, stato, nuovaSmazzata, ritardo);
     }
+    return ritardo;
   }
 
   window.addEventListener("resize", ferma);
   document.addEventListener("click", evento => {
-    if (evento.target.closest("#mano-locale .carta:enabled, #btn-animazioni-scopa, #mazzo-regionale")) ferma();
+    if (evento.target.closest("#mano-locale .carta:enabled")) ferma();
   }, true);
-  riduci.addEventListener("change", ferma);
   document.addEventListener("visibilitychange", ferma);
-  window.MovimentiScopa = {prima, dopo};
+  window.MovimentiScopa = {prima, dopo, ferma, inCorso: () => inCorso.size > 0};
 })();

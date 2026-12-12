@@ -1,13 +1,6 @@
-#scena {
-  background:
-    repeating-linear-gradient(42deg, transparent 0 2px, #ffffff08 2px 3px),
-    repeating-linear-gradient(-42deg, transparent 0 2px, #040d1a14 2px 3px),
-    radial-gradient(ellipse at 50% 46%, #47799c 0%, #295373 48%, #102a40 100%);
-  box-shadow:inset 0 0 32px #020e1e90;
-}
 #area-tabellone, body.client-tablet #area-tabellone {
-  --carta:min(18vh, 17vw, 182px);
-  --mano:min(20vh, 26vw, 208px);
+  --carta:min(20vh, 19vw, 212px);
+  --mano:min(22vh, 35vw, 234px);
   --etichetta:clamp(34px,5.7vh,54px);
   aspect-ratio:auto;
   color:white;
@@ -15,15 +8,12 @@
   user-select:none;
   isolation:isolate;
 }
-.marchio-panno {
-  position:absolute; left:50%; top:45%; transform:translate(-50%,-50%);
-  z-index:-1; color:#e4f6ff18; font:bold clamp(36px,8vmin,87px)/.87 system-ui,sans-serif;
-  letter-spacing:-.07em; text-align:center; pointer-events:none;
+#giocatori-wrapper { top:calc(14px + env(safe-area-inset-top)); bottom:auto; }
+@media (min-width:1000px) and (pointer:fine) {
+  #btn-giocatori, #btn-menu, #btn-chat { width:60px; height:60px; }
 }
-#giocatori-wrapper { top:calc(10px + env(safe-area-inset-top)); bottom:auto; left:calc(10px + env(safe-area-inset-left)); }
-#pannello-giocatori.aperto { top:calc(58px + env(safe-area-inset-top)); max-height:calc(var(--altezza-reale,100vh) - 74px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); overflow-y:auto; }
+#pannello-giocatori.aperto { top:calc(82px + env(safe-area-inset-top)); max-height:calc(var(--altezza-reale,100vh) - 96px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); overflow-y:auto; }
 body:not(.modalita-desktop) #pannello-giocatori:not(.aperto) { visibility:hidden; pointer-events:none; }
-#giocatori-wrapper #btn-giocatori, #menu-wrapper #btn-menu { background:#ffc34a; border:2px solid #ffdb82; width:42px; height:42px; }
 #smazzata { color:#ffdf91; font-size:12px; }
 .link-punteggio { position:absolute; right:3%; top:17%; z-index:2; padding:7px; color:white; background:#0b1c2bd9; border:1px solid #ffffff50; border-radius:8px; cursor:pointer; }
 .mazzo { position:absolute; left:12%; top:20%; transform:translate(-50%,-50%); display:grid; place-items:center; pointer-events:none; }
@@ -76,7 +66,7 @@ button.carta:disabled { opacity:1; }
 .carta:focus-visible { outline:3px solid white; outline-offset:4px; }
 .carta.trascinata { opacity:.32; }
 #carte-tavolo.destinazione { background-color:#d6eaff09; border-radius:20px; }
-.carta-in-volo { position:fixed; z-index:90; pointer-events:none; opacity:.93; object-fit:fill; border-radius:6%; box-shadow:0 7px 17px #06281d77; }
+.carta-in-volo { position:fixed; top:0; left:0; z-index:90; pointer-events:none; opacity:.93; object-fit:contain; border-radius:6%; box-shadow:0 7px 17px #06281d77; }
 .mano-locale .carta.scelta,.mano-locale .carta:focus-visible { transform:translateY(-8%); z-index:1; }
 @media (hover:hover) {
   .mano-locale .carta:enabled:hover { transform:translateY(-8%); z-index:1; box-shadow:0 0 0 2px #cf344e,0 0 13px #fa2457; }
@@ -85,6 +75,7 @@ button.carta:disabled { opacity:1; }
 .azioni-tavolo.scegli-presa { position:absolute; z-index:2; bottom:27%; left:50%; transform:translateX(-50%); background:#101a29e8; color:white; padding:5px 12px; border-radius:14px; width:max-content; max-width:92%; text-align:center; pointer-events:none; font-size:clamp(11px,1.7vh,15px); }
 body.animazioni-carte .carta { transition:box-shadow .14s,transform .15s; }
 @media (max-width:620px) {
+  #giocatori-wrapper { top:calc(10px + env(safe-area-inset-top)); }
   .mazzo { left:15%; top:18%; }
   .mazzo img { height:15vw; }
   .mano-coperta { transform:translateY(-28%); }
@@ -101,16 +92,13 @@ body.animazioni-carte .carta { transition:box-shadow .14s,transform .15s; }
   .mano-coperta { transform:translateY(-34%); }
   .azioni-tavolo.scegli-presa { bottom:30%; }
 }
-@media (prefers-reduced-motion:reduce) {
-  body.animazioni-carte .carta { transition:none; }
-}
 .scelta-mazzo { display:grid; grid-template-columns:44px minmax(0,1fr); align-items:center; gap:12px; padding:6px; }
 .scelta-mazzo img { object-fit:contain; max-width:100%; }
 .scelta-mazzo label { display:block; font-size:14px; font-weight:650; }
 .scelta-mazzo select { display:block; width:100%; min-height:38px; margin:4px 0; border:1px solid #718a9f; border-radius:6px; padding:4px 6px; background:#203548; color:white; font:inherit; }
 .scelta-mazzo a { color:#bcd8f0; font-size:12px; }
-#aiuto-mazzo { font-size:12px; margin:4px 6px; }
-#aiuto-mazzo:empty { display:none; }
+#aiuto-mazzo, #stato-mazzo { font-size:12px; margin:4px 6px; }
+#aiuto-mazzo:empty, #stato-mazzo:empty { display:none; }
 #riepilogo button { cursor:pointer; min-height:36px; border:1px solid #f1cf80; border-radius:7px; padding:5px 15px; color:#261e0f; background:#f7d985; font-weight:bold; }
 #riepilogo { width:min(430px,94vw); max-height:85dvh; padding:20px; border-radius:14px; border:1px solid #a68b54; background:#14212c; color:#fff3d4; }
 #riepilogo::backdrop { background:#08131cba; }
@@ -119,5 +107,5 @@ body.animazioni-carte .carta { transition:box-shadow .14s,transform .15s; }
 #riepilogo th,#riepilogo td { border-bottom:1px solid #40505a; padding:7px 4px; text-align:center; overflow-wrap:anywhere; }
 #riepilogo tbody th { text-align:left; font-weight:normal; }
 #riepilogo form { margin-top:14px; text-align:right; }
-#area-tabellone [hidden],#chat-wrapper[hidden],#punti-finali[hidden] { display:none !important; }
+#area-tabellone [hidden],#chat-wrapper[hidden] { display:none !important; }
 .vista-spettatore #area-tabellone { pointer-events:auto; }

@@ -1,0 +1,107 @@
+#overlay-vittoria {
+  width: min(620px, calc(100vw - 24px));
+  max-width: none;
+  max-height: calc(var(--altezza-reale, 100vh) - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  margin: auto;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: 9px;
+  background: #303033;
+  color: white;
+  font: 16px/1.2 Arial, sans-serif;
+  text-align: center;
+  box-shadow: 0 10px 40px #0009;
+}
+#overlay-vittoria::backdrop { background: #01070c40; }
+#overlay-vittoria button, #apri-finale {
+  cursor: pointer;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  font-weight: bold;
+  min-height: 44px;
+}
+#overlay-vittoria [role="tablist"],
+.finale-indicatori { display: grid; grid-template-columns: repeat(3, 1fr); }
+#overlay-vittoria [role="tab"] {
+  padding: 18px 4px;
+  color: #d3d3d5;
+  background: transparent;
+  font-size: clamp(16px, 3.8vw, 20px);
+}
+#overlay-vittoria [role="tab"][aria-selected="true"] { color: #ffcd00; }
+#overlay-vittoria button:focus-visible { outline: 2px solid #ffc728; outline-offset: -3px; }
+.finale-scheda {
+  background: #fff;
+  color: #303033;
+  border-radius: 8px;
+  padding: 16px 6% 14px;
+}
+#testo-vincitore { margin: 0; font-size: 19px; font-weight: normal; overflow-wrap: anywhere; outline: none; }
+#testo-vincitore strong { font-size: clamp(24px, 5vw, 32px); }
+.finale-scheda p { font-size: 14px; color: #565860; margin: 7px auto; overflow-wrap: anywhere; }
+#scopa-motivo-fine:empty { display: none; }
+#finale-sfida, .finale-riga {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 32% minmax(0, 1fr);
+  align-items: center;
+  width: min(100%, 450px);
+  margin: 0 auto;
+}
+#finale-sfida { margin: 22px auto 10px; }
+#finale-sfida b { font-size: 35px; letter-spacing: -3px; font-weight: 1000; transform: skew(-9deg); }
+.finale-profilo {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 6px;
+  text-align: left;
+  align-items: center;
+}
+.finale-profilo .avatar-mini { width: 46px; height: 46px; font-size: 23px; border-radius: 6px; grid-row: span 2; }
+.finale-profilo strong { overflow-wrap: anywhere; font-size: 17px; }
+.finale-profilo .sfida-stelle { font-size: 17px; margin: 0; }
+.finale-riga { font-size: 16px; padding: 8px 0; border-top: 1px solid #d6d6d6; }
+.finale-riga:first-child { border-top: 0; }
+.finale-riga strong { font-size: 19px; }
+.finale-riga.precedente strong { color: #797b84; }
+.finale-riga.attuale { min-height: 102px; padding: 10px 0; }
+.finale-riga.attuale strong { align-self: start; font-size: 21px; }
+.finale-riga small { display: block; font-size: 13px; font-weight: 600; }
+.finale-riga.totale { border-top: 2px solid #303033; padding: 10px 0 0; }
+.finale-riga.totale strong { font-size: 30px; color: #cd131c; }
+.finale-indicatori { padding: 18px 5%; }
+.finale-indicatori > div { display: grid; justify-items: center; align-content: center; gap: 7px; }
+.finale-indicatori > div + div { border-left: 2px dashed #ffffff38; }
+.finale-indicatori strong { font-size: 20px; }
+.finale-indicatori .positivo { color: #ade566; }
+.finale-indicatori .negativo { color: #ff9569; }
+.icona-elo { background: #607986; border-radius: 40% 40% 45% 45%; font-size: 19px; font-weight: 900; padding: 10px 14px; }
+.icona-stella { font-size: 49px; line-height: 44px; color: #ffcb32; text-shadow: 0 3px #f28a13; }
+.icona-prese { width: 42px; height: 42px; border-radius: 50%; border: 9px dashed white; background: #12a9dc; box-shadow: inset 0 0 0 16px #303033; }
+.finale-azioni { display: flex; justify-content: center; align-items: flex-start; gap: 14%; padding: 4px 8px 10px; }
+#overlay-vittoria .finale-azioni button, #apri-finale { border-radius: 5px; background: #f6f6f6; color: #23242a; padding: 0 18px; }
+#overlay-vittoria #esci-partita { background: #df3029; color: white; }
+#tempo-uscita { display: block; margin-top: 5px; font-size: 12px; }
+#apri-finale { position: absolute; top: 45%; left: 50%; transform: translate(-50%, -50%); z-index: 4; box-shadow: 0 3px 15px #0006; }
+@media (max-width: 550px) {
+  .finale-scheda { padding: 14px 10px; }
+  #finale-sfida { grid-template-columns: minmax(0, 1fr) 14% minmax(0, 1fr); margin: 14px auto 4px; }
+  #finale-sfida b { font-size: 24px; }
+  .finale-profilo { display: flex; flex-direction: column; gap: 3px; text-align: center; }
+  .finale-profilo .avatar-mini { width: 38px; height: 38px; }
+  .finale-profilo strong { max-width: 100%; font-size: 14px; }
+  .finale-riga { font-size: 14px; }
+  .finale-riga strong, .finale-indicatori strong { font-size: 16px; }
+  .finale-riga.totale strong { font-size: 24px; }
+  .finale-indicatori { padding: 16px 1%; }
+}
+@media (max-height: 570px) {
+  #overlay-vittoria [role="tab"] { padding: 6px; }
+  .finale-scheda { padding-block: 8px; }
+  #finale-sfida { margin-block: 6px; }
+  .finale-indicatori { padding: 10px; }
+  .finale-indicatori span { display: none; }
+  #finale-variazione::before { content: "ELO "; }
+}

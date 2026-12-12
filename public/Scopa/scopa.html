@@ -10,7 +10,8 @@
   <link rel="stylesheet" href="../videochiamata-due.css?v=layout-privacy-20261123">
   <link rel="stylesheet" href="../musica-youtube.css?v=rientro-lobby-1">
   <link rel="stylesheet" href="../spettatore.css?v=spettatori-20261123">
-  <link rel="stylesheet" href="scopa.css?v=3">
+  <link rel="stylesheet" href="scopa.css?v=4">
+  <link rel="stylesheet" href="risultato.css?v=1">
 </head>
 <body class="caricamento-in-corso">
 
@@ -101,9 +102,9 @@
 <main id="scena">
   <div id="mondo-ruotato">
     <section id="area-tabellone" aria-label="Tavolo di Scopa">
-      <div class="marchio-panno" aria-hidden="true">GIOCHI<br>SOCIETÀ</div>
       <div id="mazzo" class="mazzo"><img src="carte/back.svg" alt=""><span id="rimaste">40</span></div>
       <button type="button" class="link-punteggio" id="apri-punti" hidden>Ultimi punti</button>
+      <button type="button" id="apri-finale" hidden>Risultato</button>
       <section class="postazione avversario" aria-label="Avversario">
         <div class="targhetta"><div class="orologio"></div><strong id="nome-altro">Avversario</strong><span id="punti-altro"></span></div>
         <div id="mano-altra" class="mano-coperta"></div>
@@ -184,6 +185,7 @@
           </div>
         </div>
         <p id="aiuto-mazzo"></p>
+        <p id="stato-mazzo" role="status"></p>
         <button type="button" id="btn-animazioni-scopa" class="menu-partita-voce" onclick="toggleAnimazioniScopa()" role="switch" aria-checked="true" aria-labelledby="btn-animazioni-scopa-titolo">
           <span class="menu-partita-simbolo" aria-hidden="true">◈</span><span id="btn-animazioni-scopa-titolo">Animazioni carte</span>
           <span class="menu-partita-controllo" aria-hidden="true"><span data-stato-interruttore>On</span><span class="menu-partita-interruttore"></span></span>
@@ -209,14 +211,33 @@
 
   <div id="messaggi-gioco" role="status" aria-live="polite"></div>
 
-  <div id="overlay-vittoria" class="overlay" role="dialog" aria-modal="true" aria-labelledby="testo-vincitore">
-    <div class="popup-vittoria">
-      <h2 id="testo-vincitore"></h2>
-      <p id="scopa-motivo-fine"></p>
-      <button id="punti-finali" type="button" hidden>Dettaglio punti</button>
-      <button type="button" onclick="tornaAllaLobby()">Torna alla Lobby</button>
+  <dialog id="overlay-vittoria" aria-labelledby="testo-vincitore">
+    <div role="tablist" aria-label="Fine partita">
+      <button type="button" role="tab" id="tab-risultato" aria-selected="true" aria-controls="finale-risultato">Risultato</button>
+      <button type="button" role="tab" id="tab-dettagli" aria-selected="false" tabindex="-1" aria-controls="finale-dettagli">Dettagli</button>
+      <button type="button" role="tab" id="tab-elo" aria-selected="false" tabindex="-1" aria-controls="finale-elo">ELO</button>
     </div>
-  </div>
+    <div class="finale-scheda">
+      <h2 id="testo-vincitore" tabindex="-1" autofocus></h2>
+      <p id="scopa-motivo-fine"></p>
+      <div id="finale-sfida"></div>
+      <section id="finale-risultato" role="tabpanel" aria-labelledby="tab-risultato"></section>
+      <section id="finale-dettagli" role="tabpanel" aria-labelledby="tab-dettagli" hidden></section>
+      <section id="finale-elo" role="tabpanel" aria-labelledby="tab-elo" hidden></section>
+    </div>
+    <div class="finale-indicatori" aria-label="Il tuo risultato">
+      <div><span class="icona-elo">ELO</span><strong id="finale-variazione"></strong></div>
+      <div><span class="icona-stella" aria-hidden="true">★</span><strong id="finale-stelle"></strong></div>
+      <div><span class="icona-prese" aria-hidden="true"></span><strong id="finale-carte"></strong></div>
+    </div>
+    <div class="finale-azioni">
+      <button type="button" id="mostra-tavolo">Tavolo</button>
+      <div>
+        <button type="button" id="esci-partita" aria-describedby="tempo-uscita">Esci</button>
+        <small id="tempo-uscita"></small>
+      </div>
+    </div>
+  </dialog>
 
   <div id="overlay-conferma-gioco" class="overlay" role="dialog" aria-modal="true" aria-labelledby="titolo-conferma-gioco" aria-hidden="true">
     <div class="popup-conferma-gioco">
@@ -254,9 +275,10 @@
 <script src="../videochiamata-due.js?v=layout-privacy-20261123"></script>
 <script src="../rientro-lobby.js?v=2"></script>
 <script src="../menu-partita.js?v=menu-partita-1"></script>
-<script src="catalogo-mazzi.js"></script>
-<script src="preferenza-mazzo.js"></script>
-<script src="movimenti-carte.js?v=1"></script>
-<script src="scopa.js?v=3"></script>
+<script src="catalogo-mazzi.js?v=2"></script>
+<script src="../preferenza-mazzo.js?v=2"></script>
+<script src="movimenti-carte.js?v=2"></script>
+<script src="risultato.js?v=1"></script>
+<script src="scopa.js?v=4"></script>
 </body>
 </html>

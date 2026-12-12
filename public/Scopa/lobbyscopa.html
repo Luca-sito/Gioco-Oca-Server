@@ -1772,8 +1772,6 @@ body.tema-scuro .giocatore-online{
         </div>
       </div>
 
-      <label for="mazzo-lobby">Il tuo mazzo di carte</label>
-      <select id="mazzo-lobby" data-mazzo></select>
       <p>Numero giocatori</p>
       <select id="numeroGiocatori" disabled aria-label="Numero giocatori fisso: 2">
         <option value="2">2 giocatori</option>
@@ -1879,10 +1877,7 @@ body.tema-scuro .giocatore-online{
     <div id="listaOnline"></div>
   </div>
 </div>
-<script src="catalogo-mazzi.js"></script>
-<script src="preferenza-mazzo.js"></script>
 <script>
-window.PreferenzaMazzo.collega(document.getElementById("mazzo-lobby"));
 let socket = null;
 let timerRiconnessione = null;
 let paginaInUscita = false;
@@ -2694,8 +2689,6 @@ popup.classList.remove("crea-schermo-intero");
 document.getElementById("contenutoMobile").dataset.vista = "opzioni";
 document.getElementById("contenutoMobile").innerHTML=`
 <h2>OPZIONI</h2>
-<label for="mazzo-lobby-mobile">Il tuo mazzo di carte</label>
-<select id="mazzo-lobby-mobile" data-mazzo></select>
 <div style="
 display:flex;
 align-items:center;
@@ -2728,7 +2721,6 @@ margin:0;
 </div>
 `;
 const selettoreTema = document.getElementById("temaMobile");
-window.PreferenzaMazzo.collega(document.getElementById("mazzo-lobby-mobile"));
 if (selettoreTema) selettoreTema.value = localStorage.getItem("tema") === "scuro" ? "scuro" : "chiaro";
 apriMobile();
 }

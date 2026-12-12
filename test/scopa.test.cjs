@@ -69,6 +69,35 @@ test("una mossa ripetuta o con carta altrui lascia il tavolo invariato", () => {
   assert.deepEqual(partita, dopo);
 });
 
+test("2 e 4 non si prendono a vicenda e gli avanzi non sono una nuova presa", () => {
+  for (const [card, tavolo] of [["coppe-2", "spade-4"], ["spade-4", "coppe-2"]]) {
+    const partita = nuova();
+    const stato = partita.motoreScopa;
+    const resto = [...stato.deck, ...stato.table, ...stato.hands.flat()]
+      .filter(c => c !== card && c !== tavolo);
+    Object.assign(stato, {
+      turn: 1, dealer: 1, hands: [[], [card]], deck: [], table: [tavolo],
+      captured: [resto, []], lastCapture: 0
+    });
+    partita.turno = "nero";
+    partita.numeroMossa = 35;
+    const iniziale = structuredClone(partita);
+    assert.equal(regole.gioca(partita, "bruno", {numeroMossa: 35, card, capture: [tavolo]}).ok, false);
+    assert.deepEqual(partita, iniziale);
+    assert.equal(regole.gioca(partita, "bruno", {numeroMossa: 35, card, capture: []}).ok, true);
+    assert.deepEqual(partita.ultimoMovimento.captured, []);
+    assert.deepEqual(partita.ultimaSmazzata.leftovers, [tavolo, card]);
+    assert.equal(partita.ultimaSmazzata.lastCapture, 0);
+    assert.equal(partita.ultimaSmazzata.counts[0].cards, 40);
+  }
+});
+
+test("il 4 prende due 2 solo in assenza di un 4 sul tavolo", () => {
+  const coppia = ["spade-2", "denari-2"];
+  assert.deepEqual(motore.legalCaptures("coppe-4", coppia), [coppia]);
+  assert.deepEqual(motore.legalCaptures("coppe-4", [...coppia, "bastoni-4"]), [["bastoni-4"]]);
+});
+
 test("distribuisce le smazzate successive e termina solo con il vincitore a 11 o più", () => {
   const partita = nuova();
   const scores = [0, 0];

@@ -1,4 +1,4 @@
-window.mazziScopa = [
+const catalogoMazziRegionali = [
   {
     "id": "bergamasche",
     "nome": "Bergamasche",
@@ -13,7 +13,7 @@ window.mazziScopa = [
     "id": "milanesi",
     "nome": "Milanesi",
     "tipo": "francese",
-    "rapporto": 0.508
+    "rapporto": 0.537
   },
   {
     "id": "napoletane",
@@ -28,7 +28,7 @@ window.mazziScopa = [
   {
     "id": "primiera-bolognese",
     "nome": "Primiera bolognese",
-    "rapporto": 0.549
+    "rapporto": 0.463
   },
   {
     "id": "romagnole",
@@ -59,7 +59,7 @@ window.mazziScopa = [
   {
     "id": "trevisane",
     "nome": "Trevisane",
-    "rapporto": 0.475
+    "rapporto": 0.467
   },
   {
     "id": "triestine",
@@ -67,3 +67,6 @@ window.mazziScopa = [
     "rapporto": 0.545
   }
 ];
+
+if (typeof module !== "undefined" && module.exports) module.exports = catalogoMazziRegionali;
+else window.mazziScopa = catalogoMazziRegionali;

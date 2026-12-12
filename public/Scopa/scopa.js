@@ -253,9 +253,47 @@ function suonaTono(frequenza, durataMs, tipoOnda = "sine", volume = 0.1, ritardo
   osc.stop(inizio + durataMs / 1000 + 0.02);
 }
 
-function suonaPosa() { suonaTono(500, 55, "sine", 0.09, 0); }
-function suonaFlip(ritardoMs) { suonaTono(320, 70, "triangle", 0.07, ritardoMs); }
-function suonaTuoTurno() { suonaTono(660, 120, "sine", 0.11, 0); suonaTono(880, 160, "sine", 0.11, 120); }
+let fruscioCarte;
+function suonaCarta(azione) {
+  if (!suoniAttivi || document.hidden) return;
+  const ctx = ottieniContestoAudio();
+  if (!ctx) return;
+  if (!fruscioCarte) {
+    fruscioCarte = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * .5), ctx.sampleRate);
+    const dati = fruscioCarte.getChannelData(0);
+    for (let i = 0; i < dati.length; i++) dati[i] = Math.random() * 2 - 1;
+  }
+  // La carta scorre sul tavolo, poi il bordo tocca il piano con un colpo breve.
+  function sfrega(ritardo, durata, frequenza, volume) {
+    const suono = ctx.createBufferSource();
+    suono.buffer = fruscioCarte;
+    const filtro = ctx.createBiquadFilter();
+    filtro.type = "bandpass";
+    filtro.Q.value = .8;
+    const ampiezza = ctx.createGain();
+    const t = ctx.currentTime + ritardo;
+    filtro.frequency.setValueAtTime(frequenza * (1 + Math.random() * .15), t);
+    filtro.frequency.exponentialRampToValueAtTime(frequenza * .48, t + durata);
+    ampiezza.gain.setValueAtTime(0, t);
+    ampiezza.gain.linearRampToValueAtTime(volume, t + durata * .13);
+    ampiezza.gain.exponentialRampToValueAtTime(.0001, t + durata);
+    suono.connect(filtro).connect(ampiezza).connect(ctx.destination);
+    suono.start(t, Math.random() * .15, durata);
+  }
+  if (azione === "raccolta") {
+    sfrega(0, .28, 1800, .32);
+    sfrega(.07, .21, 2900, .18);
+    sfrega(.20, .09, 540, .4);
+  } else if (azione === "distribuzione") {
+    sfrega(0, .16, 3200, .16);
+    sfrega(.09, .055, 820, .33);
+  } else {
+    sfrega(0, .17, 2200, .2);
+    sfrega(.11, .08, 460, .55);
+    sfrega(.115, .055, 3400, .18);
+  }
+}
+function suonaTuoTurno() { suonaTono(660, 100, "sine", 0.04, 280); suonaTono(880, 120, "sine", 0.04, 380); }
 function suonaVittoria() { suonaTono(523, 130, "sine", 0.13, 0); suonaTono(659, 130, "sine", 0.13, 130); suonaTono(784, 130, "sine", 0.13, 260); suonaTono(1047, 260, "sine", 0.14, 390); }
 function suonaMessaggioChat() { suonaTono(740, 70, "sine", 0.08, 0); }
 function suonaAvvisoTempo() { suonaTono(300, 90, "triangle", 0.14, 0); }
@@ -1375,7 +1413,10 @@ function chiudiPresentazioneSfida() {
     overlay.classList.remove("aperto");
     overlay.setAttribute("aria-hidden", "true");
   }
-  if (stato.fase === "in_corso" && stato.numeroMossa === 0) window.MovimentiScopa.dopo(null, null, stato);
+  if (stato.fase === "in_corso" && stato.numeroMossa === 0) {
+    window.MovimentiScopa.dopo(null, null, stato);
+    if (!animazioniCarteAttive()) suonaCarta("distribuzione");
+  }
 }
 
 document.getElementById("btn-entra-partita")?.addEventListener("click", () => chiudiPresentazioneSfida(false));
@@ -1396,6 +1437,7 @@ function aggiornaBottoneAnimazioniScopa() {
   const attive = animazioniCarteAttive();
   window.MenuPartita.impostaInterruttore("btn-animazioni-scopa", attive);
   document.body.classList.toggle("animazioni-carte", attive);
+  if (!attive) window.MovimentiScopa.ferma();
 }
 
 function toggleAnimazioniScopa() {
@@ -1417,7 +1459,7 @@ const el = id => document.getElementById(id);
 let mazzoAttivo;
 
 function immagineCarta(carta) {
-  return "mazzi/" + mazzoAttivo.id + "/" + carta + ".webp";
+  return "mazzi/" + mazzoAttivo.id + "/" + carta + ".webp?v=2";
 }
 function semeVisibile(seme) {
   if (mazzoAttivo.tipo === "tedesco") {
@@ -1438,6 +1480,7 @@ function nomeCarta(carta) {
   return valore + " di " + semeVisibile(seme);
 }
 function applicaMazzo(mazzo) {
+  window.MovimentiScopa.ferma();
   mazzoAttivo = mazzo;
   el("area-tabellone").style.setProperty("--rapporto-carta", mazzoAttivo.rapporto);
   el("anteprima-mazzo").src = immagineCarta("denari-7");
@@ -1449,7 +1492,6 @@ function applicaMazzo(mazzo) {
   el("aiuto-mazzo").textContent = aiuto[mazzoAttivo.tipo] || "";
   renderTavolo();
 }
-window.PreferenzaMazzo.collega(el("mazzo-regionale"), applicaMazzo);
 function carteCoperte(numero) {
   return Array.from({ length: numero }, () => {
     const retro = document.createElement("img");
@@ -1476,7 +1518,11 @@ function cartaVisibile(carta, zona, selezionata, abilitata) {
   bottone.className = "carta";
   bottone.dataset.carta = carta;
   bottone.dataset.zona = zona;
-  if (mazzoAttivo.tipo === "tedesco") bottone.dataset.valoreScopa = carta.split("-")[1];
+  const valore = carta.split("-")[1];
+  if (mazzoAttivo.tipo === "tedesco" || (Number(valore) > 7 && ["sarde", "triestine"].includes(mazzoAttivo.id))) {
+    bottone.dataset.valoreScopa = valore;
+  }
+  bottone.title = nomeCarta(carta);
   bottone.setAttribute("aria-label", nomeCarta(carta));
   bottone.setAttribute("aria-pressed", String(selezionata));
   bottone.classList.toggle("scelta", selezionata);
@@ -1492,6 +1538,10 @@ function cartaVisibile(carta, zona, selezionata, abilitata) {
 function scegliDallaMano(carta, daTastiera = false, bersaglio = null) {
   if (!mioTurno() || !stato.scopa.hand.includes(carta)) return;
   const gruppi = stato.scopa.legalMoves[carta] || [];
+  if (bersaglio && gruppi.length && !gruppi.some(gruppo => gruppo.includes(bersaglio))) {
+    mostraNotificaGioco("Presa non valida. Trascina la carta su una di quelle evidenziate.");
+    return;
+  }
   if (gruppi.length < 2) {
     giocaCarta(carta, gruppi[0] || []);
     return;
@@ -1499,7 +1549,7 @@ function scegliDallaMano(carta, daTastiera = false, bersaglio = null) {
   const annulla = cartaScelta === carta && !bersaglio;
   cartaScelta = annulla ? null : carta;
   cartePrese = [];
-  if (bersaglio && gruppi.some(gruppo => gruppo.includes(bersaglio))) {
+  if (bersaglio) {
     scegliDalTavolo(bersaglio);
     return;
   }
@@ -1583,8 +1633,7 @@ function abilitaTrascinamento() {
       }
       mano.setPointerCapture(evento.pointerId);
     }
-    gesto.copia.style.left = (evento.clientX - gesto.offsetX) + "px";
-    gesto.copia.style.top = (evento.clientY - gesto.offsetY) + "px";
+    gesto.copia.style.transform = `translate3d(${evento.clientX - gesto.offsetX}px, ${evento.clientY - gesto.offsetY}px, 0)`;
   });
   window.addEventListener("pointerup", evento => {
     if (!gesto || evento.pointerId !== gesto.puntatore) return;
@@ -1665,8 +1714,7 @@ function renderTavolo() {
   el("istruzione-turno").parentElement.classList.toggle("scegli-presa", Boolean(turno && cartaScelta));
   aggiornaCountdownTurno();
   const haRisultati = Boolean(s.roundResult || stato.ultimaSmazzata);
-  el("apri-punti").hidden = !haRisultati;
-  el("punti-finali").hidden = !haRisultati;
+  el("apri-punti").hidden = !haRisultati || stato.fase === "terminata";
 }
 function giocaCarta(carta, presa) {
   if (!mioTurno() || !stato.scopa.hand.includes(carta)) return;
@@ -1708,7 +1756,6 @@ function apriRiepilogo() {
   el("riepilogo").showModal();
 }
 el("apri-punti").addEventListener("click",apriRiepilogo);
-el("punti-finali").addEventListener("click",apriRiepilogo);
 function creaAvatarMini(nome, avatar) {
   if (typeof avatar === "string" && avatar.trim()) {
     const immagine = document.createElement("img");
@@ -1788,13 +1835,12 @@ function aggiornaInterfacciaPartita() {
 
   if (messaggi) {
     if (stato.fase === "attesa_giocatori") messaggi.textContent = "In attesa dell'avversario…";
-    else if (stato.fase === "terminata") messaggi.textContent = "Partita terminata";
     else messaggi.textContent = "";
   }
 }
 
-function render() {
-  renderTavolo();
+function render(aggiornaTavolo = true) {
+  if (aggiornaTavolo) renderTavolo();
   renderPannelloGiocatori();
   aggiornaInterfacciaPartita();
   const chatAttiva = !spettatore && stato.chatAttiva !== false;
@@ -1808,6 +1854,8 @@ function applicaStato(partita) {
   const precedente = stato;
   const mossaNuova = partita.numeroMossa > precedente.numeroMossa;
   const primoAvvio = !precedente.scopa && partita.numeroMossa === 0;
+  const animazioneInvariata = !attesaSnapshot && !mossaInAttesa && partita.fase === "in_corso" &&
+    precedente.fase === partita.fase && precedente.numeroMossa === partita.numeroMossa && window.MovimentiScopa.inCorso();
   const passoSingolo = !attesaSnapshot && partita.numeroMossa === precedente.numeroMossa + 1;
   const geometria = (primoAvvio || passoSingolo || (precedente.fase !== "in_corso" && partita.fase === "in_corso" && partita.numeroMossa === 0))
     ? window.MovimentiScopa.prima() : null;
@@ -1818,16 +1866,30 @@ function applicaStato(partita) {
   stato = {...precedente, ...partita};
   sincronizzaIdentitaDaPartita(stato);
   if (!spettatore) aggiornaNomiPartecipanti({giocatori:giocatoriStato()});
-  render();
-  if (geometria) window.MovimentiScopa.dopo(geometria, precedente, stato);
+  render(!animazioneInvariata);
+  if (stato.fase === "in_corso") mostraPresentazioneSfida();
+  const durataMossa = geometria && !presentazioneSfidaAperta
+    ? window.MovimentiScopa.dopo(geometria, precedente, stato) : 0;
+  if (passoSingolo && !presentazioneSfidaAperta) {
+    suonaCarta("posa");
+    if (!animazioniCarteAttive()) {
+      if (stato.ultimoMovimento?.captured?.length) suonaCarta("raccolta");
+      if (stato.scopa?.deckCount < precedente.scopa?.deckCount || stato.scopa?.round !== precedente.scopa?.round) {
+        suonaCarta("distribuzione");
+      }
+    }
+  }
   if (mossaNuova && stato.fase === "in_corso") {
     if (stato.scopa?.lastMove?.scopa) mostraMessaggioGiocoGrande("Scopa!", {dettaglio:nomePosto(stato.scopa.lastMove.seat), durata:1050});
-    if (stato.scopa?.round !== precedente.scopa?.round && precedente.scopa) mostraNotificaGioco("Nuova smazzata. I punti sono disponibili in «Ultimi punti».");
-    suonaPosa();
+    if (stato.scopa?.round !== precedente.scopa?.round && precedente.scopa) {
+      const ultima = stato.ultimaSmazzata;
+      const avanzi = ultima?.leftovers?.length
+        ? "Le carte rimaste vanno a " + nomePosto(ultima.lastCapture) + " per l’ultima presa. " : "";
+      mostraNotificaGioco(avanzi + "Nuova smazzata. Vedi «Ultimi punti».");
+    }
     if (mioTurno()) suonaTuoTurno();
   }
-  if (stato.fase === "in_corso" && !presentazioneSfidaGiaVista()) mostraPresentazioneSfida();
-  if (stato.fase === "terminata") mostraVittoria(stato);
+  if (stato.fase === "terminata") setTimeout(mostraVittoria, durataMossa || 0);
   segnalaStatoInizialeRicevuto();
 }
 function aggiornaCountdownTurno() {
@@ -1855,29 +1917,20 @@ function aggiornaCountdownTurno() {
   }
 }
 
-function mostraVittoria(dati = {}) {
+function mostraVittoria() {
   if (vittoriaMostrata) return;
   vittoriaMostrata = true;
   chiudiPresentazioneSfida();
   impostaMediaPartitaAttiva(false);
-  const vincitoreUid = dati.vincitoreUid || stato.vincitoreUid || null;
-  const vincitore = vincitoreUid ? (stato.giocatori?.[vincitoreUid] || null) : null;
+  const vincitore = stato.giocatori?.[stato.vincitoreUid];
   if (spettatore) { spettatore.esito(vincitore?.nome || vincitore?.nickname); return; }
+  chiudiMenu();
+  chiudiChat();
+  chiudiPannelloGiocatori();
+  if (risolviConfermaGioco) chiudiConfermaGioco(false);
+  el("riepilogo").close();
   suonaVittoria();
-  const testo = document.getElementById("testo-vincitore");
-  if (testo) {
-    if (!vincitoreUid) testo.textContent = "Partita terminata in patta";
-    else if (vincitoreUid === mioUid) testo.textContent = "Hai vinto!";
-    else testo.textContent = "Ha vinto " + (vincitore?.nome || vincitore?.nickname || "l'avversario");
-    const motivo = document.getElementById("scopa-motivo-fine");
-    if (motivo) motivo.textContent = dati.motivoFine || "";
-  }
-  const overlay = document.getElementById("overlay-vittoria");
-  if (overlay) {
-    overlay.classList.add("aperto");
-    const bottone = overlay.querySelector("button");
-    if (bottone) bottone.focus();
-  }
+  window.mostraRisultatoScopa(stato);
 }
 
 /* =========================================================
@@ -2045,7 +2098,11 @@ function gestisciMessaggioSocket(dati) {
     return;
   }
   if (dati.tipo === "scopa_fine") {
-    applicaStato({...dati.partita, fase:"terminata", vincitoreUid:dati.vincitoreUid ?? dati.partita?.vincitoreUid, motivoFine:dati.motivo || dati.partita?.motivoFine});
+    applicaStato({
+      ...dati.partita, fase: "terminata", risultatiElo: dati.risultatiElo,
+      vincitoreUid: dati.vincitoreUid ?? dati.partita?.vincitoreUid,
+      motivoFine: dati.motivo || dati.partita?.motivoFine
+    });
     return;
   }
 
@@ -2137,8 +2194,9 @@ function connetti() {
     if (socket !== ws) return;
 
     socket = null;
-    if (paginaInChiusura) return;
+    if (paginaInChiusura || stato.fase === "terminata") return;
 
+    window.MovimentiScopa.ferma();
     attesaSnapshot = true;
     mossaInAttesa = false;
     azzeraScelta();
@@ -2177,6 +2235,7 @@ async function avvia() {
   }, 20000);
 
   aggiornaCaricamento("Verifica accesso…", 25);
+  let profilo;
   try {
     const token = tokenAutenticazione();
     const opzioni = {
@@ -2197,7 +2256,7 @@ async function avvia() {
       return;
     }
     if (risposta.ok) {
-      const profilo = await risposta.json();
+      profilo = await risposta.json();
       if (profilo && profilo.uid) mioUid = profilo.uid;
       if (profilo?.uid && !spettatore) window.MusicaYouTube?.avvia(profilo.preferenze, ORIGINE_SERVER, tokenAutenticazione);
     }
@@ -2205,6 +2264,11 @@ async function avvia() {
     console.warn("Verifica HTTP non disponibile, provo il WebSocket:", errore);
   }
 
+  window.PreferenzaMazzo.collega({
+    selettore: el("mazzo-regionale"), mazzi: window.mazziScopa, profilo,
+    origine: ORIGINE_SERVER, leggiToken: tokenAutenticazione,
+    applica: applicaMazzo, stato: el("stato-mazzo")
+  });
   aggiornaCaricamento("Connessione alla partita…", 55);
   connetti();
 }

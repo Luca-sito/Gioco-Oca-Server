@@ -2354,8 +2354,11 @@ app.get(
 
 app.post("/api/logout", (req, res) => { res.clearCookie("token", OPZIONI_RIMOZIONE_COOKIE); res.json({ ok: true }); });
 
-function preferenzeAudio(utente) {
+const mazziRegionali = new Set(require("./public/Scopa/catalogo-mazzi.js").map(mazzo => mazzo.id));
+
+function preferenzeGioco(utente) {
   return {
+    mazzoRegionale: mazziRegionali.has(utente?.mazzoRegionale) ? utente.mazzoRegionale : null,
     playerYouTube: utente?.playerYouTube !== false,
     abbassaMusicaConVoci: (utente?.abbassaMusicaConVoci ?? utente?.abbassaVociConMusica) === true
   };
@@ -2368,7 +2371,7 @@ const LIMITE_ECCEZIONI_SPETTATORI = 50;
 function preferenzeConSpettatori(preferenze) {
   const modalita = preferenze?.accettaSpettatori;
   return {
-    ...preferenzeAudio(preferenze),
+    ...preferenzeGioco(preferenze),
     accettaSpettatori: MODALITA_SPETTATORI.has(modalita) ? modalita : "si",
     eccezioniSpettatori: Object.entries(preferenze?.eccezioniSpettatori || {})
       .filter(([uid, nickname]) => UID_SPETTATORE_VALIDO.test(uid) && typeof nickname === "string" && nickname.length > 0)
@@ -2388,6 +2391,20 @@ async function leggiPreferenzaSpettatori(uid) {
   const snap = await db.ref(`utenti/${uid}/preferenze`).once("value");
   return regolaSpettatori(snap.val());
 }
+
+app.post("/api/preferenza-mazzo", richiediAuth, async (req, res) => {
+  const mazzoRegionale = req.body?.mazzoRegionale;
+  if (!mazziRegionali.has(mazzoRegionale)) {
+    return res.status(400).json({ errore: "Mazzo non disponibile." });
+  }
+  if (!db) return res.status(503).json({ errore: "Servizio account non disponibile." });
+  try {
+    await db.ref(`utenti/${req.utente.uid}/preferenze/mazzoRegionale`).set(mazzoRegionale);
+    return res.json({ mazzoRegionale });
+  } catch {
+    return res.status(503).json({ errore: "Impossibile salvare il mazzo." });
+  }
+});
 
 app.post("/api/preferenze-audio", richiediAuth, async (req, res) => {
   const { playerYouTube, accettaSpettatori, eccezioniSpettatori } = req.body || {};
@@ -2682,7 +2699,7 @@ app.get("/api/me-menu", richiediAuth, async (req, res) => {
       nickname,
       avatarPresente,
       avatarVersione: avatarAggiornatoIl || 1,
-      preferenze: preferenzeAudio(snapPreferenze.val())
+      preferenze: preferenzeGioco(snapPreferenze.val())
     });
   } catch (err) {
     console.error("Errore /api/me-menu:", err);
