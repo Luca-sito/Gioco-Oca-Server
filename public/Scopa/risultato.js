@@ -151,7 +151,7 @@ window.mostraRisultatoScopa = function (partita) {
   });
   seleziona(schede[0], false);
   dialogo.scrollTop = 0;
-  const riapri = el(intermedio ? "apri-punti" : "apri-finale");
+  const riapri = el(intermedio ? "btn-giocatori" : "apri-finale");
   function tornaAlTavolo() {
     if (pausa && !spettatore) inviaSocket({tipo:"scopa_pronto", partitaId, numeroMossa:partita.numeroMossa});
     dialogo.close();

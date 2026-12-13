@@ -1492,6 +1492,7 @@ function applicaMazzo(mazzo) {
   };
   el("aiuto-mazzo").textContent = aiuto[mazzoAttivo.tipo] || "";
   renderTavolo();
+  renderPannelloGiocatori();
 }
 function carteCoperte(numero) {
   return Array.from({ length: numero }, () => {
@@ -1637,10 +1638,7 @@ function renderTavolo() {
   el("istruzione-turno").textContent = messaggio;
   el("istruzione-turno").parentElement.classList.toggle("scegli-presa", Boolean(turno && cartaScelta));
   aggiornaCountdownTurno();
-  const haRisultati = Boolean(s.roundResult || stato.ultimaSmazzata);
-  el("apri-punti").hidden = !haRisultati || stato.fase === "terminata";
-  el("apri-punti").classList.toggle("pausa", s.phase === "roundOver");
-  if (s.phase !== "roundOver") el("apri-punti").textContent = "Ultimi punti";
+  el("attesa-smazzata").hidden = s.phase !== "roundOver" || stato.fase !== "in_corso";
 }
 function giocaCarta(carta, presa) {
   if (!mioTurno() || !stato.scopa.hand.includes(carta)) return;
@@ -1660,7 +1658,7 @@ function apriRiepilogo() {
   if (stato.fase !== "in_corso" || !stato.ultimaSmazzata) return;
   window.mostraRisultatoScopa(stato);
 }
-el("apri-punti").addEventListener("click", apriRiepilogo);
+
 
 function creaAvatarMini(nome, avatar) {
   if (typeof avatar === "string" && avatar.trim()) {
@@ -1680,46 +1678,69 @@ function creaAvatarMini(nome, avatar) {
 }
 
 function renderPannelloGiocatori() {
-  const lista = document.getElementById("lista-giocatori");
-  if (!lista) return;
-  lista.textContent = "";
+  const s = stato.scopa;
+  if (!s) return;
+  const locale = s.seat === 1 ? 1 : 0;
+  const posti = [locale, 1 - locale];
+  const giocatori = giocatoriStato();
+  const profili = el("profili-info");
+  const punti = el("punti-info");
+  const ultima = el("ultima-info");
+  const turno = stato.fase === "in_corso" && s.phase === "playing" ? s.turn : null;
+  el("countdown-turno").hidden = turno === null;
+  profili.replaceChildren();
+  punti.replaceChildren();
+  ultima.replaceChildren();
 
-  const giocatori = giocatoriStato().sort((a, b) => {
-    if (a.colore === b.colore) return 0;
-    return a.colore === "bianco" ? -1 : 1;
-  });
-
-  for (const giocatore of giocatori) {
-    const attivo = stato.fase === "in_corso" && giocatore.colore === stato.turno;
+  for (const posto of posti) {
+    const nome = nomePosto(posto);
+    const g = giocatori.find(g => g.colore === (posto === 0 ? "bianco" : "nero"));
+    const colonna = document.createElement("th");
+    colonna.scope = "col";
     const card = document.createElement("div");
-    card.className = "giocatore-card" + (attivo ? " attivo" : "");
-    card.appendChild(creaAvatarMini(giocatore.nome || giocatore.nickname, giocatore.avatar));
-
+    card.className = "giocatore-card" + (posto === turno ? " attivo" : "");
     const link = document.createElement("a");
-    link.href = "/profilo-pubblico.html?nickname=" + encodeURIComponent(giocatore.nome || giocatore.nickname || "");
+    link.href = "/profilo-pubblico.html?nickname=" + encodeURIComponent(nome);
     link.target = "_blank";
     link.rel = "noopener";
-    link.style.color = "inherit";
-    link.style.textDecoration = "none";
-    link.style.flexGrow = "1";
-    link.textContent = giocatore.nome || giocatore.nickname || "Giocatore";
-    card.appendChild(link);
-
-    const elo = document.createElement("span");
-    elo.className = "stato-media";
-    elo.textContent = "ELO " + (Number.isFinite(Number(giocatore.elo)) ? Math.round(Number(giocatore.elo)) : "—");
-    elo.title = "ELO Scopa";
-    card.appendChild(elo);
-
-    if (attivo) {
-      const countdown = document.createElement("span");
-      countdown.className = "countdown-turno";
-      countdown.id = "countdown-turno";
-      countdown.textContent = "⏱ --s";
-      card.appendChild(countdown);
+    link.textContent = nome;
+    const elo = document.createElement("small");
+    elo.textContent = "ELO " + (Number.isFinite(g?.elo) ? Math.round(g.elo) : "—");
+    card.append(creaAvatarMini(nome, g?.avatar), link, elo);
+    colonna.append(card);
+    profili.append(colonna);
+    if (posto === locale) {
+      const vs = document.createElement("td");
+      vs.textContent = "VS";
+      profili.append(vs);
     }
+  }
 
-    lista.appendChild(card);
+  function riga(corpo, titolo, valori, classe = "") {
+    const tr = corpo.insertRow();
+    tr.className = classe;
+    const voce = document.createElement("th");
+    voce.scope = "row";
+    voce.textContent = titolo;
+    tr.insertCell().textContent = valori[locale];
+    tr.append(voce);
+    tr.insertCell().textContent = valori[1 - locale];
+  }
+
+  riga(punti, "Punti totali", s.scores, "totali-info");
+  riga(punti, "Carte prese", s.capturedCounts);
+  riga(punti, "Scope", s.sweeps);
+  const fine = stato.ultimaSmazzata;
+  if (!fine) return;
+  const intestazione = document.createElement("th");
+  intestazione.colSpan = 3;
+  intestazione.scope = "rowgroup";
+  intestazione.textContent = "Smazzata " + fine.round + " · punti assegnati";
+  ultima.insertRow().append(intestazione);
+  const seme = semeVisibile("denari");
+  for (const [chiave, voce] of [["cards","Carte"], ["denari",seme[0].toUpperCase()+seme.slice(1)],
+    ["settebello","Settebello"], ["primiera","Primiera"], ["scope","Scope"], ["total","Totale"]]) {
+    riga(ultima, voce, fine.points.map(p => p[chiave]), chiave === "total" ? "somma-info" : "");
   }
 }
 
@@ -1732,12 +1753,12 @@ function aggiornaInterfacciaPartita() {
 
   if (rigaTurno) {
     if (stato.fase === "in_corso" && stato.scopa?.phase === "roundOver") rigaTurno.textContent = "Smazzata conclusa";
-    else if (stato.fase === "attesa_giocatori") rigaTurno.textContent = "⏳ In attesa dell'avversario…";
+    else if (stato.fase === "attesa_giocatori") rigaTurno.textContent = "In attesa dell’avversario";
     else if (stato.fase === "terminata") rigaTurno.textContent = "Partita terminata";
     else if (spettatore && inCorso) {
       const attivo = giocatoriStato().find(g => g.colore === stato.turno);
       rigaTurno.textContent = attivo ? "Turno di " + attivo.nome : "Partita in corso";
-    } else rigaTurno.textContent = mioTurno ? "● È il tuo turno!" : "⏳ In attesa…";
+    } else rigaTurno.textContent = mioTurno ? "È il tuo turno" : "Turno di " + nomePosto(stato.scopa?.turn);
   }
 
   if (messaggi) {
@@ -1794,10 +1815,11 @@ function applicaStato(partita) {
   if (stato.fase === "in_corso" && stato.scopa?.phase === "roundOver") {
     if (precedente.scopa?.phase !== "roundOver") {
       const round = stato.scopa.round;
-      el("apri-punti").hidden = true;
+      el("attesa-smazzata").hidden = true;
       setTimeout(() => {
         if (stato.fase !== "in_corso" || stato.scopa?.phase !== "roundOver" || stato.scopa.round !== round) return;
-        el("apri-punti").hidden = false;
+        el("attesa-smazzata").hidden = false;
+        chiudiPannelloGiocatori();
         if (!el("overlay-vittoria").open) apriRiepilogo();
       }, durataMossa || 0);
     }
@@ -1817,13 +1839,13 @@ function aggiornaCountdownTurno() {
     const avviso = document.getElementById("ripresa-scopa");
     if (avviso.textContent !== testo) {
       avviso.textContent = testo;
-      document.getElementById("apri-punti").textContent = "Rivedi punti · " + secondi + " s";
+      document.getElementById("attesa-smazzata").textContent = testo;
       document.getElementById("istruzione-turno").textContent = testo;
     }
   }
   const el = document.getElementById("countdown-turno");
   if (!stato.scadenzaTurno || stato.fase !== "in_corso") {
-    if (el) el.textContent = "⏱ --s";
+    if (el) el.textContent = "";
     return;
   }
 
@@ -1834,7 +1856,7 @@ function aggiornaCountdownTurno() {
     orologio.style.setProperty("--residuo", Math.min(100, secondi * 100000 / (stato.durataTurnoMs || 60000)) + "%");
   }
   if (el) {
-    el.textContent = "⏱ " + secondi + "s";
+    el.textContent = secondi + " s";
     el.classList.toggle("countdown-scaduto", secondi <= 5);
   }
 
@@ -1917,7 +1939,7 @@ function chiudiPannelloGiocatori() {
   const bottone = document.getElementById("btn-giocatori");
   if (bottone) {
     bottone.setAttribute("aria-expanded", "false");
-    bottone.setAttribute("aria-label", "Mostra giocatori");
+    bottone.setAttribute("aria-label", "Apri info partita");
   }
 }
 
@@ -2211,6 +2233,10 @@ window.MenuPartita.inizializza(() => {
 });
 
 const btnGiocatori = document.getElementById("btn-giocatori");
+el("chiudi-info").onclick = () => {
+  chiudiPannelloGiocatori();
+  btnGiocatori.focus();
+};
 if (btnGiocatori) {
   btnGiocatori.onclick = evento => {
     evento.stopPropagation();
@@ -2222,9 +2248,10 @@ if (btnGiocatori) {
       chiudiChat();
     }
     const aperto = pannello.classList.toggle("aperto");
+    if (aperto) pannello.scrollTop = 0;
     document.getElementById("backdrop-giocatori")?.classList.toggle("aperto", aperto);
     btnGiocatori.setAttribute("aria-expanded", aperto ? "true" : "false");
-    btnGiocatori.setAttribute("aria-label", aperto ? "Nascondi giocatori" : "Mostra giocatori");
+    btnGiocatori.setAttribute("aria-label", aperto ? "Chiudi info partita" : "Apri info partita");
   };
 }
 
@@ -2261,6 +2288,7 @@ document.getElementById("chat-input")?.addEventListener("keydown", evento => {
 
 document.addEventListener("keydown", evento => {
   if (evento.key !== "Escape") return;
+  if (btnGiocatori.getAttribute("aria-expanded") === "true") btnGiocatori.focus();
   chiudiMenu(true);
   chiudiChat();
   chiudiPannelloGiocatori();

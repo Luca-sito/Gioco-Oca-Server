@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="../videochiamata-due.css?v=layout-privacy-20261123">
   <link rel="stylesheet" href="../musica-youtube.css?v=rientro-lobby-1">
   <link rel="stylesheet" href="../spettatore.css?v=spettatori-20261123">
-  <link rel="stylesheet" href="scopa.css?v=5">
+  <link rel="stylesheet" href="scopa.css?v=6">
   <link rel="stylesheet" href="risultato.css?v=2">
 </head>
 <body class="caricamento-in-corso">
@@ -103,7 +103,7 @@
   <div id="mondo-ruotato">
     <section id="area-tabellone" aria-label="Tavolo di Scopa">
       <div id="mazzo" class="mazzo"><img src="carte/back.svg" alt=""><span id="rimaste">40</span></div>
-      <button type="button" class="link-punteggio" id="apri-punti" hidden>Ultimi punti</button>
+      <div id="attesa-smazzata" hidden></div>
       <button type="button" id="apri-finale" hidden>Risultato</button>
       <section class="postazione avversario" aria-label="Avversario">
         <div class="targhetta"><div class="orologio"></div><strong id="nome-altro">Avversario</strong><span id="punti-altro"></span></div>
@@ -151,15 +151,33 @@
 
   <div id="backdrop-giocatori"></div>
 
-  <aside id="pannello-giocatori" aria-label="Giocatori della partita">
-    <div id="riga-turno" aria-live="polite">Caricamento…</div>
-    <div id="smazzata"></div>
-    <div id="lista-giocatori"></div>
-  </aside>
-
   <div id="giocatori-wrapper">
-    <button type="button" id="btn-giocatori" aria-label="Mostra giocatori" aria-controls="pannello-giocatori" aria-expanded="false"><img class="icona-pulsante-gioco" src="../Immagini/Personemenugioco.png" alt="" aria-hidden="true"></button>
+    <button type="button" id="btn-giocatori" aria-label="Apri info partita" title="Info partita" aria-controls="pannello-giocatori" aria-expanded="false">
+      <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="currentColor">
+        <circle cx="16" cy="6" r="3.1"/>
+        <path d="M11 12h7v13h4v3H10v-3h3V15h-2Z"/>
+      </svg>
+    </button>
   </div>
+  <aside id="pannello-giocatori" aria-labelledby="titolo-info">
+    <header>
+      <h2 id="titolo-info">Info partita</h2>
+      <button type="button" id="chiudi-info" aria-label="Chiudi informazioni">×</button>
+    </header>
+    <div id="smazzata"></div>
+    <div class="turno-info">
+      <span id="riga-turno" aria-live="polite">Caricamento…</span>
+      <span id="countdown-turno"></span>
+    </div>
+    <div id="lista-giocatori">
+      <table id="schema-info" aria-label="Punteggi e prese">
+        <colgroup><col><col class="etichetta-info"><col></colgroup>
+        <thead><tr id="profili-info"></tr></thead>
+        <tbody id="punti-info"></tbody>
+        <tbody id="ultima-info"></tbody>
+      </table>
+    </div>
+  </aside>
 
   <div id="menu-wrapper">
     <button type="button" id="btn-menu" aria-label="Apri menu" aria-controls="pannello-menu" aria-expanded="false"><img class="icona-pulsante-gioco" src="../Immagini/Hamburgerbuttonmenugioco.png" alt="" aria-hidden="true"></button>
@@ -274,7 +292,7 @@
 <script src="catalogo-mazzi.js?v=2"></script>
 <script src="../preferenza-mazzo.js?v=2"></script>
 <script src="movimenti-carte.js?v=3"></script>
-<script src="risultato.js?v=2"></script>
-<script src="scopa.js?v=6"></script>
+<script src="risultato.js?v=3"></script>
+<script src="scopa.js?v=7"></script>
 </body>
 </html>

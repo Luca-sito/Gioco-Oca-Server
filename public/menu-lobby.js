@@ -3,17 +3,17 @@
 
   // Le select restano la fonte dei valori per i moduli esistenti e funzionano anche senza JS.
   const campi = {
-    numeroGiocatori: ["Numero giocatori", "M15 20v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2 M12 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0 M16 4a3.4 3.4 0 0 1 0 6.5 M17 13a5 5 0 0 1 5 5v2"],
-    tempo: ["Tempo di mossa", "M21 13a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M12 8v5l3 2 M10 1h4"],
-    puntiVittoria: ["Punti per vincere", "M6 3h12v5a6 6 0 0 1-12 0Z M6 5H2v1q0 5 5 5 M18 5h4v1q0 5-5 5 M12 14v6 M8 21h8"],
-    tipoPartita: ["Tipo partita", "M3 9h18v12H3Z M7 9V7a5 5 0 0 1 10 0v2 M12 14v3"],
-    mediaPartita: ["Chiamata del tavolo", "M15 9l6-3v12l-6-3 M2 6h13v12H2Z"],
-    tema: ["Tema", "M20 15a9 9 0 0 1-11-12 9.5 9.5 0 1 0 11 12Z"]
+    numeroGiocatori: ["Numero giocatori", IconeLobby.numeroGiocatori],
+    tempo: ["Tempo di mossa", IconeLobby.tempo],
+    puntiVittoria: ["Punti per vincere", IconeLobby.puntiVittoria],
+    tipoPartita: ["Tipo partita", IconeLobby.tipoPartita],
+    mediaPartita: ["Chiamata del tavolo", IconeLobby.mediaPartita],
+    tema: ["Tema", IconeLobby.tema]
   };
   const alternative = {
-    pubblica: "M3 10h18v11H3Z M7 10V7a5 5 0 0 1 10 0 M12 14v3",
-    off: "M3 3l18 18 M6 6H2v12h13v-3 M10 6h5v4l6-4v11",
-    chiaro: "M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0 M12 1v2 M12 21v2 M1 12h2 M21 12h2 M4 4l1 1 M19 19l1 1 M4 20l1-1 M19 5l1-1"
+    pubblica: IconeLobby.pubblica,
+    off: IconeLobby.off,
+    chiaro: IconeLobby.chiaro
   };
   function testo(opzione) {
     return opzione.text.replace(/^[^\p{L}\d]+/u, "");

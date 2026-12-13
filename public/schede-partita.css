@@ -26,15 +26,44 @@
 #partite .giocatori-mini { grid-area: giocatori; gap: 4px 7px; }
 #partite .info-partita {
   grid-area: dettagli;
-  gap: 4px 12px;
+  gap: 7px 15px;
   font-size: 14px;
   font-weight: 550;
   line-height: 1.35;
 }
 
 #partite .info-partita span {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
   max-width: 100%;
   overflow-wrap: anywhere;
+}
+
+#partite .icona-scheda {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  fill: none;
+  vertical-align: middle;
+}
+#partite .info-partita .icona-scheda { color: #af5100; }
+body.tema-scuro #partite .info-partita .icona-scheda { color: #ffce3b; }
+#partite .azioni-scheda .icona-scheda { margin: -2px 2px 0 0; }
+#partite .azioni-scheda button:disabled {
+  background:#e5e7eb;
+  color:#454955;
+  border-color:#cdd1d7;
+  opacity:1;
+}
+body.tema-scuro #partite .azioni-scheda button:disabled {
+  background:#3a3b40;
+  color:#e7e8ee;
+  border-color:#595b63;
 }
 
 #partite .mini-giocatore {

@@ -1828,11 +1828,11 @@ body.tema-scuro .giocatore-online{
 .segnalazione-invia:disabled{background:#cfd4d9 !important;border-color:#cfd4d9 !important;color:#fff !important;}
 
 </style>
-<link rel="stylesheet" href="../schede-partita.css?v=layout-privacy-20261123">
-<script src="../schede-partita.js?v=spettatori-20261123"></script>
+<link rel="stylesheet" href="../schede-partita.css?v=2">
+<script src="../schede-partita.js?v=2"></script>
 <script src="../rientro-lobby.js?v=2"></script>
 <link rel="stylesheet" href="../menu-lobby.css?v=1">
-<script defer src="../menu-lobby.js?v=1"></script>
+<script defer src="../menu-lobby.js?v=2"></script>
 </head>
 <body>
 <div id="contenitoreNotifiche" aria-live="polite"></div>
@@ -3064,10 +3064,6 @@ function mostraPartite(lista) {
     const eMia = partita.creatoDa === mioUid;
     const cePartecipo = partita.giocatori && partita.giocatori.some(g => g.uid === mioUid);
     const creatorePulito = pulisciTestoHtml(partita.creatore || "Giocatore");
-    const tempoPulito = pulisciTestoHtml(partita.tempo);
-    const testoModalitaSfida = partita.classificata === false
-      ? "🎲 Divertimento · ELO invariato"
-      : "🏆 Classifica · ELO attivo";
     const azioneSpettatore = SchedePartita.azioneSpettatore(partita, cePartecipo, "dama.html", stanza);
     let azioniHtml;
 
@@ -3076,12 +3072,12 @@ function mostraPartite(lista) {
       if (cePartecipo) {
         azioniHtml = `<button class="btn-riprendi-scheda" onclick="riprendiPartita('${partita.id}', ${partita.mediaAttiva === true})">Riprendi</button>`;
       } else {
-        azioniHtml = azioneSpettatore || `<button disabled>🎲 In corso</button>`;
+        azioniHtml = azioneSpettatore || `<button disabled>${SchedePartita.icona("avviata")} In corso</button>`;
       }
     } else if (eMia) {
       // Sei il creatore, partita ancora in attesa di giocatori
       let invito = "";
-      if (partita.modalita === "privata" && !piena) invito = `<button onclick="apriModalInvito('${partita.id}')">➕ Invita</button>`;
+      if (partita.modalita === "privata" && !piena) invito = `<button onclick="apriModalInvito('${partita.id}')">${SchedePartita.icona("invito")} Invita</button>`;
       if (partita.numGiocatoriAttuali <= 1) {
         // Nessuno si è ancora unito: puoi eliminare senza disturbare nessuno
         azioniHtml = invito + `<button class="btn-elimina-scheda" onclick="eliminaPartita()">Elimina</button>`;
@@ -3093,24 +3089,15 @@ function mostraPartite(lista) {
       // Ti sei unito ma non sei il creatore, partita non ancora avviata
       azioniHtml = `<button class="btn-alzati-scheda" onclick="alzatiDaPartita('${partita.id}')">Alzati</button>`;
     } else if (partita.modalita === "privata") {
-      azioniHtml = `<button disabled>🔒 Solo su invito</button>`;
+      azioniHtml = `<button disabled>${SchedePartita.icona("tipoPartita")} Solo su invito</button>`;
     } else {
       azioniHtml = `<button onclick="entraPartita('${partita.id}', ${partita.mediaAttiva === true})" ${piena ? 'disabled' : ''}>${piena ? 'Piena' : 'Entra'}</button>`;
     }
 
-    const chiamata = partita.mediaAttiva === true
-      ? (rilevaTipoDispositivoClient() === "cellulare" ? "🎙️ Chiamata attiva · solo audio" : "🎥 Webcam e microfono attivi")
-      : "🔇 Chiamata disattiva";
-    const dettagli = [
-      "🎲 " + creatorePulito,
-      partita.modalita === "privata" ? "🔒 Privata" : "🔓 Pubblica",
-      chiamata,
-      testoModalitaSfida,
-      "⏱ " + tempoPulito + " secondi",
-      "👥 " + Number(partita.numGiocatoriAttuali) + " su " + Number(partita.maxGiocatori)
-    ];
-    if (partita.spettatoriDisponibili) dettagli.push("👁 " + Number(partita.numSpettatori) + " su " + Number(partita.maxSpettatori) + " spettatori");
-    html += SchedePartita.disegna({ dettagli, giocatori: creaGiocatoriPartita(partita), azioni: azioniHtml });
+    html += SchedePartita.disegna({
+      partita, creatore: creatorePulito, cellulare: rilevaTipoDispositivoClient() === "cellulare",
+      giocatori: creaGiocatoriPartita(partita), azioni: azioniHtml
+    });
   });
   document.getElementById("partite").innerHTML = html;
   if (aspettaPropriaPartitaPrivata) {
