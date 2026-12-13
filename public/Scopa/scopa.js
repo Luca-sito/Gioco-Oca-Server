@@ -174,34 +174,6 @@ function mostraNotificaGioco(testo) {
   setTimeout(() => toast.remove(), 5000);
 }
 
-let timerFlashMessaggio = null;
-function mostraMessaggioGiocoGrande(testo, opzioni = {}) {
-  const overlay = document.getElementById("flash-messaggio-gioco");
-  const titolo = document.getElementById("flash-titolo-gioco");
-  const dettaglio = document.getElementById("flash-dettaglio-gioco");
-  const icona = document.getElementById("flash-icona-gioco");
-  if (!overlay || !titolo || !testo) return;
-
-  clearTimeout(timerFlashMessaggio);
-  titolo.textContent = testo;
-
-  if (dettaglio) {
-    dettaglio.textContent = opzioni.dettaglio || "";
-    dettaglio.hidden = !opzioni.dettaglio;
-  }
-  if (icona) {
-    icona.textContent = opzioni.icona || "";
-    icona.hidden = !opzioni.icona;
-  }
-
-  const durata = Math.max(900, Number(opzioni.durata) || 2200);
-  overlay.style.setProperty("--durata-flash-gioco", durata + "ms");
-  overlay.classList.remove("visibile");
-  void overlay.offsetWidth;
-  overlay.classList.add("visibile");
-  timerFlashMessaggio = setTimeout(() => overlay.classList.remove("visibile"), durata);
-}
-
 /* =========================================================
    AUDIO
    ========================================================= */
@@ -292,6 +264,12 @@ function suonaCarta(azione) {
     sfrega(.11, .08, 460, .55);
     sfrega(.115, .055, 3400, .18);
   }
+}
+function suonaScopa() {
+  if (document.hidden) return;
+  suonaTono(784, 150, "sine", 0.075, 50);
+  suonaTono(988, 170, "sine", 0.075, 140);
+  suonaTono(1319, 350, "sine", 0.08, 230);
 }
 function suonaTuoTurno() { suonaTono(660, 100, "sine", 0.04, 280); suonaTono(880, 120, "sine", 0.04, 380); }
 function suonaVittoria() { suonaTono(523, 130, "sine", 0.13, 0); suonaTono(659, 130, "sine", 0.13, 130); suonaTono(784, 130, "sine", 0.13, 260); suonaTono(1047, 260, "sine", 0.14, 390); }
@@ -1462,6 +1440,18 @@ let mazzoAttivo;
 function immagineCarta(carta) {
   return "mazzi/" + mazzoAttivo.id + "/" + carta + ".webp?v=2";
 }
+function allineaCarta(img, carta) {
+  const [seme, valore] = carta.split("-");
+  const mazzo = centraturaMazzi[mazzoAttivo.id];
+  if (!mazzo) return;
+  const [x, y] = mazzo[seme][Number(valore) - 1];
+  const contenitore = img.parentElement;
+  contenitore.style.backgroundColor = mazzo.carta;
+  if (mazzoAttivo.tipo === "tedesco" || (Number(valore) > 7 && ["sarde", "triestine"].includes(mazzoAttivo.id))) {
+    contenitore.dataset.valoreScopa = valore;
+  }
+  if (x || y) img.style.transform = "translate(" + x + "%," + y + "%)";
+}
 function semeVisibile(seme) {
   if (mazzoAttivo.tipo === "tedesco") {
     return {denari:"campanelli", coppe:"cuori", spade:"foglie", bastoni:"ghiande"}[seme];
@@ -1520,10 +1510,6 @@ function cartaVisibile(carta, zona, selezionata, abilitata) {
   bottone.className = "carta";
   bottone.dataset.carta = carta;
   bottone.dataset.zona = zona;
-  const valore = carta.split("-")[1];
-  if (mazzoAttivo.tipo === "tedesco" || (Number(valore) > 7 && ["sarde", "triestine"].includes(mazzoAttivo.id))) {
-    bottone.dataset.valoreScopa = valore;
-  }
   bottone.title = nomeCarta(carta);
   bottone.setAttribute("aria-label", nomeCarta(carta));
   bottone.setAttribute("aria-pressed", String(selezionata));
@@ -1535,6 +1521,7 @@ function cartaVisibile(carta, zona, selezionata, abilitata) {
   img.draggable = false;
   img.src = immagineCarta(carta);
   bottone.append(img);
+  allineaCarta(img, carta);
   return bottone;
 }
 function scegliDallaMano(carta, daTastiera = false) {
@@ -1593,15 +1580,14 @@ function renderTavolo() {
   el("nome-altro").textContent = nomePosto(altro);
   for (const [indice, id] of [[posto,"punti-locali"],[altro,"punti-altro"]]) {
     const scope = s.sweeps[indice];
-    el(id).textContent = s.scores[indice] + " pt · " + scope + (scope === 1 ? " scopa" : " scope");
+    el(id).textContent = s.scores[indice] + " pt";
     const attivo = stato.fase === "in_corso" && s.phase === "playing" && s.turn === indice;
     el(id).closest(".postazione").classList.toggle("di-mano", attivo);
     el(id).closest(".postazione").querySelector(".orologio").textContent = nomePosto(indice).slice(0, 1).toUpperCase();
-    const pila = el(indice === posto ? "prese-locali" : "prese-altro");
-    const numero = s.capturedCounts[indice];
-    pila.querySelector("span").textContent = String(numero);
-    pila.classList.toggle("vuota", numero === 0);
-    pila.setAttribute("aria-label", numero + " carte prese da " + nomePosto(indice));
+    const badge = el(indice === posto ? "scope-locali" : "scope-altro");
+    badge.hidden = scope === 0;
+    badge.querySelector("b").textContent = String(scope);
+    badge.querySelector("small").textContent = scope === 1 ? "Scopa" : "Scope";
   }
   el("smazzata").textContent = "Smazzata " + s.round + " · a " + s.target + " punti";
   el("rimaste").textContent = s.deckCount ? String(s.deckCount) : "";
@@ -1809,8 +1795,8 @@ function applicaStato(partita) {
     }
   }
   if (mossaNuova && stato.fase === "in_corso") {
-    if (stato.scopa?.lastMove?.scopa) mostraMessaggioGiocoGrande("Scopa!", {dettaglio:nomePosto(stato.scopa.lastMove.seat), durata:1050});
-    if (mioTurno()) suonaTuoTurno();
+    if (passoSingolo && stato.scopa?.lastMove?.scopa) suonaScopa();
+    else if (mioTurno()) suonaTuoTurno();
   }
   if (stato.fase === "in_corso" && stato.scopa?.phase === "roundOver") {
     if (precedente.scopa?.phase !== "roundOver") {

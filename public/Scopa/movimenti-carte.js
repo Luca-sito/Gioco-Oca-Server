@@ -3,8 +3,8 @@
 
   const retro = "carte/back.svg";
   const posa = 250;
-  const evidenzaPresa = 800;
-  const raccolta = 360;
+  const pausaPresa = 800;
+  const raccolta = 470;
   const area = document.getElementById("area-tabellone");
   const inCorso = new Set();
   const timerAttivi = new Set();
@@ -89,21 +89,21 @@
       locale: zona("mano-locale", limiti), altro: zona("mano-altra", limiti),
       tavolo: zona("carte-tavolo", limiti),
       mazzo: misura(document.querySelector("#mazzo img"), limiti),
-      centro: misura(document.getElementById("carte-tavolo"), limiti),
-      targhettaLocale: misura(area.querySelector(".giocatore .targhetta"), limiti),
-      targhettaAltro: misura(area.querySelector(".avversario .targhetta"), limiti)
+      centro: misura(document.getElementById("carte-tavolo"), limiti)
     };
   }
 
-  function vola(src, percorso, durata, ritardo = 0, evidenzia = false) {
+  function vola(src, percorso, durata, ritardo = 0, carta = null) {
     if (!src) return;
-    const img = document.createElement("img");
-    img.src = src;
-    img.alt = "";
+    const img = document.createElement("div");
     img.setAttribute("aria-hidden", "true");
     img.className = "scopa-carta-in-volo";
-    img.style.cssText = "position:absolute;pointer-events:none;z-index:1;object-fit:contain;border-radius:6%;margin:0;max-width:none;max-height:none;opacity:0;";
-    if (src === retro) img.style.filter = "grayscale(1) contrast(1.13)";
+    const figura = document.createElement("img");
+    figura.alt = "";
+    figura.src = src;
+    img.append(figura);
+    if (carta) window.allineaCarta(figura, carta);
+    else img.style.filter = "grayscale(1) contrast(1.13)";
     // Fissa il formato più grande per evitare di ridimensionare e ridisegnare l'immagine a ogni frame.
     const base = percorso.reduce((prima, seconda) => prima.h >= seconda.h ? prima : seconda);
     img.style.width = base.w + "px";
@@ -118,10 +118,6 @@
     }));
     area.append(img);
     anima(img, fotogrammi, {duration: durata, delay: ritardo}, () => img.remove());
-    if (evidenzia) {
-      const alone = {boxShadow:"0 0 0 2px #c12450, 0 0 13px 3px #ab134aa8"};
-      anima(img, [alone, alone], {duration: evidenzaPresa, delay: posa});
-    }
   }
 
   function nascondiFino(elemento, durata) {
@@ -155,22 +151,28 @@
     });
   }
 
-  function destinazioneMano(vista, locale) {
-    const nome = locale ? vista.targhettaLocale : vista.targhettaAltro;
-    if (!nome) return {x:area.clientWidth / 2, y:locale ? area.clientHeight : 0, w:12, h:20, angolo:0};
-    return {...nome, h: nome.h * .8, w: nome.h * .5, angolo: locale ? 12 : 168};
+  function destinazioneMano(formato, locale) {
+    // Il mazzetto esce dal tavolo intero, anche quando il giocatore non ha più carte.
+    return {...formato, x:area.clientWidth / 2, y:locale ? area.clientHeight + formato.h : -formato.h,
+      angolo:locale ? 6 : 174};
   }
 
-  function posizionePresa(tavolo, origine, centro, locale) {
-    const formato = tavolo[0].posizione;
+  function posizionePresa(tavolo, centro, locale) {
+    const {w,h} = tavolo[0].posizione;
     const lato = locale ? 1 : -1;
-    const margine = lato * Math.max(...tavolo.map(({posizione}) => lato * posizione.y + posizione.h / 2));
-    const spazio = Math.max(0, lato * (origine.y - margine) - origine.h / 2);
-    const altezza = Math.min(formato.h, Math.max(formato.h * .66, spazio - 18));
-    return {
-      x: centro.x, y: margine + lato * Math.min(altezza / 2 + 9, spazio / 2),
-      w: formato.w * altezza / formato.h, h: altezza, angolo: locale ? 3 : 177
-    };
+    const bordo = Math.max(...tavolo.map(({posizione}) => lato * posizione.y));
+    const limite = locale ? area.clientHeight - h * 1.95 : -h * 1.18;
+    const y = lato * Math.min(bordo + h + 7, limite);
+    // Con più file cerca lo spazio libero più vicino, senza ridurre il formato.
+    for (let passo = 0; passo * (w + 7) + w / 2 < centro.w / 2; passo++) {
+      for (const verso of passo ? [1,-1] : [1]) {
+        const x = centro.x + verso * passo * (w + 7);
+        if (tavolo.every(({posizione:p}) => Math.abs(p.x - x) >= w + 3 || Math.abs(p.y - y) >= h + 3)) {
+          return {x, y, w, h, angolo:locale ? 3 : 177};
+        }
+      }
+    }
+    return {x:centro.x, y, w, h, angolo:locale ? 3 : 177};
   }
 
   function riposiziona(vecchia, nuova, ritardo = 0) {
@@ -196,15 +198,15 @@
       (sulTavolo?.src || window.immagineCarta(mossa.card));
     const catturate = vecchia.tavolo.filter(c => mossa.captured.includes(c.id));
     const presa = catturate.length > 0;
-    const pila = destinazioneMano(vecchia, locale);
     const risultato = nuovaSmazzata ? attuale.ultimaSmazzata : stato.roundResult;
-    const ultimaPila = destinazioneMano(vecchia, risultato?.lastCapture === (stato.seat === 1 ? 1 : 0));
     const avanzi = risultato?.leftovers || [];
     const ultimoScarto = avanzi.includes(mossa.card);
     const bersaglio = (presa || ultimoScarto) && vecchia.tavolo.length
-      ? posizionePresa(vecchia.tavolo, origine.posizione, nuova.centro, locale)
+      ? posizionePresa(vecchia.tavolo, nuova.centro, locale)
       : sulTavolo?.posizione || {...origine.posizione, x: nuova.centro.x, y: nuova.centro.y};
-    const inizioPresa = posa + evidenzaPresa;
+    const pila = destinazioneMano(bersaglio, locale);
+    const ultimaPila = destinazioneMano(bersaglio, risultato?.lastCapture === (stato.seat === 1 ? 1 : 0));
+    const inizioPresa = posa + pausaPresa;
     const finePresa = inizioPresa + raccolta;
     // Gli scarti finali spettano a chi ha preso per ultimo e si raccolgono a parte, senza alone.
     const inizioAvanzi = (presa ? finePresa : posa) + 200;
@@ -212,10 +214,12 @@
     if (presa) programma(inizioPresa, () => window.suonaCarta?.("raccolta"));
     if (avanzi.length) programma(inizioAvanzi, () => window.suonaCarta?.("raccolta"));
     const durata = presa ? finePresa : ultimoScarto ? fineAvanzi : posa;
-    const percorso = [origine.posizione, {...bersaglio, offset: posa / durata}];
-    if (presa) percorso.push({...bersaglio, offset: inizioPresa / durata}, pila);
+    const partenza = {...origine.posizione, w:bersaglio.w, h:bersaglio.h};
+    const percorso = [partenza, {...bersaglio, offset: posa / durata}];
+    // Prima si sovrappongono le carte, poi scivolano insieme verso chi ha preso.
+    const unione = {...bersaglio, offset:(inizioPresa + raccolta * .45) / finePresa};
+    if (presa) percorso.push(unione, pila);
     if (ultimoScarto) percorso.push({...bersaglio, offset: inizioAvanzi / durata}, ultimaPila);
-    vola(immaginePubblica, percorso, durata, 0, presa);
     const nuovaMano = locale ? nuova.locale : nuova.altro;
     mano.filter(carta => carta !== origine).forEach((carta, indice) => riposiziona(carta, nuovaMano[indice]));
     if (sulTavolo) nascondiFino(sulTavolo.elemento, posa);
@@ -226,13 +230,14 @@
         vola(carta.src, [
           carta.posizione,
           {...carta.posizione, offset: (fine - raccolta) / fine},
-          inclusa ? pila : ultimaPila
-        ], fine, 0, inclusa);
+          ...(inclusa ? [unione, pila] : [ultimaPila])
+        ], fine, 0, carta.id);
       } else {
         const rimasta = nuova.tavolo.find(restante => restante.id === carta.id);
         riposiziona(carta, rimasta, presa ? inizioPresa : 0);
       }
     }
+    vola(immaginePubblica, percorso, durata, 0, mossa.card);
     return avanzi.length ? fineAvanzi : durata;
   }
 

@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="../videochiamata-due.css?v=layout-privacy-20261123">
   <link rel="stylesheet" href="../musica-youtube.css?v=rientro-lobby-1">
   <link rel="stylesheet" href="../spettatore.css?v=spettatori-20261123">
-  <link rel="stylesheet" href="scopa.css?v=7">
+  <link rel="stylesheet" href="scopa.css?v=8">
   <link rel="stylesheet" href="risultato.css?v=2">
 </head>
 <body class="caricamento-in-corso">
@@ -106,27 +106,21 @@
       <div id="attesa-smazzata" hidden></div>
       <button type="button" id="apri-finale" hidden>Risultato</button>
       <section class="postazione avversario" aria-label="Avversario">
-        <div class="targhetta"><div class="orologio"></div><strong id="nome-altro">Avversario</strong><span id="punti-altro"></span></div>
+        <div class="targhetta"><div class="orologio"></div><strong id="nome-altro">Avversario</strong><span id="punti-altro"></span>
+          <div id="scope-altro" class="badge-scope" hidden><b></b><small></small></div>
+        </div>
         <div id="mano-altra" class="mano-coperta"></div>
-        <div id="prese-altro" class="pila-prese"><img src="carte/back.svg" alt=""><div><small>Prese</small><span>0</span></div></div>
       </section>
       <div id="carte-tavolo" class="carte-tavolo" role="group" aria-label="Carte sul tavolo"></div>
       <div id="ultima-giocata" class="ultima-giocata" aria-live="polite"></div>
       <section class="postazione giocatore" aria-label="Giocatore">
-        <div class="targhetta"><div class="orologio"></div><strong id="nome-locale">Tu</strong><span id="punti-locali"></span></div>
+        <div class="targhetta"><div class="orologio"></div><strong id="nome-locale">Tu</strong><span id="punti-locali"></span>
+          <div id="scope-locali" class="badge-scope" hidden><b></b><small></small></div>
+        </div>
         <div id="mano-locale" class="mano-locale" role="group" aria-label="La tua mano"></div>
-        <div id="prese-locali" class="pila-prese"><img src="carte/back.svg" alt=""><div><small>Prese</small><span>0</span></div></div>
       </section>
       <div class="azioni-tavolo"><span id="istruzione-turno" role="status">Attesa dei giocatori…</span></div>
     </section>
-  </div>
-
-  <div id="flash-messaggio-gioco" role="status" aria-live="assertive" aria-atomic="true">
-    <div class="flash-messaggio-contenuto">
-      <span id="flash-icona-gioco" class="flash-messaggio-icona" aria-hidden="true" hidden></span>
-      <strong id="flash-titolo-gioco" class="flash-messaggio-titolo"></strong>
-      <span id="flash-dettaglio-gioco" class="flash-messaggio-dettaglio" hidden></span>
-    </div>
   </div>
 
   <section id="videochiamata" class="nascosto" aria-label="Videochiamata della partita">
@@ -291,8 +285,9 @@
 <script src="../menu-partita.js?v=menu-partita-1"></script>
 <script src="catalogo-mazzi.js?v=2"></script>
 <script src="../preferenza-mazzo.js?v=2"></script>
-<script src="movimenti-carte.js?v=3"></script>
+<script src="centratura-mazzi.js?v=1"></script>
+<script src="movimenti-carte.js?v=4"></script>
 <script src="risultato.js?v=3"></script>
-<script src="scopa.js?v=7"></script>
+<script src="scopa.js?v=8"></script>
 </body>
 </html>
