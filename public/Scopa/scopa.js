@@ -1383,9 +1383,10 @@ function mostraPresentazioneSfida() {
   const testoModalita = document.getElementById("sfida-modalita-testo");
   const descrizione = document.getElementById("sfida-descrizione-modalita");
   const statoSfida = document.getElementById("sfida-stato");
+  const traguardo = "Scopa a " + (stato.scopa?.target ?? 11) + " punti";
   if (testoModalita) testoModalita.textContent = classificata
-    ? "Partita classificata · Scopa · ELO attivo"
-    : "Partita Divertimento · Scopa · ELO invariato";
+    ? traguardo + " · Classifica · ELO attivo"
+    : traguardo + " · Divertimento · ELO invariato";
   if (descrizione) descrizione.textContent = classificata
     ? "Giocatori reali · il risultato modifica il rating ELO della modalità Scopa"
     : "Giocatori reali · questa partita non modifica il rating ELO";

@@ -9438,6 +9438,7 @@ function creaModuloGiocoDaTavolo(deps, { gioco, nomeGioco, coloreIniziale, tempo
       creatore: p.creatore,
       creatoDa: p.creatoDa,
       tempo: p.tempo,
+      ...(regoleScopa ? regoleScopa.opzioni(p) : {}),
       modalita: p.modalita,
       classificata: p.classificata !== false,
       maxGiocatori: 2,
@@ -10002,6 +10003,7 @@ function creaModuloGiocoDaTavolo(deps, { gioco, nomeGioco, coloreIniziale, tempo
         creatore: c.nickname || "Giocatore",
         creatoDa: uid,
         tempo,
+        ...(regoleScopa ? regoleScopa.opzioni(dati) : {}),
         modalita: dati.modalita === "privata" ? "privata" : "pubblica",
         classificata: dati.classificata !== false,
         maxGiocatori: 2,
@@ -10122,6 +10124,7 @@ function creaModuloGiocoDaTavolo(deps, { gioco, nomeGioco, coloreIniziale, tempo
         stanza,
         daUid: uid,
         daNome: c.nickname || partita.creatore,
+        ...(regoleScopa ? regoleScopa.opzioni(partita) : {}),
         mediaAttiva: partita.mediaAttiva === true
       });
       inviaSocket(socket, {

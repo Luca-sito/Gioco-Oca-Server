@@ -6,9 +6,10 @@ const creaScopa = require("../scopa/server.cjs");
 const motore = require("../scopa/motore.cjs");
 const regole = creaScopa("segreto-locale-per-test");
 
-function nuova() {
+function nuova(puntiVittoria) {
   const partita = {
     id: "scopa_prova", numeroMossa: 0,
+    puntiVittoria,
     giocatori: {alice: {colore: "bianco"}, bruno: {colore: "nero"}}
   };
   regole.avvia(partita);
@@ -98,8 +99,47 @@ test("il 4 prende due 2 solo in assenza di un 4 sul tavolo", () => {
   assert.deepEqual(motore.legalCaptures("coppe-4", [...coppia, "bastoni-4"]), [["bastoni-4"]]);
 });
 
-test("distribuisce le smazzate successive e termina solo con il vincitore a 11 o più", () => {
-  const partita = nuova();
+test("in attesa e dopo il ripristino vale la scelta del creatore, di default 11", () => {
+  for (const [valore, punti] of [[7, 7], ["7", 7], [11, 11], [undefined, 11], [1, 11], ["7abc", 11]]) {
+    const attesa = regole.salva({puntiVittoria: valore});
+    assert.deepEqual(attesa, {puntiVittoria: punti});
+    const partita = nuova(attesa.puntiVittoria);
+    const ripresa = {...nuova(), ...regole.salva(partita)};
+    regole.ripristina(ripresa);
+    assert.equal(regole.opzioni(ripresa).puntiVittoria, punti);
+    for (const uid of ["alice", "bruno", "spettatore"]) {
+      assert.equal(regole.vista(ripresa, uid).scopa.target, punti);
+    }
+  }
+});
+
+test("il 7 a 4 chiude il tavolo a 7, mentre a 11 si prosegue e il pareggio non chiude mai", () => {
+  for (const [target, totale, avversario, vincitore] of [
+    [7, 7, 4, "bianco"], [11, 7, 4, undefined],
+    [7, 7, 7, undefined], [11, 11, 11, undefined]
+  ]) {
+    const partita = nuova(target);
+    const stato = partita.motoreScopa;
+    const card = "denari-4";
+    const table = ["coppe-4"];
+    const resto = motore.DECK.filter(c => c !== card && !table.includes(c));
+    const bruno = resto.filter(c => !c.endsWith("-7") && !c.startsWith("denari")).slice(0, 16);
+    Object.assign(stato, {
+      turn: 0, dealer: 0, hands: [[card], []], deck: [], table,
+      captured: [resto.filter(c => !bruno.includes(c)), bruno],
+      scores: [totale - 4, avversario]
+    });
+    const esito = regole.gioca(partita, "alice", {numeroMossa: 0, card, capture: [...table], puntiVittoria: 1});
+    assert.equal(esito.ok, true);
+    assert.equal(esito.vincitore, vincitore);
+    assert.deepEqual(stato.scores, [totale, avversario]);
+    assert.equal(stato.target, target);
+    assert.equal(stato.round, vincitore ? 1 : 2);
+  }
+});
+
+for (const traguardo of [7, 11]) test(`distribuisce le smazzate successive fino alla vittoria a ${traguardo} punti`, () => {
+  const partita = nuova(traguardo);
   const scores = [0, 0];
   let vincitore;
   while (!vincitore) {
@@ -116,6 +156,7 @@ test("distribuisce le smazzate successive e termina solo con il vincitore a 11 o
       riepilogo.points.forEach((punti, i) => { scores[i] += punti.total; });
       assert.deepEqual(scores, partita.motoreScopa.scores);
       if (!vincitore) {
+        assert.ok(Math.max(...scores) < traguardo || scores[0] === scores[1]);
         assert.deepEqual(partita.motoreScopa.hands.map(mano => mano.length), [3, 3]);
         const ripresa = {...partita, ...regole.salva(partita)};
         regole.ripristina(ripresa);
@@ -125,5 +166,5 @@ test("distribuisce le smazzate successive e termina solo con il vincitore a 11 o
   }
   const indice = vincitore === "bianco" ? 0 : 1;
   assert.equal(partita.motoreScopa.winner, indice);
-  assert.ok(scores[indice] >= 11 && scores[indice] > scores[1 - indice]);
+  assert.ok(scores[indice] >= traguardo && scores[indice] > scores[1 - indice]);
 });

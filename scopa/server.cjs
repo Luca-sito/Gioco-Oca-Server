@@ -9,8 +9,13 @@ const mescola = () => crypto.randomInt(0x100000000) / 0x100000000;
 module.exports = function creaScopa(segreto) {
   const chiave = crypto.hkdfSync("sha256", segreto, "", "giochisocieta/scopa/partite/v1", 32);
 
+  // I tavoli creati prima dell'introduzione della scelta restano a 11 punti.
+  function opzioni({puntiVittoria}) {
+    return {puntiVittoria: puntiVittoria === 7 || puntiVittoria === "7" ? 7 : motore.TARGET};
+  }
+
   function avvia(partita) {
-    partita.motoreScopa = motore.newMatch({rng: mescola});
+    partita.motoreScopa = motore.newMatch({target: opzioni(partita).puntiVittoria, rng: mescola});
     partita.turno = colori[partita.motoreScopa.turn];
   }
 
@@ -51,7 +56,7 @@ module.exports = function creaScopa(segreto) {
   // Salva anche mani vuote e ordine del mazzo al riavvio. La fotografia privata
   // viene cifrata prima di entrare nel ramo Firebase condiviso con i dati di stanza.
   function salva(partita) {
-    if (!partita.motoreScopa) return {};
+    if (!partita.motoreScopa) return opzioni(partita);
     const iv = crypto.randomBytes(12);
     const cifra = crypto.createCipheriv("aes-256-gcm", chiave, iv);
     cifra.setAAD(Buffer.from(partita.id));
@@ -67,10 +72,11 @@ module.exports = function creaScopa(segreto) {
     decifra.setAuthTag(blob.subarray(12, 28));
     const dati = JSON.parse(Buffer.concat([decifra.update(blob.subarray(28)), decifra.final()]).toString("utf8"));
     partita.motoreScopa = dati.stato;
+    partita.puntiVittoria = dati.stato.target;
     partita.ultimaSmazzata = dati.ultimaSmazzata;
     partita.turno = colori[dati.stato.turn];
     delete partita.salvataggioCarte;
   }
 
-  return {avvia, vista, gioca, salva, ripristina};
+  return {opzioni, avvia, vista, gioca, salva, ripristina};
 };

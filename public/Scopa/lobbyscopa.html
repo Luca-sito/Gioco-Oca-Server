@@ -82,6 +82,12 @@ h3{
 .box p{
     font-weight:bold;
 }
+@media (max-height:760px){
+    .sinistra .box > p,
+    #contenutoMobile[data-vista="crea"] > p{
+        margin:7px 0;
+    }
+}
 select,
 button,
 input{
@@ -1776,6 +1782,11 @@ body.tema-scuro .giocatore-online{
       <select id="numeroGiocatori" disabled aria-label="Numero giocatori fisso: 2">
         <option value="2">2 giocatori</option>
       </select>
+      <p><label for="puntiVittoria">Punti per vincere</label></p>
+      <select id="puntiVittoria">
+        <option value="7">7 punti</option>
+        <option value="11" selected>11 punti</option>
+      </select>
       <p>Tempo di mossa</p>
       <select id="tempo" aria-label="Tempo di mossa">
         <option value="15">15 secondi</option>
@@ -2481,6 +2492,11 @@ CREA TAVOLO
 <select id="numeroGiocatoriMobile" disabled aria-label="Numero giocatori fisso: 2">
 <option value="2">2 giocatori</option>
 </select>
+<p><label for="puntiVittoriaMobile">Punti per vincere</label></p>
+<select id="puntiVittoriaMobile">
+<option value="7">7 punti</option>
+<option value="11" selected>11 punti</option>
+</select>
 <p>Tempo di mossa</p>
 <select id="tempoMobile" aria-label="Tempo di mossa">
 <option value="15">15 secondi</option>
@@ -2529,6 +2545,7 @@ async function creaPartitaMobile() {
   const inviato = inviaMessaggioSocket({
     tipo: "creaPartita",
     tempo: leggiTempoPartita("tempoMobile"),
+    puntiVittoria: Number(document.getElementById("puntiVittoriaMobile").value),
     classificata: modalitaPartitaSelezionata === "classificata",
     modalita: tipo,
     maxGiocatori: "2",
@@ -2886,6 +2903,7 @@ async function creaPartita() {
   const inviato = inviaMessaggioSocket({
     tipo: "creaPartita",
     tempo: leggiTempoPartita("tempo"),
+    puntiVittoria: Number(document.getElementById("puntiVittoria").value),
     classificata: modalitaPartitaSelezionata === "classificata",
     modalita: tipo,
     maxGiocatori: "2",
@@ -2958,6 +2976,7 @@ function mostraPartite(lista) {
       partita.modalita === "privata" ? "🔒 Privata" : "🔓 Pubblica",
       chiamata,
       testoModalitaSfida,
+      "🎯 " + (partita.puntiVittoria === 7 ? 7 : 11) + " punti",
       "⏱ " + tempoPulito + " secondi",
       "👥 " + Number(partita.numGiocatoriAttuali) + " su " + Number(partita.maxGiocatori)
     ];
@@ -3784,7 +3803,8 @@ function mostraInvitoRicevuto(dati) {
     : "🔇 Webcam e microfono sono disattivi.";
 
   document.getElementById("testoInvitoRicevuto").textContent =
-    "🎲 " + dati.daNome + " ti ha invitato a giocare! " + testoMediaInvito;
+    "🎲 " + dati.daNome + " ti ha invitato a una partita di Scopa a " +
+    (dati.puntiVittoria === 7 ? 7 : 11) + " punti. " + testoMediaInvito;
   document.getElementById("cardInvitoRicevuto").classList.remove("nascosto");
 }
 async function rispondiInvito(accettato) {
