@@ -260,5 +260,9 @@
     if (evento.target.closest("#mano-locale .carta:enabled")) ferma();
   }, true);
   document.addEventListener("visibilitychange", ferma);
-  window.MovimentiScopa = {prima, dopo, ferma, inCorso: () => inCorso.size > 0};
+  function distribuisciSmazzata(stato) {
+    const vista = prima();
+    if (vista) distribuisci(vista, stato, true, 0);
+  }
+  window.MovimentiScopa = {prima, dopo, ferma, distribuisciSmazzata, inCorso: () => inCorso.size > 0};
 })();

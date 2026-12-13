@@ -24,7 +24,8 @@ module.exports = function creaScopa(segreto) {
     const indice = colori.indexOf(partita.giocatori[uid]?.colore);
     return {
       scopa: motore.view(partita.motoreScopa, indice < 0 ? null : indice),
-      ultimaSmazzata: partita.ultimaSmazzata || null
+      ultimaSmazzata: partita.ultimaSmazzata || null,
+      ripresaScopa: partita.motoreScopa.ripresaScopa || null
     };
   }
 
@@ -47,10 +48,31 @@ module.exports = function creaScopa(segreto) {
       if (stato.phase === "matchOver") {
         return {ok: true, vincitore: colori[stato.winner]};
       }
-      motore.nextRound(stato, mescola);
+      // Durante il riepilogo nessuna mano è distribuita e il tempo di mossa è fermo.
+      stato.ripresaScopa = Date.now() + 15000;
+      partita.turno = null;
+      return {ok: true};
     }
     partita.turno = colori[stato.turn];
     return {ok: true};
+  }
+
+  function pronto(partita, uid, numeroMossa) {
+    if (partita.motoreScopa?.phase !== "roundOver" || numeroMossa !== partita.numeroMossa ||
+        !Object.hasOwn(partita.giocatori, uid)) return false;
+    partita.prontiScopa ??= new Set();
+    partita.prontiScopa.add(uid);
+    return partita.prontiScopa.size === 2;
+  }
+
+  function riprendi(partita) {
+    const stato = partita.motoreScopa;
+    if (stato?.phase !== "roundOver") return false;
+    delete partita.prontiScopa;
+    delete stato.ripresaScopa;
+    motore.nextRound(stato, mescola);
+    partita.turno = colori[stato.turn];
+    return true;
   }
 
   // Salva anche mani vuote e ordine del mazzo al riavvio. La fotografia privata
@@ -74,9 +96,9 @@ module.exports = function creaScopa(segreto) {
     partita.motoreScopa = dati.stato;
     partita.puntiVittoria = dati.stato.target;
     partita.ultimaSmazzata = dati.ultimaSmazzata;
-    partita.turno = colori[dati.stato.turn];
+    partita.turno = colori[dati.stato.turn] || null;
     delete partita.salvataggioCarte;
   }
 
-  return {opzioni, avvia, vista, gioca, salva, ripristina};
+  return {opzioni, avvia, vista, gioca, pronto, riprendi, salva, ripristina};
 };

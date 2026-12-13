@@ -3,6 +3,13 @@
 window.mostraRisultatoScopa = function (partita) {
   const dialogo = document.getElementById("overlay-vittoria");
   const dati = partita.scopa;
+  const intermedio = partita.fase !== "terminata";
+  const pausa = intermedio && dati.phase === "roundOver";
+  dialogo.classList.toggle("intermedio", intermedio);
+  dialogo.querySelector('[role="tablist"]').setAttribute("aria-label", intermedio ? "Punti della smazzata" : "Fine partita");
+  el("tab-elo").hidden = intermedio;
+  el("ripresa-scopa").hidden = !pausa;
+  for (const id of ["finale-risultato", "finale-dettagli", "finale-elo"]) el(id).replaceChildren();
   const mioPosto = dati?.seat === 1 ? 1 : 0;
   const posti = [mioPosto, 1 - mioPosto];
   const giocatori = giocatoriStato();
@@ -41,12 +48,15 @@ window.mostraRisultatoScopa = function (partita) {
   }
 
   const vincitore = sfidanti.find(g => g.vincitore);
-  if (vincitore) {
+  if (intermedio) {
+    el("testo-vincitore").replaceChildren(elemento("strong", "Smazzata " + partita.ultimaSmazzata.round));
+  } else if (vincitore) {
     el("testo-vincitore").replaceChildren(elemento("strong", vincitore.nome), " vince");
   } else {
     el("testo-vincitore").textContent = "Partita in parità";
   }
-  el("scopa-motivo-fine").textContent = dati?.roundResult ? "" : partita.motivoFine || "";
+  el("scopa-motivo-fine").textContent = intermedio ? "Partita a " + dati.target + " punti" :
+    dati?.phase === "matchOver" ? "" : partita.motivoFine || "";
   el("finale-sfida").replaceChildren(profilo(sfidanti[0]), elemento("b", "VS"), profilo(sfidanti[1]));
 
   function riga(pannello, titolo, valori, classe) {
@@ -59,7 +69,7 @@ window.mostraRisultatoScopa = function (partita) {
   }
 
   // In caso di abbandono o tempo scaduto la smazzata incompleta non assegna punti.
-  const ultima = dati?.roundResult;
+  const ultima = intermedio ? partita.ultimaSmazzata : dati?.roundResult;
   const punti = posti.map(i => ultima?.points[i]);
   const totali = posti.map(i => dati?.scores[i] ?? 0);
   const seme = semeVisibile("denari");
@@ -71,7 +81,7 @@ window.mostraRisultatoScopa = function (partita) {
   const dettagli = el("finale-dettagli");
   if (ultima) {
     riga(risultato, "Precedente", totali.map((n, i) => n - punti[i].total), "precedente");
-    const celle = riga(risultato, "Attuale", punti.map(p => p.total), "attuale");
+    const celle = riga(risultato, "Smazzata", punti.map(p => p.total), "attuale");
     celle.forEach((cella, indice) => {
       for (const [chiave, voce] of voci) {
         const valore = punti[indice][chiave];
@@ -99,7 +109,7 @@ window.mostraRisultatoScopa = function (partita) {
     riga(dettagli, "Carte raccolte", posti.map(i => dati?.capturedCounts[i]));
     riga(dettagli, "Scope", posti.map(i => dati?.sweeps[i]));
   }
-  riga(risultato, "Finale", totali, "totale");
+  riga(risultato, intermedio ? "Totale" : "Finale", totali, "totale");
 
   const elo = el("finale-elo");
   const esiti = sfidanti.map(g => g.risultato);
@@ -119,30 +129,47 @@ window.mostraRisultatoScopa = function (partita) {
   const raccolte = dati?.capturedCounts[mioPosto] ?? 0;
   el("finale-carte").textContent = raccolte + (raccolte === 1 ? " carta" : " carte");
 
-  const schede = Array.from(dialogo.querySelectorAll('[role="tab"]'));
-  function seleziona(scelta) {
+  const schede = Array.from(dialogo.querySelectorAll('[role="tab"]:not([hidden])'));
+  function seleziona(scelta, focus = true) {
     for (const scheda of schede) {
       const attiva = scelta === scheda;
       scheda.tabIndex = attiva ? 0 : -1;
       scheda.setAttribute("aria-selected", String(attiva));
       el(scheda.getAttribute("aria-controls")).hidden = !attiva;
     }
-    scelta.focus();
+    if (focus) scelta.focus();
   }
   schede.forEach((scheda, i) => {
     scheda.onclick = () => seleziona(scheda);
     scheda.onkeydown = evento => {
-      const tasti = { ArrowRight: (i + 1) % 3, ArrowLeft: (i + 2) % 3, Home: 0, End: 2 };
+      const n = schede.length;
+      const tasti = { ArrowRight: (i + 1) % n, ArrowLeft: (i + n - 1) % n, Home: 0, End: n - 1 };
       if (!Object.hasOwn(tasti, evento.key)) return;
       evento.preventDefault();
       seleziona(schede[tasti[evento.key]]);
     };
   });
-  const riapri = el("apri-finale");
+  seleziona(schede[0], false);
+  dialogo.scrollTop = 0;
+  const riapri = el(intermedio ? "apri-punti" : "apri-finale");
+  function tornaAlTavolo() {
+    if (pausa && !spettatore) inviaSocket({tipo:"scopa_pronto", partitaId, numeroMossa:partita.numeroMossa});
+    dialogo.close();
+  }
+  el("mostra-tavolo").onclick = tornaAlTavolo;
+  dialogo.oncancel = evento => {
+    evento.preventDefault();
+    tornaAlTavolo();
+  };
+  dialogo.onclose = () => {
+    if (!dialogo.open && !riapri.hidden) riapri.focus({preventScroll:true});
+  };
+  if (intermedio) {
+    dialogo.showModal();
+    return;
+  }
   riapri.hidden = false;
   riapri.onclick = () => dialogo.showModal();
-  el("mostra-tavolo").onclick = () => dialogo.close();
-  dialogo.onclose = () => riapri.focus();
   el("esci-partita").onclick = tornaAllaLobby;
   const scadenza = Date.now() + 300000;
   function aggiornaUscita() {

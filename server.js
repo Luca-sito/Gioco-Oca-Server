@@ -9302,7 +9302,7 @@ function creaModuloGiocoDaTavolo(deps, { gioco, nomeGioco, coloreIniziale, tempo
       stanza: partita.stanza,
       fase: partita.fase,
       iniziata: partita.iniziata === true,
-      turno: partita.turno || coloreIniziale,
+      turno: regoleScopa ? partita.turno : partita.turno || coloreIniziale,
       ...(regoleScopa
         ? { ...regoleScopa.vista(partita, uid), chatAttiva: partita.chatAttiva !== false }
         : { tavola: partita.tavola || (regoleScacchi ? regoleScacchi.tavola(regoleScacchi.creaMotore()) : creaTavolaIniziale()) }),
@@ -9586,9 +9586,23 @@ function creaModuloGiocoDaTavolo(deps, { gioco, nomeGioco, coloreIniziale, tempo
     await rimuoviPartita(partita.stanza, partita.id);
   }
 
+  async function riprendiScopa(partita) {
+    if (partita.fase === "in_corso" && regoleScopa.riprendi(partita)) {
+      await continuaDalProssimoTurno(partita);
+    }
+  }
+
   function avviaTimer(partita, conservaScadenza = false) {
     if (!partita || partita.fase !== "in_corso") return;
     fermaTimer(partita);
+
+    if (regoleScopa && partita.motoreScopa?.phase === "roundOver") {
+      partita.tempoInizioTurno = partita.scadenzaTurno = null;
+      const attesa = Math.max(0, partita.motoreScopa.ripresaScopa - Date.now());
+      partita.timerTurno = setTimeout(() => riprendiScopa(partita), attesa);
+      partita.timerTurno.unref?.();
+      return;
+    }
 
     const durata = durataTurnoMs(partita);
     const adesso = Date.now();
@@ -10306,6 +10320,14 @@ function creaModuloGiocoDaTavolo(deps, { gioco, nomeGioco, coloreIniziale, tempo
       });
       mediaTavolo.collega(partita, uid, socket, tipoDispositivo);
       inviaConteggioStanze();
+      return true;
+    }
+
+    if (regoleScopa && tipo === "scopa_pronto") {
+      const partita = trovaPartita(dati.partitaId)?.partita;
+      if (partita?.giocatori?.[uid]?.socket === socket && regoleScopa.pronto(partita, uid, dati.numeroMossa)) {
+        await riprendiScopa(partita);
+      }
       return true;
     }
 

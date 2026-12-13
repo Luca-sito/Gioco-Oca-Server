@@ -134,6 +134,19 @@ test("il 7 a 4 chiude il tavolo a 7, mentre a 11 si prosegue e il pareggio non c
     assert.equal(esito.vincitore, vincitore);
     assert.deepEqual(stato.scores, [totale, avversario]);
     assert.equal(stato.target, target);
+    assert.equal(stato.round, 1);
+    assert.equal(stato.phase, vincitore ? "matchOver" : "roundOver");
+    if (!vincitore) {
+      assert.deepEqual(stato.hands, [[], []]);
+      assert.ok(stato.ripresaScopa > Date.now());
+      assert.equal(regole.pronto(partita, "alice", 1), false);
+      assert.equal(regole.pronto(partita, "alice", 1), false);
+      assert.equal(regole.pronto(partita, "spettatore", 1), false);
+      assert.equal(regole.pronto(partita, "bruno", 0), false);
+      assert.equal(regole.pronto(partita, "bruno", 1), true);
+    }
+    assert.equal(regole.riprendi(partita), !vincitore);
+    assert.equal(regole.riprendi(partita), false);
     assert.equal(stato.round, vincitore ? 1 : 2);
   }
 });
@@ -149,7 +162,7 @@ for (const traguardo of [7, 11]) test(`distribuisce le smazzate successive fino 
     const risultato = regole.gioca(partita, uid, dati);
     assert.equal(risultato.ok, true);
     vincitore = risultato.vincitore;
-    if (vincitore || precedente !== partita.motoreScopa.round) {
+    if (vincitore || partita.motoreScopa.phase === "roundOver") {
       const riepilogo = partita.ultimaSmazzata;
       assert.equal(riepilogo.round, precedente);
       assert.equal(riepilogo.counts[0].cards + riepilogo.counts[1].cards, 40);
@@ -157,10 +170,11 @@ for (const traguardo of [7, 11]) test(`distribuisce le smazzate successive fino 
       assert.deepEqual(scores, partita.motoreScopa.scores);
       if (!vincitore) {
         assert.ok(Math.max(...scores) < traguardo || scores[0] === scores[1]);
-        assert.deepEqual(partita.motoreScopa.hands.map(mano => mano.length), [3, 3]);
         const ripresa = {...partita, ...regole.salva(partita)};
         regole.ripristina(ripresa);
         assert.deepEqual(regole.vista(ripresa, uid), regole.vista(partita, uid));
+        assert.equal(regole.riprendi(partita), true);
+        assert.deepEqual(partita.motoreScopa.hands.map(mano => mano.length), [3, 3]);
       }
     }
   }

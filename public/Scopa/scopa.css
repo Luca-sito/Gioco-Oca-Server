@@ -16,6 +16,8 @@
 body:not(.modalita-desktop) #pannello-giocatori:not(.aperto) { visibility:hidden; pointer-events:none; }
 #smazzata { color:#ffdf91; font-size:12px; }
 .link-punteggio { position:absolute; right:3%; top:17%; z-index:2; padding:7px; color:white; background:#0b1c2bd9; border:1px solid #ffffff50; border-radius:8px; cursor:pointer; }
+.link-punteggio.pausa { top:53%; left:50%; right:auto; transform:translateX(-50%); padding:12px 18px; font-size:15px; }
+.link-punteggio.pausa::before { content:"In attesa della prossima smazzata"; position:absolute; left:50%; bottom:calc(100% + 15px); transform:translateX(-50%); width:85vw; font-size:18px; font-weight:bold; text-align:center; pointer-events:none; }
 .mazzo { position:absolute; left:12%; top:20%; transform:translate(-50%,-50%); display:grid; place-items:center; pointer-events:none; }
 .mazzo img { height:calc(var(--carta) * .96); transform:rotate(51deg); border-radius:6%; box-shadow:2px 2px #cdd0cd,4px 4px #343943,6px 6px #b5b4aa,8px 8px #535969,10px 11px 9px #0e162a87; }
 .mazzo img,.mano-coperta img,.mano-locale>img,.pila-prese img { filter:grayscale(1) contrast(1.13); }
@@ -45,9 +47,17 @@ body:not(.modalita-desktop) #pannello-giocatori:not(.aperto) { visibility:hidden
 .mano-coperta img,.mano-locale>img { height:var(--carta); border-radius:6%; box-shadow:0 2px 6px #050c2380; }
 .mano-locale { margin-bottom:calc(var(--etichetta) * .83); pointer-events:auto; }
 .mano-locale:has(>img) { margin-bottom:0; transform:translateY(42%); }
-.mano-coperta img+img,.mano-locale>*+* { margin-left:calc(var(--mano) * -.05); }
-.mano-coperta img:first-child:not(:only-child),.mano-locale>*:first-child:not(:only-child) { rotate:-5deg; }
-.mano-coperta img:last-child:not(:only-child),.mano-locale>*:last-child:not(:only-child) { rotate:5deg; }
+/* Ventaglio speculare. Con due carte si dimezzano gli angoli. */
+.mano-locale, .mano-coperta { --angolo:8deg; --arco:6%; }
+.mano-coperta { --angolo:-8deg; --arco:-6%; }
+:is(.mano-coperta,.mano-locale):has(>:nth-child(2):last-child) { --arco:0%; }
+.mano-locale:has(>:nth-child(2):last-child) { --angolo:4deg; }
+.mano-coperta:has(>:nth-child(2):last-child) { --angolo:-4deg; }
+.mano-coperta img+img { margin-left:calc(var(--carta) * -.075); }
+.mano-locale>*+* { margin-left:calc(var(--mano) * -.065); }
+:is(.mano-coperta,.mano-locale)>:first-child:not(:only-child) { rotate:calc(-1 * var(--angolo)); }
+:is(.mano-coperta,.mano-locale)>:last-child:not(:only-child) { rotate:var(--angolo); }
+:is(.mano-coperta,.mano-locale)>:nth-child(2):nth-last-child(2) { transform:translateY(calc(-1 * var(--arco))); }
 .carte-tavolo { position:absolute; inset:15% 3% 25%; flex-wrap:wrap; align-content:safe center; overflow:auto; gap:clamp(5px,1.8vmin,19px); padding:10px 4px; scrollbar-color:#ceba7c #164a63; }
 .carta { flex:none; position:relative; display:block; aspect-ratio:var(--rapporto-carta,.62); height:var(--carta); width:auto; line-height:0; padding:0; border:0; border-radius:6%; background:none; box-shadow:0 2px 3px #031b3480,0 5px 10px #06213a44; touch-action:manipulation; }
 .carta img { display:block; width:100%; height:100%; object-fit:contain; border-radius:inherit; pointer-events:none; }
@@ -58,21 +68,18 @@ body:not(.modalita-desktop) #pannello-giocatori:not(.aperto) { visibility:hidden
 .carte-tavolo .carta:nth-child(4n) { rotate:-2deg; }
 .carte-tavolo:has(.carta:nth-child(7)) .carta { height:calc(var(--carta) * .82); }
 .carte-tavolo:has(.carta:nth-child(13)) .carta { height:calc(var(--carta) * .67); }
-.mano-locale .carta { height:var(--mano); touch-action:none; transform-origin:50% 90%; }
+.mano-locale .carta { height:var(--mano); transform-origin:center; }
 button.carta:enabled { cursor:pointer; }
 button.carta:disabled { opacity:1; }
-.carta.possibile, #carte-tavolo .suggerita { box-shadow:0 0 0 2px #ffc44d,0 0 11px #ffbd51; }
+.carta.possibile { box-shadow:0 0 0 2px #ffc44d,0 0 11px #ffbd51; }
 .carta.scelta, .carta.possibile:hover { box-shadow:0 0 0 3px #de2246,0 0 16px #fc214e; }
 .carta:focus-visible { outline:3px solid white; outline-offset:4px; }
-.carta.trascinata { opacity:.32; }
-#carte-tavolo.destinazione { background-color:#d6eaff09; border-radius:20px; }
-.carta-in-volo { position:fixed; top:0; left:0; z-index:90; pointer-events:none; opacity:.93; object-fit:contain; border-radius:6%; box-shadow:0 7px 17px #06281d77; }
-.mano-locale .carta.scelta,.mano-locale .carta:focus-visible { transform:translateY(-8%); z-index:1; }
+.mano-locale .carta.scelta,.mano-locale .carta:focus-visible { transform:translateY(-13%); z-index:1; }
 @media (hover:hover) {
-  .mano-locale .carta:enabled:hover { transform:translateY(-8%); z-index:1; box-shadow:0 0 0 2px #cf344e,0 0 13px #fa2457; }
+  .mano-locale .carta:enabled:hover { transform:translateY(-13%); z-index:1; box-shadow:0 0 0 2px #cf344e,0 0 13px #fa2457; }
 }
 .ultima-giocata,.azioni-tavolo:not(.scegli-presa) { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
-.azioni-tavolo.scegli-presa { position:absolute; z-index:2; bottom:27%; left:50%; transform:translateX(-50%); background:#101a29e8; color:white; padding:5px 12px; border-radius:14px; width:max-content; max-width:92%; text-align:center; pointer-events:none; font-size:clamp(11px,1.7vh,15px); }
+.azioni-tavolo.scegli-presa { position:absolute; z-index:2; bottom:31%; left:50%; transform:translateX(-50%); background:#101a29e8; color:white; padding:5px 12px; border-radius:14px; width:max-content; max-width:92%; text-align:center; pointer-events:none; font-size:clamp(11px,1.7vh,15px); }
 body.animazioni-carte .carta { transition:box-shadow .14s,transform .15s; }
 @media (max-width:620px) {
   #giocatori-wrapper { top:calc(10px + env(safe-area-inset-top)); }
@@ -84,13 +91,13 @@ body.animazioni-carte .carta { transition:box-shadow .14s,transform .15s; }
   .pila-prese { padding:3px; }
   .pila-prese img { display:none; }
   .carte-tavolo { inset-inline:0; gap:2.4vw; }
-  .azioni-tavolo.scegli-presa { bottom:24%; }
+  .azioni-tavolo.scegli-presa { bottom:29%; }
 }
 @media (max-height:490px) {
   #area-tabellone,body.client-tablet #area-tabellone { --etichetta:29px; }
   .pila-prese img { width:12px; }
   .mano-coperta { transform:translateY(-34%); }
-  .azioni-tavolo.scegli-presa { bottom:30%; }
+  .azioni-tavolo.scegli-presa { bottom:34%; }
 }
 .scelta-mazzo { display:grid; grid-template-columns:44px minmax(0,1fr); align-items:center; gap:12px; padding:6px; }
 .scelta-mazzo img { object-fit:contain; max-width:100%; }
@@ -99,13 +106,5 @@ body.animazioni-carte .carta { transition:box-shadow .14s,transform .15s; }
 .scelta-mazzo a { color:#bcd8f0; font-size:12px; }
 #aiuto-mazzo, #stato-mazzo { font-size:12px; margin:4px 6px; }
 #aiuto-mazzo:empty, #stato-mazzo:empty { display:none; }
-#riepilogo button { cursor:pointer; min-height:36px; border:1px solid #f1cf80; border-radius:7px; padding:5px 15px; color:#261e0f; background:#f7d985; font-weight:bold; }
-#riepilogo { width:min(430px,94vw); max-height:85dvh; padding:20px; border-radius:14px; border:1px solid #a68b54; background:#14212c; color:#fff3d4; }
-#riepilogo::backdrop { background:#08131cba; }
-#riepilogo h2 { margin:0 0 16px; font-size:21px; }
-#riepilogo table { width:100%; border-collapse:collapse; font-size:14px; }
-#riepilogo th,#riepilogo td { border-bottom:1px solid #40505a; padding:7px 4px; text-align:center; overflow-wrap:anywhere; }
-#riepilogo tbody th { text-align:left; font-weight:normal; }
-#riepilogo form { margin-top:14px; text-align:right; }
 #area-tabellone [hidden],#chat-wrapper[hidden] { display:none !important; }
 .vista-spettatore #area-tabellone { pointer-events:auto; }

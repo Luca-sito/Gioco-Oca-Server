@@ -1,0 +1,74 @@
+/* Controlli comuni alla creazione del tavolo e alle opzioni su cellulare. */
+button.scelta-lobby, #elenco-lobby {
+  --pannello: #fff;
+  --testo: #20232a;
+  --bordo: #c9cdd5;
+  --evidenza: #fff3cc;
+  --accento: #af5100;
+  color: var(--testo);
+  background: var(--pannello);
+  border: 1px solid var(--bordo);
+  border-radius: 10px;
+  font: 600 15px/1.3 Arial, sans-serif;
+  text-align: left;
+}
+body.tema-scuro :is(button.scelta-lobby,#elenco-lobby) {
+  --pannello: #262930;
+  --testo: #fff;
+  --bordo: #535964;
+  --evidenza: #503c16;
+  --accento: #ffce3b;
+}
+button.scelta-lobby {
+  -webkit-tap-highlight-color: transparent;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:8px 12px;
+  width:100%;
+  min-height:44px;
+  margin:0 0 7px;
+  box-shadow:0 2px 3px #151c2710;
+  transition:border-color .15s, box-shadow .15s;
+}
+button.scelta-lobby.tema-lobby { width:134px; margin:0; gap:6px; }
+button.scelta-lobby:disabled { background:color-mix(in srgb, var(--pannello) 85%, var(--bordo)); color:color-mix(in srgb,var(--testo) 68%,var(--pannello)); box-shadow:none; }
+button.scelta-lobby:hover { opacity:1; }
+button.scelta-lobby:enabled:hover, button.scelta-lobby[aria-expanded="true"] { border-color:#ef8c00; }
+button.scelta-lobby:focus-visible, button.scelta-lobby[aria-expanded="true"] { outline:none; box-shadow:0 0 0 3px #ffb00044; }
+button.scelta-lobby svg, #elenco-lobby svg {
+  width:20px; height:20px; flex:none; fill:none; stroke:currentColor; stroke-width:2;
+  stroke-linecap:round; stroke-linejoin:round; color:var(--accento);
+}
+button.scelta-lobby svg:last-child, #elenco-lobby svg { margin-left:auto; }
+button.scelta-lobby svg:last-child { transition:transform .16s; }
+button.scelta-lobby[aria-expanded="true"] svg:last-child { transform:rotate(180deg); }
+#elenco-lobby {
+  position:fixed;
+  z-index:2147483640;
+  padding:5px;
+  box-shadow:0 10px 28px #10192933, 0 1px 5px #10192918;
+  overflow:auto;
+  overscroll-behavior:contain;
+}
+#elenco-lobby[hidden], select[hidden] { display:none !important; }
+#elenco-lobby [role="option"] {
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-height:43px;
+  padding:8px 11px;
+  border-radius:6px;
+}
+#elenco-lobby [aria-selected="true"] { background:var(--evidenza); }
+#elenco-lobby .attiva:not([aria-selected="true"]) { outline:2px solid #ee9900; outline-offset:-2px; }
+@media (hover:hover) {
+  #elenco-lobby [role="option"]:hover { background:#ffcb33; color:#241d10; }
+}
+@media (max-height:740px) {
+  .sinistra .box > p, #contenutoMobile[data-vista="crea"] > p { margin:7px 0; }
+}
+@media (prefers-reduced-motion:reduce) {
+  button.scelta-lobby, button.scelta-lobby svg:last-child { transition:none; }
+}

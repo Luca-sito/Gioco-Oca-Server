@@ -15,6 +15,14 @@
   box-shadow: 0 10px 40px #0009;
 }
 #overlay-vittoria::backdrop { background: #01070c40; }
+#overlay-vittoria.intermedio [role="tablist"] { grid-template-columns: repeat(2, 1fr); }
+#overlay-vittoria.intermedio .finale-indicatori,
+#overlay-vittoria.intermedio .finale-azioni > div,
+#overlay-vittoria [hidden] { display: none; }
+#ripresa-scopa { margin: 12px 0 2px; color: #ffda60; font-size: 14px; }
+#overlay-vittoria.intermedio .finale-azioni { padding: 12px 8px; }
+#overlay-vittoria.intermedio #mostra-tavolo { min-width: 130px; }
+#overlay-vittoria .finale-azioni { position: sticky; bottom: 0; background: #303033; }
 #overlay-vittoria button, #apri-finale {
   cursor: pointer;
   border: 0;

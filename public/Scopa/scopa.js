@@ -1536,24 +1536,16 @@ function cartaVisibile(carta, zona, selezionata, abilitata) {
   bottone.append(img);
   return bottone;
 }
-function scegliDallaMano(carta, daTastiera = false, bersaglio = null) {
+function scegliDallaMano(carta, daTastiera = false) {
   if (!mioTurno() || !stato.scopa.hand.includes(carta)) return;
   const gruppi = stato.scopa.legalMoves[carta] || [];
-  if (bersaglio && gruppi.length && !gruppi.some(gruppo => gruppo.includes(bersaglio))) {
-    mostraNotificaGioco("Presa non valida. Trascina la carta su una di quelle evidenziate.");
-    return;
-  }
   if (gruppi.length < 2) {
     giocaCarta(carta, gruppi[0] || []);
     return;
   }
-  const annulla = cartaScelta === carta && !bersaglio;
+  const annulla = cartaScelta === carta;
   cartaScelta = annulla ? null : carta;
   cartePrese = [];
-  if (bersaglio) {
-    scegliDalTavolo(bersaglio);
-    return;
-  }
   renderTavolo();
   if (daTastiera) {
     const prossimo = annulla ? el("mano-locale").querySelector('[data-carta="' + carta + '"]') :
@@ -1590,75 +1582,6 @@ el("area-tabellone").addEventListener("keydown", evento => {
   el("mano-locale").querySelector('[data-carta="' + carta + '"]')?.focus({preventScroll:true});
 });
 
-function abilitaTrascinamento() {
-  const mano = el("mano-locale");
-  const tavolo = el("carte-tavolo");
-  let gesto = null;
-  let ignoraClick = false;
-  function termina() {
-    if (!gesto) return;
-    const { carta, copia, puntatore } = gesto;
-    gesto = null;
-    copia?.remove();
-    carta.classList.remove("trascinata");
-    tavolo.classList.remove("destinazione");
-    for (const evidenziata of tavolo.querySelectorAll(".suggerita")) evidenziata.classList.remove("suggerita");
-    if (mano.hasPointerCapture(puntatore)) mano.releasePointerCapture(puntatore);
-  }
-  mano.addEventListener("pointerdown", evento => {
-    const carta = evento.target.closest("button:enabled[data-carta]");
-    if (!carta || !evento.isPrimary || evento.button !== 0 || !mioTurno()) return;
-    termina();
-    gesto = { carta, puntatore:evento.pointerId, x:evento.clientX, y:evento.clientY, copia:null };
-  });
-  window.addEventListener("pointermove", evento => {
-    if (!gesto || evento.pointerId !== gesto.puntatore) return;
-    if (!gesto.carta.isConnected || !mioTurno()) return termina();
-    if (!gesto.copia) {
-      if (Math.hypot(evento.clientX - gesto.x, evento.clientY - gesto.y) < 8) return;
-      const rect = gesto.carta.getBoundingClientRect();
-      gesto.offsetX = gesto.x - rect.left;
-      gesto.offsetY = gesto.y - rect.top;
-      const copia = gesto.carta.querySelector("img").cloneNode();
-      copia.className = "carta-in-volo";
-      copia.setAttribute("aria-hidden", "true");
-      copia.style.width = rect.width + "px";
-      copia.style.height = rect.height + "px";
-      document.body.append(copia);
-      gesto.copia = copia;
-      gesto.carta.classList.add("trascinata");
-      tavolo.classList.add("destinazione");
-      const gruppi = stato.scopa.legalMoves[gesto.carta.dataset.carta] || [];
-      for (const sulTavolo of tavolo.querySelectorAll("[data-carta]")) {
-        sulTavolo.classList.toggle("suggerita", gruppi.some(gruppo => gruppo.includes(sulTavolo.dataset.carta)));
-      }
-      mano.setPointerCapture(evento.pointerId);
-    }
-    gesto.copia.style.transform = `translate3d(${evento.clientX - gesto.offsetX}px, ${evento.clientY - gesto.offsetY}px, 0)`;
-  });
-  window.addEventListener("pointerup", evento => {
-    if (!gesto || evento.pointerId !== gesto.puntatore) return;
-    const trascinata = Boolean(gesto.copia);
-    const carta = gesto.carta.dataset.carta;
-    termina();
-    if (!trascinata) return;
-    ignoraClick = true;
-    setTimeout(() => { ignoraClick = false; }, 0);
-    const sotto = document.elementFromPoint(evento.clientX, evento.clientY);
-    if (sotto && tavolo.contains(sotto)) scegliDallaMano(carta, false, sotto.closest("[data-carta]")?.dataset.carta);
-  });
-  window.addEventListener("pointercancel", evento => {
-    if (gesto?.puntatore === evento.pointerId) termina();
-  });
-  window.addEventListener("blur", termina);
-  mano.addEventListener("lostpointercapture", evento => {
-    if (gesto?.puntatore === evento.pointerId && evento.target === mano) termina();
-  });
-  mano.addEventListener("click", evento => {
-    if (ignoraClick && evento.detail !== 0) evento.stopImmediatePropagation();
-  }, true);
-}
-abilitaTrascinamento();
 
 function renderTavolo() {
   const s = stato.scopa;
@@ -1703,7 +1626,7 @@ function renderTavolo() {
     (ultima.captured.length && !ultima.scopa ? " e prende " + ultima.captured.map(nomeCarta).join(", ") : "") : "";
   let messaggio = s.turn === 0 || s.turn === 1 ? "Turno di " + nomePosto(s.turn) : "Smazzata conclusa";
   if (turno) {
-    if (!cartaScelta) messaggio = "Gioca una carta con un tocco o trascinala sul tavolo.";
+    if (!cartaScelta) messaggio = "Scegli una carta con un clic o un tocco.";
     else if (!cartePrese.length) messaggio = "Più prese possibili. Tocca le carte che vuoi raccogliere.";
     else {
       const somma = cartePrese.reduce((totale, carta) => totale + Number(carta.split("-")[1]), 0);
@@ -1716,6 +1639,8 @@ function renderTavolo() {
   aggiornaCountdownTurno();
   const haRisultati = Boolean(s.roundResult || stato.ultimaSmazzata);
   el("apri-punti").hidden = !haRisultati || stato.fase === "terminata";
+  el("apri-punti").classList.toggle("pausa", s.phase === "roundOver");
+  if (s.phase !== "roundOver") el("apri-punti").textContent = "Ultimi punti";
 }
 function giocaCarta(carta, presa) {
   if (!mioTurno() || !stato.scopa.hand.includes(carta)) return;
@@ -1732,31 +1657,11 @@ function giocaCarta(carta, presa) {
   renderTavolo();
 }
 function apriRiepilogo() {
-  const risultati = stato.scopa?.roundResult || stato.ultimaSmazzata;
-  if (!risultati) return;
-  el("titolo-riepilogo").textContent = "Punti della smazzata " + (risultati.round || stato.scopa.round);
-  const tabella = document.createElement("table");
-  const header = tabella.createTHead().insertRow();
-  for (const titolo of ["Punti",nomePosto(0),nomePosto(1)]) {
-    const cella = document.createElement("th");
-    cella.scope = "col";
-    cella.textContent = titolo;
-    header.append(cella);
-  }
-  const corpo = tabella.createTBody();
-  const semePunti = semeVisibile("denari");
-  for (const [chiave, voce] of [["cards","Carte"],["denari",semePunti[0].toUpperCase() + semePunti.slice(1)],["settebello","Settebello"],["primiera","Primiera"],["scope","Scope"],["total","Totale"]]) {
-    const riga = corpo.insertRow();
-    const nome = document.createElement("th");
-    nome.scope = "row";
-    nome.textContent = voce;
-    riga.append(nome);
-    for (const punti of risultati.points) riga.insertCell().textContent = String(punti[chiave]);
-  }
-  el("risultati-smazzata").replaceChildren(tabella);
-  el("riepilogo").showModal();
+  if (stato.fase !== "in_corso" || !stato.ultimaSmazzata) return;
+  window.mostraRisultatoScopa(stato);
 }
-el("apri-punti").addEventListener("click",apriRiepilogo);
+el("apri-punti").addEventListener("click", apriRiepilogo);
+
 function creaAvatarMini(nome, avatar) {
   if (typeof avatar === "string" && avatar.trim()) {
     const immagine = document.createElement("img");
@@ -1826,7 +1731,8 @@ function aggiornaInterfacciaPartita() {
   const mioTurno = inCorso && !!coloreLocale && stato.turno === coloreLocale;
 
   if (rigaTurno) {
-    if (stato.fase === "attesa_giocatori") rigaTurno.textContent = "⏳ In attesa dell'avversario…";
+    if (stato.fase === "in_corso" && stato.scopa?.phase === "roundOver") rigaTurno.textContent = "Smazzata conclusa";
+    else if (stato.fase === "attesa_giocatori") rigaTurno.textContent = "⏳ In attesa dell'avversario…";
     else if (stato.fase === "terminata") rigaTurno.textContent = "Partita terminata";
     else if (spettatore && inCorso) {
       const attivo = giocatoriStato().find(g => g.colore === stato.turno);
@@ -1856,6 +1762,7 @@ function applicaStato(partita) {
   const mossaNuova = partita.numeroMossa > precedente.numeroMossa;
   const primoAvvio = !precedente.scopa && partita.numeroMossa === 0;
   const animazioneInvariata = !attesaSnapshot && !mossaInAttesa && partita.fase === "in_corso" &&
+    precedente.scopa?.phase === partita.scopa?.phase &&
     precedente.fase === partita.fase && precedente.numeroMossa === partita.numeroMossa && window.MovimentiScopa.inCorso();
   const passoSingolo = !attesaSnapshot && partita.numeroMossa === precedente.numeroMossa + 1;
   const geometria = (primoAvvio || passoSingolo || (precedente.fase !== "in_corso" && partita.fase === "in_corso" && partita.numeroMossa === 0))
@@ -1868,7 +1775,7 @@ function applicaStato(partita) {
   sincronizzaIdentitaDaPartita(stato);
   if (!spettatore) aggiornaNomiPartecipanti({giocatori:giocatoriStato()});
   render(!animazioneInvariata);
-  if (stato.fase === "in_corso") mostraPresentazioneSfida();
+  if (stato.fase === "in_corso" && stato.numeroMossa === 0) mostraPresentazioneSfida();
   const durataMossa = geometria && !presentazioneSfidaAperta
     ? window.MovimentiScopa.dopo(geometria, precedente, stato) : 0;
   if (passoSingolo && !presentazioneSfidaAperta) {
@@ -1882,18 +1789,38 @@ function applicaStato(partita) {
   }
   if (mossaNuova && stato.fase === "in_corso") {
     if (stato.scopa?.lastMove?.scopa) mostraMessaggioGiocoGrande("Scopa!", {dettaglio:nomePosto(stato.scopa.lastMove.seat), durata:1050});
-    if (stato.scopa?.round !== precedente.scopa?.round && precedente.scopa) {
-      const ultima = stato.ultimaSmazzata;
-      const avanzi = ultima?.leftovers?.length
-        ? "Le carte rimaste vanno a " + nomePosto(ultima.lastCapture) + " per l’ultima presa. " : "";
-      mostraNotificaGioco(avanzi + "Nuova smazzata. Vedi «Ultimi punti».");
+    if (mioTurno()) suonaTuoTurno();
+  }
+  if (stato.fase === "in_corso" && stato.scopa?.phase === "roundOver") {
+    if (precedente.scopa?.phase !== "roundOver") {
+      const round = stato.scopa.round;
+      el("apri-punti").hidden = true;
+      setTimeout(() => {
+        if (stato.fase !== "in_corso" || stato.scopa?.phase !== "roundOver" || stato.scopa.round !== round) return;
+        el("apri-punti").hidden = false;
+        if (!el("overlay-vittoria").open) apriRiepilogo();
+      }, durataMossa || 0);
     }
+  } else if (precedente.scopa?.phase === "roundOver" && stato.fase === "in_corso") {
+    el("overlay-vittoria").close();
+    window.MovimentiScopa.distribuisciSmazzata(stato.scopa);
+    if (!animazioniCarteAttive()) suonaCarta("distribuzione");
     if (mioTurno()) suonaTuoTurno();
   }
   if (stato.fase === "terminata") setTimeout(mostraVittoria, durataMossa || 0);
   segnalaStatoInizialeRicevuto();
 }
 function aggiornaCountdownTurno() {
+  if (stato.fase === "in_corso" && stato.scopa?.phase === "roundOver") {
+    const secondi = Math.max(0, Math.ceil((stato.ripresaScopa - Date.now()) / 1000));
+    const testo = "Prossima smazzata tra " + secondi + " s";
+    const avviso = document.getElementById("ripresa-scopa");
+    if (avviso.textContent !== testo) {
+      avviso.textContent = testo;
+      document.getElementById("apri-punti").textContent = "Rivedi punti · " + secondi + " s";
+      document.getElementById("istruzione-turno").textContent = testo;
+    }
+  }
   const el = document.getElementById("countdown-turno");
   if (!stato.scadenzaTurno || stato.fase !== "in_corso") {
     if (el) el.textContent = "⏱ --s";
@@ -1923,13 +1850,13 @@ function mostraVittoria() {
   vittoriaMostrata = true;
   chiudiPresentazioneSfida();
   impostaMediaPartitaAttiva(false);
+  el("overlay-vittoria").close();
   const vincitore = stato.giocatori?.[stato.vincitoreUid];
   if (spettatore) { spettatore.esito(vincitore?.nome || vincitore?.nickname); return; }
   chiudiMenu();
   chiudiChat();
   chiudiPannelloGiocatori();
   if (risolviConfermaGioco) chiudiConfermaGioco(false);
-  el("riepilogo").close();
   suonaVittoria();
   window.mostraRisultatoScopa(stato);
 }
