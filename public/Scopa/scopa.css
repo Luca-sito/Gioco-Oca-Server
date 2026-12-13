@@ -11,9 +11,8 @@
 /* Info e menu occupano gli angoli opposti del tavolo. */
 #scena { --bordo-pulsanti:14px; --alto-pulsanti:calc(var(--bordo-pulsanti) + env(safe-area-inset-top)); }
 body.disconnesso #scena { --alto-pulsanti:calc(58px + env(safe-area-inset-top)); }
-#scena #giocatori-wrapper { display:block; top:var(--alto-pulsanti); bottom:auto; left:auto; right:calc(var(--bordo-pulsanti) + env(safe-area-inset-right)); }
-#scena #menu-wrapper { top:var(--alto-pulsanti); right:auto; left:calc(var(--bordo-pulsanti) + env(safe-area-inset-left)); }
-#pannello-menu { left:0; right:auto; }
+#scena #giocatori-wrapper { display:block; top:var(--alto-pulsanti); bottom:auto; left:calc(var(--bordo-pulsanti) + env(safe-area-inset-left)); }
+#scena #menu-wrapper { top:var(--alto-pulsanti); right:calc(var(--bordo-pulsanti) + env(safe-area-inset-right)); }
 #btn-giocatori { -webkit-tap-highlight-color:transparent; }
 #btn-giocatori svg { display:block; margin:auto; }
 #btn-giocatori[aria-expanded="true"] { box-shadow:0 0 0 3px #ffcf52; }
@@ -26,8 +25,7 @@ body.disconnesso #scena { --alto-pulsanti:calc(58px + env(safe-area-inset-top));
   --offset-info:calc(var(--alto-pulsanti) + 68px);
   z-index:95;
   display:block;
-  left:auto;
-  right:calc(var(--bordo-pulsanti) + env(safe-area-inset-right));
+  left:calc(var(--bordo-pulsanti) + env(safe-area-inset-left));
   top:var(--offset-info);
   width:390px;
   max-width:calc(100vw - 2 * var(--bordo-pulsanti) - env(safe-area-inset-left) - env(safe-area-inset-right));
