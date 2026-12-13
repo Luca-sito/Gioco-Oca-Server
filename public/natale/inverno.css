@@ -1,7 +1,10 @@
 html[data-gs-natale] {
   --gs-altezza-neve:clamp(120px,min(23vh,23vw),244px);
 }
-html[data-gs-natale="home"] body,
+/* La pagina Wix ha body alto 100%. Lo spazio di fondo va sul contenitore del sito. */
+html[data-gs-natale="home"] #comp-lz0wrrrj { box-sizing:border-box; min-height:100svh; padding-bottom:calc(var(--gs-altezza-neve) * .45); }
+html[data-gs-natale="home"] #SITE_CONTAINER { background:#091827; }
+html[data-gs-natale="home"] #SITE_CONTAINER,
 html[data-gs-natale="pagina"] body,
 html[data-gs-natale="stanze"] body,
 html[data-gs-natale="accesso"] body {
@@ -77,16 +80,23 @@ html[data-gs-natale="pannelli"] #gs-inverno canvas { transform:translateY(68%); 
 }
 @media (hover:hover) and (pointer:fine) {
   html[data-gs-natale] { --gs-babbo:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2238%22%20height%3D%2240%22%20viewBox%3D%220%200%2038%2040%22%3E%3Cg%20stroke%3D%22%233b2631%22%20stroke-width%3D%221.25%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20fill%3D%22%23f3faff%22%20d%3D%22M9%2018Q4%2019%206%2025Q3%2030%2010%2032Q11%2038%2017%2037Q22%2041%2027%2036Q33%2035%2033%2030Q38%2025%2033%2020L30%2015Z%22%2F%3E%3Cellipse%20cx%3D%2220%22%20cy%3D%2221%22%20rx%3D%2212%22%20ry%3D%2210%22%20fill%3D%22%23ffbf8b%22%2F%3E%3Cpath%20fill%3D%22%23db1836%22%20d%3D%22M8%2016Q8%206%2017%204Q26%202%2032%209L35%2014L29%2013L28%2017Z%22%2F%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M8%2019Q4%2018%207%2014Q14%209%2029%2013Q34%2014%2031%2019Q20%2016%208%2019Z%22%2F%3E%3Ccircle%20cx%3D%2234%22%20cy%3D%2213%22%20r%3D%223.3%22%20fill%3D%22white%22%2F%3E%3Cpath%20fill%3D%22%2389212e%22%20d%3D%22M16%2028Q20%2037%2024%2028Z%22%2F%3E%3Cpath%20d%3D%22M20%2024Q15%2023%2010%2028Q15%2032%2020%2028Q25%2032%2030%2028Q26%2023%2020%2024%22%20fill%3D%22white%22%2F%3E%3Cellipse%20cx%3D%2220%22%20cy%3D%2224%22%20rx%3D%223.6%22%20ry%3D%222.6%22%20fill%3D%22%23f8816a%22%2F%3E%3Cpath%20d%3D%22M14%2021v1m12-1v1%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M1%201L4%2015L7%2010L13%209Z%22%20fill%3D%22%23fff%22%20stroke%3D%22%23132438%22%20stroke-width%3D%221.8%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 1 1; }
+  html[data-gs-natale="home"] #SITE_CONTAINER :is(section,.wixui-rich-text,.wixui-box,img),
   html[data-gs-natale] body { cursor:var(--gs-babbo),auto; }
   html[data-gs-natale] :is(a[href],button:enabled,[role="button"],.stanza-riga,label[for],summary) {
     cursor:var(--gs-babbo),pointer;
   }
   html[data-gs-natale] :is(input:not([type]),input[type="text"],input[type="search"],textarea,[contenteditable="true"]) {cursor:text;}
 }
-@media (prefers-reduced-motion:reduce) {
-  #gs-inverno .gs-fiocchi { display:none; }
+#gs-inverno .gs-fiocchi.gs-fermi i { animation-play-state:paused; }
+#gs-movimento-neve {
+  position:fixed; z-index:1201; right:max(14px,env(safe-area-inset-right)); bottom:max(12px,env(safe-area-inset-bottom));
+  width:36px; height:36px; min-width:0; min-height:0; display:grid; place-items:center;
+  border:1px solid #fff9; border-radius:50%; padding:0; margin:0;
+  background:#0b2943d9; color:white; box-shadow:0 2px 6px #16344838; font:700 14px/1 system-ui;
 }
+#gs-movimento-neve:hover { background:#9f1831; }
+#gs-movimento-neve:focus-visible { outline:3px solid #ebad38; outline-offset:2px; }
 @media print, (forced-colors:active) {
-  #gs-inverno { display:none; }
+  #gs-inverno,#gs-movimento-neve { display:none; }
   html[data-gs-natale] { --gs-altezza-neve:0px; }
 }

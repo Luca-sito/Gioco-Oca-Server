@@ -18,7 +18,7 @@
   const radice = document.documentElement;
   const stile = document.createElement("link");
   stile.rel = "stylesheet";
-  stile.href = new URL("inverno.css?v=1", script.src).href;
+  stile.href = new URL("inverno.css?v=2", script.src).href;
 
   const scena = document.createElement("div");
   scena.id = "gs-inverno";
@@ -212,11 +212,39 @@
     if (compatto) return;
     const distanza = Math.max(0, radice.scrollHeight - scrollY - innerHeight);
     const fine = Math.max(0, 1 - distanza / Math.max(1, neve.clientHeight));
-    const inizio = wix ? Math.max(0, 1 - scrollY / 180) : 0;
+    const testo = wix && scrollY < 180 && document.getElementById("comp-mt3ezez8");
+    const spazio = testo ? innerHeight - testo.getBoundingClientRect().bottom - 12 : innerHeight;
+    const inizio = wix ? Math.max(0, Math.min(1 - scrollY / 180, spazio / Math.max(1, neve.clientHeight))) : 0;
     neve.style.transform = "translateY(" + (1 - Math.max(inizio, fine)) * 78 + "%)";
   }
   function aggiorna() {
     if (!frame) frame = requestAnimationFrame(posizione);
+  }
+  function controlloNeve() {
+    const ridotto = matchMedia("(prefers-reduced-motion: reduce)");
+    const pulsante = document.createElement("button");
+    pulsante.id = "gs-movimento-neve";
+    pulsante.type = "button";
+    function imposta(animato) {
+      fiocchi.classList.toggle("gs-fermi", !animato);
+      pulsante.title = animato ? "Ferma la neve" : "Avvia la neve";
+      pulsante.setAttribute("aria-label", pulsante.title);
+      pulsante.textContent = animato ? "Ⅱ" : "▶";
+    }
+    let scelta;
+    try { scelta = sessionStorage.getItem("gs-neve"); } catch {}
+    imposta(scelta ? scelta === "si" : !ridotto.matches);
+    ridotto.addEventListener("change", () => {
+      try { sessionStorage.removeItem("gs-neve"); } catch {}
+      imposta(!ridotto.matches);
+    });
+    if (!wix && !stanze) return;
+    pulsante.addEventListener("click", () => {
+      const animato = fiocchi.classList.contains("gs-fermi");
+      imposta(animato);
+      try { sessionStorage.setItem("gs-neve", animato ? "si" : "no"); } catch {}
+    });
+    document.body.append(pulsante);
   }
   function prepara() {
     nevicata();
@@ -226,6 +254,7 @@
   stile.addEventListener("load", () => {
     radice.dataset.gsNatale = modalita;
     scena.hidden = false;
+    controlloNeve();
     prepara();
     let attesa;
     window.addEventListener("resize", () => {
