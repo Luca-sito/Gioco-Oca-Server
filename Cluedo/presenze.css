@@ -1,0 +1,49 @@
+/* Colonna della lobby, come in Scopa. I contenitori locali restano indipendenti. */
+.gs-online .gs-extra {font:16px/normal Arial,sans-serif}
+.gs-online .gs-extra h2 {padding:12px 8px;line-height:normal;flex-wrap:wrap}
+.gs-online .gs-extra #ranking.cl-top {
+  height:auto;min-height:0;max-height:53vh;overflow-y:auto;padding:10px;
+  overflow-wrap:anywhere;border-bottom:1px solid #999;
+}
+.cl-top .top-player {line-height:1.8}
+.cl-top .top-player:after {content:"";height:18px;display:block}
+.cl-top .top-player-intestazione,.cl-top .top-player-stat {
+  display:flex;align-items:center;gap:6px;
+}
+.cl-top .top-player-intestazione {gap:7px;margin-bottom:2px}
+.cl-top .top-player-intestazione b {min-width:0}
+.cl-top .top-player-intestazione a {color:inherit;text-decoration:underline}
+.cl-top .top-player-medaglia {width:28px;height:28px;flex:0 0 28px;object-fit:contain}
+.cl-top .top-player-stat-icona {width:20px;height:20px;flex:0 0 20px;object-fit:contain}
+.cl-stanza .conteggio-stanza {display:inline-flex;align-items:center;gap:14px;margin-left:4px;vertical-align:middle}
+.cl-stanza .contatore-icona {display:inline-flex;align-items:center;gap:4px;font-size:25px;font-weight:700;color:#fff}
+.cl-stanza .contatore-icona img {width:27px;height:27px;object-fit:contain;display:block;filter:brightness(0) invert(1)}
+.cl-stanza #onlineCount {color:#00a000}
+.gs-online .gs-extra #onlineList.cl-online {flex:1;min-height:0;overflow-y:auto;padding:10px}
+.cl-online .giocatore-online {
+  display:flex;align-items:center;gap:10px;padding:10px;border-bottom:1px solid #ddd;
+  text-decoration:none;color:inherit;overflow-wrap:anywhere;
+}
+.cl-online a.giocatore-online:hover,.cl-online a.giocatore-online:focus-visible {background:#fff3cc}
+.cl-online .avatar-mini {
+  width:40px;height:40px;border-radius:50%;position:relative;overflow:hidden;
+  flex-shrink:0;display:grid;place-items:center;color:#fff;font-weight:bold;font-size:16px;
+}
+.cl-online .avatar-mini img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cl-online .cl-dispositivo,.cl-online .cl-stato {display:block;font-size:13px;color:#777}
+.cl-online .cl-stato {font-weight:bold;color:#43a047}
+.cl-online .cl-stato.cl-in-gioco {color:#f60}
+.gs-extra .cl-online h3 {margin:10px;font:700 1.17em/normal Arial,sans-serif;color:#666}
+.gs-extra .cl-online .cl-amici {color:#43a047}
+#onlineList.cl-online .cl-vuoto {margin:16px 0;padding:0;color:#999;font-style:italic}
+.cl-nick-chat,.cl-nick-chat a {font-weight:bold;color:color-mix(in srgb,var(--cl-ink) 64%,black);text-decoration:none}
+.cl-nick-chat a:hover,.cl-nick-chat a:focus-visible {text-decoration:underline}
+.gs-dark .cl-top img {filter:brightness(0) invert(1)}
+.gs-dark .cl-online .giocatore-online {border-color:#444}
+.gs-dark .cl-online a.giocatore-online:hover,.gs-dark .cl-online a.giocatore-online:focus-visible {background:#503c16}
+.gs-dark .cl-online .cl-altri,.gs-dark .cl-online .cl-dispositivo {color:#c8c8c8}
+.gs-dark .cl-online .cl-amici,.gs-dark .cl-online .cl-stato:not(.cl-in-gioco) {color:#6bcd74}
+.gs-dark .cl-nick-chat,.gs-dark .cl-nick-chat a {color:color-mix(in srgb,var(--cl-ink) 56%,white)}
+@media(min-width:726px) and (max-width:950px) {
+  .gs-online .gs-extra #onlineList.cl-online {max-height:260px;flex:auto}
+}

@@ -28,11 +28,11 @@
   const select=(id,options,value)=>'<select id="'+id+'">'+options.map(([k,v])=>'<option value="'+k+'" '+(value===k?'selected':'')+'>'+v+'</option>').join('')+'</select>';
   const field=(title,ic,id,values,value)=>'<label class="gs-field">'+title+'<span>'+icon(ic)+select(id,values,value)+icon("down")+'</span></label>';
   const heading=(name,ic="")=>'<h2>'+(ic?icon(ic):'')+name+'</h2>';
-  let refresh, heartbeat, hooks, waiting, joining, profile='', lastName='', errorTimer, activity, lastChat='',mode="fun", sound=true;
+  let refresh, heartbeat, hooks, waiting, joining, profile='', guest='', errorTimer, activity, lastChat=null,mode="fun", sound=true;
   const preferences={num:3,seconds:0,visibility:'public',call:0};
   let roster=ids.slice(), guests=ids.map(()=>"");
   function warn(text){const e=$('.gs-alert');if(!e)return;e.textContent=text;clearTimeout(errorTimer);errorTimer=setTimeout(()=>e.textContent='',4600);}
-  function stop(){clearInterval(refresh);clearInterval(heartbeat);activity=null;}
+  function stop(){clearInterval(refresh);clearInterval(heartbeat);activity=null;delete root.dataset.vista;Presenze.stop();}
   function cover(){
     return '<div class="gs-hero">'+pic('board.jpg','estate')+'<div>'+pic('logo.png','wordmark','Cluedo')+'<span>Il mistero di Casa Tudor</span></div><div class="mini-fan">'+['mustard','peacock','scarlett'].map(id=>card(id)).join('')+'</div></div>';
   }
@@ -45,14 +45,16 @@
       settings+(local?'':field('Tipo partita','lock','visibility',[['public','Pubblica'],['private','Privata · solo su invito']],preferences.visibility)+
       field('Chiamata del tavolo','call','call',[[0,'Disattivata'],[1,'Attivata']],preferences.call))+
       '<label class="gs-toggle">'+icon('sound')+'Suoni dei dadi e delle carte<input id="sound" type="checkbox" '+(sound?'checked':'')+'></label>'+
-      (local?'<div class="gs-inset">'+icon('players')+'<div><strong>Un solo dispositivo</strong>Passatevi lo schermo a turno. Le carte vengono coperte prima di cambiare giocatore.</div></div>':nick()+people([]))+
+      (local?'<div class="gs-inset">'+icon('players')+'<div><strong>Un solo dispositivo</strong>Passatevi lo schermo a turno. Le carte vengono coperte prima di cambiare giocatore.</div></div>':people([]))+
       (saved?btn('Riprendi la partita',local?'resume':'rejoin','gs-resume'):'')+
       btn('Crea partita',local?'deal':'create','gs-create','plus')+
       btn('Regolamento','rules','gs-light','book')+'</div>';
   }
-  function nick(){return '<label class="gs-field">Nome al tavolo<input id="nick" maxlength="40" placeholder="Il tuo nome" autocomplete="nickname" value="'+esc(profile||lastName)+'" '+(profile?'readonly':'')+'></label>';}
+  function pair(id){
+    return '<span class="coppia">'+card(id)+pic(id+'.png','pedina', 'Pedina di '+full[id])+'</span>';
+  }
   function people(used){
-    return '<fieldset class="gs-people"><legend>Scegli il tuo personaggio</legend><div>'+ids.map(id=>'<label class="character" title="'+full[id]+'"><input type="radio" name="personaggio" value="'+id+'" aria-label="'+full[id]+'" '+(used.includes(id)?'disabled':id===ids.find(x=>!used.includes(x))?'checked':'')+'>'+card(id)+'</label>').join('')+'</div><output id="choice">'+full[ids.find(x=>!used.includes(x))]+'</output></fieldset>';
+    return '<fieldset class="gs-people"><legend>Scegli personaggio e pedina</legend><div>'+ids.map(id=>'<label class="character" title="'+full[id]+'"><input type="radio" name="personaggio" value="'+id+'" aria-label="'+full[id]+'" '+(used.includes(id)?'disabled':id===ids.find(x=>!used.includes(x))?'checked':'')+'>'+pair(id)+'</label>').join('')+'</div><output id="choice">'+full[ids.find(x=>!used.includes(x))]+'</output></fieldset>';
   }
   function ranks(wins){
     const map=new Map();for(const n of wins)map.set(n,(map.get(n)||0)+1);
@@ -79,48 +81,64 @@
     LocalTable.start(players,sound,preferences.seconds,mode);
   }
   function chatPanel(privateRoom=false){
-    return '<section class="gs-chat">'+heading(privateRoom?'Chat del tavolo':'Chat','chat')+
-      '<div id="messages" role="log" aria-live="polite"></div><form id="gs-send"><button type="button" data-do="emoji" aria-label="Aggiungi una faccina">☺</button><input id="chatInput" autocomplete="off" aria-label="Messaggio" maxlength="300" placeholder="Scrivi un messaggio"><button>Invia</button></form></section>';
+    return '<section class="gs-chat">'+heading(privateRoom?'Chat del tavolo':'Chat')+
+      '<div id="messages" role="log" aria-live="polite"></div><form id="gs-send"><button type="button" data-do="emoji" aria-label="Aggiungi una faccina" aria-expanded="false">😊</button><div class="emoji-list" hidden>'+['😀','😃','😄','😁','😂','😊','😉','😎','😍','😢','😡','😱','👍','👎','❤️','🔥','🎲','🏆','🎉','👋'].map(x=>'<button type="button" data-face="'+x+'">'+x+'</button>').join('')+'</div><input id="chatInput" autocomplete="off" aria-label="Messaggio" maxlength="300" placeholder="Scrivi un messaggio"><button>Invia</button></form></section>';
   }
   async function social(message){
     const key=activity;
     if(!key)return;
-    const name=profile||$('#nick')?.value.trim()||lastName;
-    if(message&&!waiting&&!name){$('#nick')?.focus();throw Error('Inserisci il nome al tavolo per scrivere in chat.');}
-    const data=await Rooms.social(name,message);
+    const data=await Rooms.social(guest,message);
     if(activity!==key)return;
     const box=$('#messages'), list=$('#onlineList');
     if(box)renderMessages(box,data.messages);
     if(list){
-      $('#onlineCount').textContent=data.people.length;
-      list.innerHTML=data.people.map(n=>'<div class="gs-presence"><i></i>'+esc(n)+'</div>').join('')||'<p>Nessun giocatore presente</p>';
+      Presenze.render(data);
+      badge("online",data.users?.length??data.people.length);
+      const newest=data.messages.at(-1)?.at||0;
+      if(lastChat===null || root.dataset.vista==='chat' || !mobile())lastChat=newest;
+      badge("towardChat",data.messages.filter(m=>m.at>lastChat && m.name!==(profile||guest)).length);
     }
   }
   function renderMessages(box,items){
-    const html=items.map(m=>'<p><time>'+new Date(m.at).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})+'</time><b>'+esc(m.name)+'</b> '+esc(m.text)+'</p>').join('')||'<div class="empty-message">Ancora nessun messaggio.</div>';
+    const html=items.map(m=>'<p>'+Presenze.name(m.name)+': '+esc(m.text)+'</p>').join('');
     if(box.dataset.last===html)return;
     const bottom=!box.dataset.last||box.scrollHeight-box.scrollTop-box.clientHeight<45;
     box.dataset.last=html;box.innerHTML=html;if(bottom)box.scrollTop=box.scrollHeight;
   }
   function bindChat(scope,send,err){
     const form=scope.querySelector('#gs-send'),input=scope.querySelector('#chatInput');
-    form.querySelector('button').onclick=()=>{input.value=(input.value+'😊').slice(0,300);input.focus();};
+    const trigger=form.querySelector('button'),picker=form.querySelector('.emoji-list');
+    const toggle=show=>{picker.hidden=!show;trigger.setAttribute('aria-expanded',String(show));};
+    trigger.onclick=()=>toggle(picker.hidden);
+    picker.onclick=e=>{
+      const face=e.target.closest('button')?.dataset.face;
+      if(!face)return;
+      if(input.value.length+face.length<=300)input.setRangeText(face,input.selectionStart,input.selectionEnd,"end");
+      toggle(false);input.focus();
+    };
+    input.onfocus=()=>toggle(false);
     form.onsubmit=async e=>{e.preventDefault();const msg=input.value.trim();if(!msg||form.dataset.busy)return;form.dataset.busy='1';try{await send(msg);input.value='';input.focus();}catch(ex){err(ex.message);}finally{delete form.dataset.busy;}};
   }
   function pollChat(){
     activity={};bindChat(root,social,warn);
     const refreshChat=()=>{if(!document.hidden)social().catch(()=>{});};
     refreshChat();heartbeat=setInterval(refreshChat,3500);
-    $('#nick')?.addEventListener('change',refreshChat);
+  }
+  function tableCard(r,mine){
+    const partita={modalita:r.visibility==="private"?"privata":"pubblica",tempo:r.seconds||0,mediaAttiva:r.call,
+      classificata:r.mode==="ranked",numGiocatoriAttuali:r.count,maxGiocatori:r.capacity};
+    const people=(r.seats||[]).map(s=>'<div class="mini-giocatore">'+pic(s.id+'.png','avatar-partita-mini',full[s.id])+esc(s.name)+'</div>').join('');
+    const action=mine?'<button class="btn-riprendi-scheda" data-restore="'+esc(r.code)+'">Riprendi</button>':'<button data-room="'+esc(r.id)+'">Entra</button>';
+    return SchedePartita.disegna({partita,creatore:esc(r.host),cellulare:mobile(),giocatori:people,azioni:action});
   }
   async function listing(){
     const box=$('#tables');if(!box)return;
     try{
       const data=await Rooms.list();if(!box.isConnected)return;
-      const mine=(data.mine||[]).map(r=>'<div class="gs-listing"><div><strong>Tavolo di '+esc(r.host)+'</strong><small>Il tuo posto · '+full[r.id]+'</small></div><button data-restore="'+esc(r.code)+'">Rientra</button></div>').join('');
-      const html=mine+data.rooms.map(r=>'<div class="gs-listing"><div><strong>Tavolo di '+esc(r.host)+'</strong><small>'+r.count+' / '+r.capacity+' giocatori · '+(r.seconds?r.seconds+' s':'Senza limite')+' · '+(r.mode==='ranked'?'Classifica':'Divertimento')+(r.call?' · Chiamata attiva':'')+'</small><div class="mini-seats">'+(r.seats||[]).map(s=>pic(s.id+'.png','',s.name)+esc(s.name)).join(' ')+'</div></div><button data-room="'+esc(r.id)+'">Entra</button></div>').join('')||'<div class="gs-empty">'+icon('players')+'<b>Nessuna partita disponibile</b><span>Crea un tavolo o apri un invito per iniziare.</span></div>';
+      const mine=(data.mine||[]).map(r=>tableCard(r,true)).join('');
+      const html=mine+data.rooms.map(r=>tableCard(r,false)).join('')||'<p>Nessuna partita disponibile</p>';
       if(box.dataset.last!==html){box.innerHTML=html;box.dataset.last=html;}
-      ranks(data.winners);
+      Presenze.top(data);
     }catch(error){if(box.isConnected)box.textContent=error.message;}
   }
   function setTheme(dark){
@@ -133,6 +151,22 @@
     box.hidden=!show;
     for(const b of root.querySelectorAll('[data-do=gear]'))b.setAttribute("aria-expanded",String(!!show));
   }
+  const mobile=()=>matchMedia('(max-width:725px)').matches;
+  function badge(action,n){
+    const tag=$('#menuMobile [data-do="'+action+'"] .counter');
+    if(tag){tag.hidden=!n;tag.textContent=n;}
+  }
+  function mobilePage(view){
+    if(local || !mobile())return;
+    if(view)root.dataset.vista=view;else delete root.dataset.vista;
+    gear(false);
+    if(view==='chat'){
+      const box=$('#messages');box.scrollTop=box.scrollHeight;
+      lastChat=null;badge('towardChat',0);
+    }
+    const panel=$('.gs-'+(view==='crea'?'options':'extra'));if(panel)panel.scrollTop=0;
+    window.scrollTo(0,0);
+  }
   function nav(){
     const items=local?[['Giocatori','seating','personemenugioco.png'],['Carte','collection','book']]:
       [['Tavoli','tables','personemenugioco.png'],['Online','online','amicionline.png'],['Chat','towardChat','chatonline.png']];
@@ -141,44 +175,68 @@
     root.insertAdjacentHTML('beforeend','<section hidden class="gs-gear"><header>Menu della lobby<button data-do="closeGear" aria-label="Chiudi menu">×</button></header>'+
       btn('Opzioni di gioco','options','','dice')+items.map(link).join('')+btn('Classifica','leaders','','cup')+btn('Regolamento','rules','','book')+btn('Tema <span></span>','theme','','shuffle')+'</section>'+
       '<nav id="menuMobile" aria-label="Lobby">'+[['Crea','options','creatavolo.png'],...items,['Opzioni','gear','impostazioni.png']].map(link).join('')+'</nav>');
+    if(!local){
+      $('#menuMobile [data-do=tables]').remove();
+      for(const act of ['online','towardChat'])$('#menuMobile [data-do="'+act+'"]').insertAdjacentHTML('beforeend','<span class="counter" hidden></span>');
+      for(const selector of ['.gs-options>h2','.gs-extra>h2:first-child','.gs-chat>h2']){
+        $(selector).insertAdjacentHTML('beforeend','<button type="button" class="chiudi-vista" aria-label="Chiudi" data-do="tables">✕</button>');
+      }
+    }
     let dark=false;try{dark=localStorage.getItem('tema')==='scuro';}catch{}
     setTheme(dark);
   }
-  function jump(sel){$(sel)?.scrollIntoView({block:'start'});}
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')gear(false);});
+  function jump(sel,view){if(!local&&mobile()){mobilePage(view);return;}$(sel)?.scrollIntoView({block:'start'});}
+  function closeEmoji(){
+    const pop=$('.emoji-list');
+    if(pop){pop.hidden=true;$('[data-do=emoji]').setAttribute('aria-expanded','false');}
+  }
+  document.addEventListener('keydown',e=>{
+    if(e.key!=='Escape' || root.hidden || document.querySelector('dialog[open]'))return;
+    if($('.emoji-list:not([hidden])'))closeEmoji();
+    else if($('.gs-gear:not([hidden])'))gear(false);
+    else mobilePage();
+  });
   function lobby(h){
     stop();hooks=h;waiting=null;joining=null;
-    const onlinePanel=(invite()?'<div class="invited">Hai ricevuto un invito.'+btn('Entra su invito','invite','gs-create')+'</div>':'')+'<div id="tables">Cerco i tavoli…</div>'+chatPanel();
+    const onlinePanel=(invite()?'<div class="invited">Hai ricevuto un invito.'+btn('Entra su invito','invite','gs-create')+'</div>':'')+'<div id="partite"><div id="tables">Caricamento…</div></div>'+chatPanel();
     root.innerHTML='<div class="gs-layout '+(local?'gs-local':'gs-online')+'"><section class="gs-col gs-options">'+options()+'</section>'+
-      '<section class="gs-col gs-main">'+heading('CLUEDO')+cover()+(local?localCenter():onlinePanel)+'</section>'+
-      '<section class="gs-col gs-extra">'+heading('Top giocatori','cup')+'<div id="ranking"></div>'+(local?guide():heading('Giocatori online <b id="onlineCount">0</b>','players')+'<div id="onlineList"></div>')+'</section></div><p role="alert" class="gs-alert"></p>';
-    if(!local && $('.invited') && matchMedia('(max-width:725px)').matches)$('.gs-settings').prepend($('.invited'));
+      '<section class="gs-col gs-main">'+heading('CLUEDO')+(local?cover()+localCenter():onlinePanel)+'</section>'+
+      '<section class="gs-col gs-extra">'+(local?heading('Top giocatori','cup')+'<div id="ranking"></div>'+guide():Presenze.colonna())+'</section></div><p role="alert" class="gs-alert"></p>';
+    delete root.dataset.vista;
     nav();
     if(local){seats();ranks(LocalTable.winners());}
     else{
-      const input=$('#nick');
-      Rooms.profile().then(p=>{if(!input.isConnected)return;profile=p.name||'';if(profile){input.value=profile;input.readOnly=true;}pollChat();}).catch(e=>warn(e.message));
-      listing();refresh=setInterval(listing,3200);
+      const create=$('[data-do=create]');create.disabled=true;
+      const accept=$('[data-do=invite]');if(accept)accept.disabled=true;
+      Rooms.profile().then(p=>{
+        if(!create.isConnected||waiting||joining)return;
+        profile=p.name||'';guest='';
+        if(!profile){
+          // The separate LAN demo has no accounts. The hosted profile requires authentication.
+          try{guest=sessionStorage.getItem('cluedo.lan.guest');}catch{}
+          if(!guest)guest="Ospite "+crypto.getRandomValues(new Uint16Array(1))[0].toString(16).toUpperCase();
+          try{sessionStorage.setItem('cluedo.lan.guest',guest);}catch{}
+        }
+        Presenze.setup(profile);create.disabled=false;if(accept)accept.disabled=false;pollChat();listing();refresh=setInterval(listing,3200);
+      }).catch(e=>warn(e.message));
     }
     window.scrollTo(0,0);
   }
   function player(){
-    const name=$('#nick').value.trim();if(!name){$('#nick').focus();throw Error('Inserisci il tuo nome.');}
-    lastName=name;return {name,id:$('input[name=personaggio]:checked')?.value};
+    return {...(guest?{name:guest}:{}),id:$('input[name=personaggio]:checked')?.value};
   }
   async function joinScreen(code){
     const data=await Rooms.availability(code);
     if(data.mine)return Rooms.restore(code);
     if(data.started||data.count>=data.capacity)throw Error('La partita è già iniziata o il tavolo è pieno.');
-    lastName=$('#nick')?.value.trim()||lastName;
     stop();joining=code;
-    root.innerHTML='<section class="gs-col gs-join">'+heading('Unisciti alla partita')+cover()+'<div class="gs-settings"><strong>'+data.count+' di '+data.capacity+' posti occupati</strong>'+nick()+people(data.used)+btn('Entra al tavolo','join','gs-create')+btn("Indietro","home","gs-light")+'</div></section><p role="alert" class="gs-alert"></p>';window.scrollTo(0,0);
+    root.innerHTML='<section class="gs-col gs-join">'+heading('Unisciti alla partita')+cover()+'<div class="gs-settings"><strong>'+data.count+' di '+data.capacity+' posti occupati</strong>'+people(data.used)+btn('Entra al tavolo','join','gs-create')+btn("Indietro","home","gs-light")+'</div></section><p role="alert" class="gs-alert"></p>';window.scrollTo(0,0);
   }
   function wait(v,h){
     const draft=$('#chatInput')?.value||'';
     hooks=h;stop();waiting=v;
     root.innerHTML='<section class="gs-col gs-wait">'+heading("Sala d’attesa")+'<div class="gs-wait-info"><h3>Tavolo di '+esc(v.seats[0].name)+'</h3><span>'+v.seats.length+' di '+v.capacity+' posti occupati · '+(v.seconds?v.seconds+' secondi per mossa':'Senza limite di tempo')+'</span>'+
-      '<div class="gs-all">'+Array.from({length:v.capacity},(_,i)=>v.seats[i]?'<div>'+card(v.seats[i].id)+'<b>'+esc(v.seats[i].name)+(v.seats[i].id===v.me?' (tu)':'')+'</b><small>'+short(v.seats[i].id)+'</small></div>':'<div>'+Deal.backHTML()+'<span>Posto libero</span></div>').join('')+'</div>'+
+      '<div class="gs-all">'+Array.from({length:v.capacity},(_,i)=>v.seats[i]?'<div>'+pair(v.seats[i].id)+'<b>'+esc(v.seats[i].name)+(v.seats[i].id===v.me?' (tu)':'')+'</b><small>'+short(v.seats[i].id)+'</small></div>':'<div>'+Deal.backHTML()+'<span>Posto libero</span></div>').join('')+'</div>'+
       '<p>'+(v.seats.length===v.capacity?(v.host?'Il tavolo è al completo.':'In attesa che la partita inizi.'):'In attesa degli altri giocatori…')+'</p>'+
       '<div class="gs-row">'+(v.host&&v.seats.length===v.capacity?btn('Inizia la partita','start','gs-create'):'')+btn('Invita','share')+btn("Regolamento","rules","gs-light")+btn('Lascia il tavolo','leave','gs-light')+'</div><output id="inviteBox"></output></div>'+chatPanel(true)+'</section><p class="gs-alert" role="alert"></p>';
     $('#chatInput').value=draft;pollChat();
@@ -186,8 +244,8 @@
   const actions={
     gear:()=>gear($('.gs-gear').hidden),closeGear:()=>gear(false),
     theme:()=>{const dark=!root.classList.contains('gs-dark');setTheme(dark);try{localStorage.setItem('tema',dark?'scuro':'chiaro');}catch{}},
-    options:()=>jump('.gs-options'),tables:()=>jump('#tables'),online:()=>jump('.gs-extra h2:last-of-type'),towardChat:()=>jump('.gs-chat'),
-    seating:()=>jump('.gs-setup'),collection:()=>jump('.gs-collection'),leaders:()=>jump('.gs-extra'),
+    options:()=>jump('.gs-options','crea'),tables:()=>jump('#partite'),online:()=>jump('.gs-extra h2:last-of-type','online'),towardChat:()=>jump('.gs-chat','chat'),
+    seating:()=>jump('.gs-setup'),collection:()=>jump('.gs-collection'),leaders:()=>jump('.gs-extra','online'),
     rules:()=>hooks.rules(),home:()=>lobby(hooks),rejoin:()=>Rooms.rejoin(),resume:()=>LocalTable.resume(),
     deal:startShared,mix:()=>{for(let i=5;i>0;i--){const j=Math.floor(Math.random()*(i+1));[roster[i],roster[j]]=[roster[j],roster[i]];}seats();},
     create:()=>Rooms.create({...player(),capacity:preferences.num,seconds:preferences.seconds,mode,visibility:preferences.visibility,call:!!preferences.call,sound}),
@@ -207,6 +265,7 @@
     if(el.id.startsWith('pawn')){const i=+el.id.slice(4),j=roster.indexOf(el.value);[roster[i],roster[j]]=[roster[j],roster[i]];seats();}
   };
   root.onclick=async e=>{
+    if(!e.target.closest('#gs-send'))closeEmoji();
     if(!e.target.closest('[data-do=gear],[data-do=theme]'))gear(false);
     const b=e.target.closest('button');if(!b||b.disabled)return;
     const d=b.dataset;

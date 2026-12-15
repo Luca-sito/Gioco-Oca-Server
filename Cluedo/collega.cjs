@@ -2,7 +2,7 @@
 const {createHash} = require("node:crypto");
 
 // Mount before express.json(), outside the site's public files.
-module.exports = function collegaCluedo(app, richiediAuth, cookieParser, sonoBloccatiTraLoro, registraLogChat) {
+module.exports = function collegaCluedo(app, richiediAuth, cookieParser, sonoBloccatiTraLoro, registraLogChat, caricaUtenteRealtimeLeggero) {
   const sessions = new Map();
   const parseCookies = cookieParser();
   let server;
@@ -15,7 +15,7 @@ module.exports = function collegaCluedo(app, richiediAuth, cookieParser, sonoBlo
   app.use("/Cluedo", parseCookies, (req,res,next) => {
     res.setHeader("Cache-Control","private, no-store");
     const cookie = req.cookies?.token;
-    const page = req.method==="GET" && ["/","/index.html"].includes(req.path) && req.accepts("html");
+    const page = (req.method==="GET" || req.method==="HEAD") && ["/","/index.html"].includes(req.path) && req.accepts("html");
     const login = () => {
       if(!page)return res.status(401).json({error:"Accedi a Giochi Società per giocare a Cluedo."});
       const to=new URL("https://api.giochisocieta.com/Cluedo/");
@@ -27,7 +27,7 @@ module.exports = function collegaCluedo(app, richiediAuth, cookieParser, sonoBlo
     delete req.headers.authorization;
     const digest = createHash("sha256").update(cookie).digest("hex");
     const cached = sessions.get(digest);
-    if (cached && cached.until > Date.now()) return serve(req,res,cached.identity,next);
+    if (cached && cached.until > Date.now() && !(page && caricaUtenteRealtimeLeggero)) return serve(req,res,cached.identity,next);
     sessions.delete(digest);
 
     // Only the site's auth middleware can populate the cache. Limit repeated Firebase
@@ -37,14 +37,23 @@ module.exports = function collegaCluedo(app, richiediAuth, cookieParser, sonoBlo
       clearCookie: (...args) => res.clearCookie(...args),
       status: status => status===401 ? {json:login} : res.status(status)
     } : res;
-    Promise.resolve(richiediAuth(req,authResponse,error => {
+    Promise.resolve(richiediAuth(req,authResponse,async error => {
       if (error) return next(error);
       const {uid,nickname,exp} = req.utente ?? {};
       if (typeof uid !== "string" || !uid.trim() || typeof nickname !== "string" || !nickname.trim()) return login();
-      const identity = {uid,nickname,sonoBloccatiTraLoro,registraLogChat};
       const now = Date.now();
       const until = Math.min(now + 30000, exp == null ? Infinity : Number(exp)*1000);
       if (!(until > now)) return login();
+      // Resolve the current account nickname even after a rename on another device.
+      let accountName=nickname;
+      if(caricaUtenteRealtimeLeggero){
+        try {
+          const user=await caricaUtenteRealtimeLeggero(uid,nickname);
+          if(!user?.nickname?.trim())return login();
+          accountName=user.nickname;
+        } catch {return res.status(503).json({error:"Profilo momentaneamente non disponibile."});}
+      }
+      const identity = {uid,nickname:accountName,sonoBloccatiTraLoro,registraLogChat};
       if (sessions.size >= 4096) {
         for (const [key,value] of sessions) if (value.until <= now) sessions.delete(key);
         if (sessions.size >= 4096) sessions.delete(sessions.keys().next().value);

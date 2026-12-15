@@ -2,6 +2,7 @@
   "use strict";
   const base=new URL("api/rooms",new URL("./",location.href));
   const storageKey="cluedo.seat.v2:"+base.pathname;
+  const device=typeof navigator==="undefined"?"desktop":/iPad|Android(?!.*Mobile)/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)?"tablet":/iPhone|iPod|Android.*Mobile/i.test(navigator.userAgent)?"mobile":"desktop";
   const visitor=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,"0")).join("");
   let session=null, paused=null, view=null, onUpdate=null, onNetwork=null, pollTimer=0, polling=false, working=false;
   try { session=JSON.parse(sessionStorage.getItem(storageKey));paused=JSON.parse(sessionStorage.getItem(storageKey+".paused")); } catch {}
@@ -64,7 +65,7 @@
     profile:()=>request("","GET",null,null,new URL("profile",base).href),
     async social(name="",message){
       const current=session;
-      const data=await request((current?"/"+current.code:"")+"/social","POST",{name,message,visitor},current?.token);
+      const data=await request((current?"/"+current.code:"")+"/social","POST",{name,message,visitor,device},current?.token);
       if(current!==session)throw Error("La stanza è cambiata.");
       return data;
     },

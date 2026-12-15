@@ -43,7 +43,7 @@ app.use(cors({
 }));
 
 app.use(helmet({ crossOriginResourcePolicy: false, contentSecurityPolicy: false, frameguard: false }));
-require('./Cluedo/collega.cjs')(app, richiediAuth, cookieParser, sonoBloccatiTraLoro, registraLogChat);
+require('./Cluedo/collega.cjs')(app, richiediAuth, cookieParser, sonoBloccatiTraLoro, registraLogChat, caricaUtenteRealtimeLeggero);
 app.use(express.json());
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, "public")));

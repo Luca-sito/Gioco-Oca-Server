@@ -64,6 +64,27 @@ function lobbySeats(data) {
   return data.seats.map(({id, name}) => ({id, name}));
 }
 
+function tableSummary(data){
+  return {host:data.seats[0].name,count:data.seats.length,capacity:data.capacity,seconds:data.seconds,
+    mode:data.mode,seats:lobbySeats(data),call:!!data.call,started:!!data.game};
+}
+
+function standings(rows){
+  const players=new Map();
+  for(const {data} of rows){
+    if(data.mode!=="ranked" || !END.has(data.game?.phase))continue;
+    for(const seat of data.seats){
+      // Rows arrive newest first. An account keeps its score after a rename.
+      const key=seat.account||"guest:"+comparable(seat.name);
+      if(!players.has(key))players.set(key,{name:seat.name,wins:0,played:0});
+      const stats=players.get(key);
+      stats.played++;
+      if(data.game.winner===seat.id)stats.wins++;
+    }
+  }
+  return [...players.values()].sort((a,b)=>b.wins-a.wins||b.played-a.played||a.name.localeCompare(b.name,"it")).slice(0,2);
+}
+
 // The site's block lookup has its own invalidated cache. Only coalesce concurrent
 // lookups here, so a change of preferences takes effect on the next poll.
 const checksByFunction=new WeakMap();
@@ -88,6 +109,20 @@ async function cannotJoin(account,seats){
 // Short-lived messages and presence are separate from the game store and revisions.
 const channelsByRepo = new WeakMap();
 const ONLINE_MS=25_000, CHAT_MS=15*60_000;
+function onlineUsers(repo,account,now){
+  const active=new Map();
+  for(const room of channelsByRepo.get(repo).values()){
+    for(const p of room.people.values()){
+      if(p.at<=now-ONLINE_MS || !!p.uid!==!!account)continue;
+      const key=p.uid||p.visitor||comparable(p.name);
+      const prior=active.get(key);
+      if(!prior || prior.at<p.at || (prior.at===p.at && room.playing)){
+        active.set(key,{name:p.name,device:p.device,playing:!!room.playing,uid:p.uid,at:p.at});
+      }
+    }
+  }
+  return [...active.values()];
+}
 function channel(repo, key, now) {
   let channels=channelsByRepo.get(repo);
   if(!channels)channelsByRepo.set(repo,channels=new Map());
@@ -105,14 +140,16 @@ function channel(repo, key, now) {
 async function social(request,repo,account,roomCode=""){
   if(request.method!=="POST")throw new Problem(405,"Metodo non consentito.");
   const body=await payload(request);
-  let name,key,allowed;
+  let name,key,allowed,playing=false;
+  const visitor=typeof body.visitor==="string" && /^[a-f0-9]{32}$/.test(body.visitor)?body.visitor:null;
   if(roomCode){
     const {data}=await loadRoom(repo,roomCode);
     const id=await member(request,data,account);
     touchLobby(repo,roomCode,data);
     const seat=data.seats.find(s=>s.id===id);
-    name=seat.name;
+    name=account?.name??seat.name;
     key=seat.key;
+    playing=!!data.game && !END.has(data.game.phase);
     allowed=new Set(data.seats.map(s=>s.key));
   }else if(account){
     name=account.name;
@@ -120,16 +157,19 @@ async function social(request,repo,account,roomCode=""){
   }else{
     name=body.name==null || (typeof body.name==="string" && !body.name.trim()) ? "" : playerName(body.name);
     if(!comparable(name))name="";
-    key=typeof body.visitor==="string" && /^[a-f0-9]{32}$/.test(body.visitor)?body.visitor:comparable(name);
+    key=visitor||comparable(name);
   }
   const now=Date.now();
   const room=channel(repo,roomCode || (account?"site":"lan"),now);
+  room.playing=playing;
   if(allowed)for(const id of room.people.keys())if(!allowed.has(id))room.people.delete(id);
   const person=room.people.get(key)||{sent:[]};
   if(name){
     if(!room.people.has(key) && room.people.size>=512)throw new Problem(503,"La chat è al completo.");
     person.name=name;
     person.uid=account?.uid;
+    person.visitor=visitor;
+    person.device=["desktop","mobile","tablet"].includes(body.device)?body.device:"desktop";
     person.at=now;
     room.people.set(key,person);
   }else room.people.delete(key);
@@ -153,10 +193,12 @@ async function social(request,repo,account,roomCode=""){
     if(room.messages.length>60)room.messages.shift();
   }
   const people=[...room.people.values()], messages=[...room.messages];
-  const uids=[...new Set([...people,...messages].map(m=>m.uid).filter(Boolean))];
+  const users=roomCode?[]:onlineUsers(repo,account,now);
+  const uids=[...new Set([...people,...messages,...users].map(m=>m.uid).filter(Boolean))];
   const hidden=new Set();
   await Promise.all(uids.map(async uid=>{if(await blocked(account,uid))hidden.add(uid);}));
   return json({people:[...new Set(people.filter(p=>!hidden.has(p.uid)).map(p=>p.name))],
+    ...(roomCode?{}:{users:users.filter(p=>!hidden.has(p.uid)).map(({name,device,playing})=>({name,device,playing}))}),
     messages:messages.filter(m=>!hidden.has(m.uid)).map(({name,text,at})=>({name,text,at}))});
 }
 
@@ -210,6 +252,11 @@ function checkClock(data, now, Game) {
 const lobbyPresence=new WeakMap();
 const startup=Date.now(), lobbyTTL=2*60*60*1000;
 function touchLobby(repo,roomCode,data){
+  const room=channelsByRepo.get(repo)?.get(roomCode);
+  if(room){
+    room.playing=!!data.game&&!END.has(data.game.phase);
+    for(const key of room.people.keys())if(!data.seats.some(s=>s.key===key))room.people.delete(key);
+  }
   let seen=lobbyPresence.get(repo);
   if(!seen)lobbyPresence.set(repo,seen=new Map());
   if(data.game || data.closed)seen.delete(roomCode);
@@ -354,11 +401,11 @@ export async function handleApi(request, repo, Board, Game, identity = null) {
       if(stale.length)await repo.purge?.(stale);
       const rows=all.filter(r=>!stale.includes(r));
       const mine=account?rows.filter(r=>!r.data.closed&&!END.has(r.data.game?.phase)&&r.data.seats.some(s=>s.account===account.key)).map(r=>({
-        code:r.code,host:r.data.seats[0].name,id:r.data.seats.find(s=>s.account===account.key).id
+        code:r.code,id:r.data.seats.find(s=>s.account===account.key).id,visibility:r.data.visibility,...tableSummary(r.data)
       })):[];
       const open=rows.filter(r=>!mine.some(m=>m.code===r.code)&&!r.data.closed && !r.data.game && r.data.visibility==="public" && r.data.seats.length<r.data.capacity);
       const hidden=await Promise.all(open.map(r=>cannotJoin(account,r.data.seats)));
-      return json({mine,rooms:open.filter((r,i)=>!hidden[i]).map(r=>({id:r.code,host:r.data.seats[0].name,count:r.data.seats.length,capacity:r.data.capacity,seconds:r.data.seconds,mode:r.data.mode,seats:lobbySeats(r.data),call:!!r.data.call})),
+      return json({mine,top:standings(rows),rooms:open.filter((r,i)=>!hidden[i]).map(r=>({id:r.code,...tableSummary(r.data)})),
         winners:rows.filter(r=>r.data.mode==="ranked" && r.data.game?.winner).map(r=>r.data.seats.find(s=>s.id===r.data.game.winner)?.name).filter(Boolean)});
     }
     if(path==="/api/rooms" && request.method==="POST") return await createRoom(repo,await payload(request),account);
