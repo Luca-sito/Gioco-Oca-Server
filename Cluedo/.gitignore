@@ -1,0 +1,5 @@
+cluedo.sqlite*
+*.bak
+*.tmp
+data/
+cluedo.json*

@@ -43,6 +43,7 @@ app.use(cors({
 }));
 
 app.use(helmet({ crossOriginResourcePolicy: false, contentSecurityPolicy: false, frameguard: false }));
+require('./Cluedo/collega.cjs')(app, richiediAuth, cookieParser, sonoBloccatiTraLoro, registraLogChat);
 app.use(express.json());
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, "public")));
@@ -2856,7 +2857,6 @@ app.get("/api/classifica-generale", async (req, res) => {
 
 const COMMUNITY_CATEGORIE = new Set([
   "discussioni",
-  "giocatori",
   "strategie",
   "eventi",
   "supporto"

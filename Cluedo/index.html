@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="it"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0d1620"><title>Cluedo · Giochi Società</title>
+  <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="lobby.css"><link rel="stylesheet" href="sala.css"><link rel="stylesheet" href="partita.css"><link rel="stylesheet" href="menu-partita.css"><link rel="stylesheet" href="comandi.css">
+</head><body>
+  <main id="lobby" aria-label="Lobby di Cluedo"></main>
+  <main id="cover" hidden aria-label="Cambio di giocatore"></main>
+  <main id="table" hidden aria-label="Tavolo da gioco">
+    <header class="play-head"><img id="logo" alt="Cluedo"><span id="roomName"></span></header>
+    <div id="giocatori-wrapper">
+    <button type="button" id="btn-giocatori" aria-label="Mostra giocatori" aria-controls="pannello-giocatori" aria-expanded="false"><img class="icona-pulsante-gioco" data-common-icon="personemenugioco.png" alt="" aria-hidden="true"></button>
+  </div>
+
+  <div id="menu-wrapper">
+    <button type="button" id="btn-menu" aria-label="Apri menu" aria-controls="pannello-menu" aria-expanded="false"><img class="icona-pulsante-gioco" data-common-icon="hamburgerbuttonmenugioco.png" alt="" aria-hidden="true"></button>
+    <aside id="pannello-menu" class="nascosto" aria-labelledby="titolo-menu-partita">
+      <header class="menu-partita-testata">
+        <h2 id="titolo-menu-partita">Menu partita</h2>
+        <button type="button" id="btn-chiudi-menu" class="menu-partita-chiudi" aria-label="Chiudi menu">×</button>
+      </header>
+      <section class="menu-partita-gruppo menu-partita-solo-schermo" aria-labelledby="titolo-menu-visualizzazione">
+        <h3 id="titolo-menu-visualizzazione">Visualizzazione</h3>
+        <button type="button" id="btn-toggle-fullscreen" class="menu-partita-voce menu-partita-evidenza" >
+          <span class="menu-partita-simbolo" aria-hidden="true">⛶</span><span id="testo-menu-schermo">Attiva tutto schermo</span><span class="menu-partita-freccia" id="freccia-menu-schermo" aria-hidden="true">↗</span>
+        </button>
+      </section>
+      <section class="menu-partita-gruppo" aria-labelledby="titolo-menu-audio">
+        <h3 id="titolo-menu-audio">Audio e video</h3>
+        <button type="button" id="btn-toggle-suoni" class="menu-partita-voce"  role="switch" aria-checked="true" aria-labelledby="btn-toggle-suoni-titolo">
+          <span class="menu-partita-simbolo" aria-hidden="true">♪</span><span id="btn-toggle-suoni-titolo">Suoni di gioco</span>
+          <span class="menu-partita-controllo" aria-hidden="true"><span data-stato-interruttore>On</span><span class="menu-partita-interruttore"></span></span>
+        </button>
+        <button type="button" id="btn-stato-media" class="menu-partita-voce">
+          <span class="menu-partita-simbolo" aria-hidden="true">▣</span><span id="titolo-menu-video">Videochiamata</span><span id="stato-menu-video">Non attiva</span></button>
+      </section>
+      <section class="menu-partita-gruppo">
+        <h3>Partita</h3>
+        <button class="menu-partita-voce" data-action="rules"><span class="menu-partita-simbolo">?</span>Regolamento<span>›</span></button>
+        <button class="menu-partita-voce" data-action="diary"><span class="menu-partita-simbolo">≡</span>Diario dell’indagine<span>›</span></button>
+        <button class="menu-partita-voce" data-action="notebook"><span class="menu-partita-simbolo">✎</span>Il mio foglietto<span>›</span></button>
+        <button class="menu-partita-voce" id="menu-show-players"><span class="menu-partita-simbolo">♟</span>Giocatori<span>›</span></button>
+        <button class="menu-partita-voce" id="menu-show-chat"><span class="menu-partita-simbolo">…</span>Chat del tavolo<span>›</span></button>
+      </section>
+      <div class="menu-partita-gruppo">
+        <button type="button" class="menu-partita-voce voce-pericolo" id="gs-exit" >
+          <span class="menu-partita-simbolo" aria-hidden="true">⇥</span><span id="gs-exit-label">Abbandona partita</span><span class="menu-partita-freccia" aria-hidden="true">›</span>
+        </button>
+      </div>
+    </aside>
+  </div>
+<div id="chat-wrapper">
+    <button type="button" id="btn-chat" aria-label="Apri chat" aria-controls="pannello-chat" aria-expanded="false"><img class="icona-pulsante-gioco" data-common-icon="chatmenugioco.png" alt="" aria-hidden="true"><span id="badge-chat-partita" class="badge-chat-partita" style="display:none;">0</span></button>
+    <section id="pannello-chat" class="nascosto" aria-label="Chat della partita">
+      <header class="mini-header"><b>Chat del tavolo</b><button type="button" data-dismiss="chat" aria-label="Chiudi chat">×</button></header><div id="chat-messaggi" role="log" aria-live="polite" aria-relevant="additions"></div>
+      <div id="chat-errore" role="status"></div><form id="chat-input-riga">
+        <label class="solo-lettori-schermo" for="chat-input">Messaggio</label>
+        <input id="chat-input" type="text" maxlength="300" autocomplete="off" placeholder="Scrivi un messaggio" aria-label="Messaggio per la chat">
+        <button type="submit" aria-label="Invia messaggio">➤</button>
+      </form>
+    </section>
+  </div><aside id="pannello-giocatori" class="nascosto" aria-label="Giocatori della partita"><header class="mini-header"><b id="riga-turno">Giocatori</b><button data-dismiss="giocatori" aria-label="Chiudi giocatori">×</button></header><div id="lista-giocatori"></div></aside>
+    <div class="play-area">
+      <section class="turn-strip" aria-label="Turno"><div class="turn-kicker" id="round"></div><h1 id="turnName"></h1><div id="turnTimer" aria-label="Tempo di mossa"></div><div id="turnLocation"></div><div id="netStatus" role="status"></div></section>
+      <section class="deck-area" aria-label="Mazzo di carte"><div id="identity"></div><div id="deck"></div><small id="deckCount">Mazzo</small></section>
+      <section class="board-area"><div class="board" id="board"><img id="boardPhoto" alt="Tabellone originale di Cluedo"><div id="pieces"></div><div id="targets"></div></div><button id="zoom" class="quiet board-zoom" type="button" aria-label="Ingrandisci il tabellone">⤢</button></section>
+      <section id="seats" class="seat-rail" aria-label="Posti al tavolo"></section>
+      <section id="side" aria-live="polite" class="turn-actions" aria-label="Comandi di gioco"></section>
+      <aside id="journal"><button data-action="diary">Diario dell’indagine <span>↗</span></button><div id="last"></div></aside>
+      <div id="handDock" class="hand-dock"></div>
+      <button id="sheetDock" class="sheet-dock" type="button"><img id="sheetThumb" alt=""><span>Il mio foglietto</span></button>
+    </div>
+  </main>
+  <dialog id="modal"><div class="dialog-wrap"><header class="dialog-head"><h2 id="modalTitle"></h2><button class="icon-button" type="button" id="close" aria-label="Chiudi">×</button></header><div id="modalBody"></div></div></dialog>
+  <div role="status" id="notice" class="notice"></div>
+  <script src="board.js"></script><script src="engine.js"></script><script src="dice.js"></script><script src="percorso.js"></script><script src="rules.js"></script><script src="notebook.js"></script><script src="deal.js"></script><script src="rooms.js"></script><script src="musica.js"></script><script src="local.js"></script><script src="lobby.js"></script><script src="call.js"></script><script src="menu-partita.js"></script><script src="comandi.js"></script><script src="ui.js"></script>
+</body></html>

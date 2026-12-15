@@ -48,13 +48,13 @@ a { color: inherit; text-decoration: none; }
 }
 .account-link { min-height: 44px; padding: 4px 8px; border-radius: 8px; color: var(--testo-2); font-size: 14px; font-weight: 650; }
 .account-link:hover { background: var(--tenue); }
-.btn-crea-post, .btn-unisciti, .btn-pubblica, .btn-invia-commento, .btn-secondario {
+.btn-crea-post, .btn-pubblica, .btn-invia-commento, .btn-secondario {
     display: inline-flex; min-height: 42px; align-items: center; justify-content: center; gap: 8px;
     padding: 8px 14px; border: 1px solid transparent; border-radius: 8px;
     background: var(--giallo); color: #202c35; font-size: 14px; font-weight: 750;
 }
 .btn-crea-post { white-space: nowrap; }
-.btn-crea-post:hover, .btn-unisciti:hover, .btn-pubblica:hover, .btn-invia-commento:hover { background: var(--giallo-vivo); }
+.btn-crea-post:hover, .btn-pubblica:hover, .btn-invia-commento:hover { background: var(--giallo-vivo); }
 .btn-secondario { background: var(--superficie); border-color: var(--bordo); color: var(--testo); }
 .btn-secondario:hover { background: var(--tenue); }
 
@@ -70,16 +70,7 @@ a { color: inherit; text-decoration: none; }
 .community-copertina { position: relative; min-width: 0; background: url("community-tavolo.webp") 66% 55% / cover no-repeat; }
 .community-copertina::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #152c40 0%, transparent 42%); }
 
-.giochi-rapidi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-block: 14px 22px; }
-.gioco-rapido {
-    display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 56px;
-    padding: 9px 13px; border: 1px solid var(--bordo); border-radius: 10px;
-    background: var(--superficie); font-size: 14px; font-weight: 720;
-}
-.gioco-rapido:hover { border-color: #8b6c18; background: #fffbee; }
-.gioco-rapido .emoji { font-size: 17px; }
-.gioco-rapido .freccia { margin-left: auto; color: var(--secondario); }
-.community-colonne { display: grid; grid-template-columns: minmax(0, 2.25fr) minmax(245px, 1fr); align-items: start; gap: 18px; }
+.community-colonne { display: grid; grid-template-columns: minmax(0, 2.25fr) minmax(245px, 1fr); align-items: start; gap: 18px; margin-top: 22px; }
 .feed-community, .sidebar-destra { min-width: 0; }
 .card { background: var(--superficie); border: 1px solid var(--bordo); border-radius: var(--raggio); }
 .strumenti-feed { padding: 20px; margin-bottom: 13px; }
@@ -123,10 +114,6 @@ a { color: inherit; text-decoration: none; }
 .badge-autore { font-size: 10px; padding: 2px 5px; }
 .post-titolo { margin: 7px 0 6px; font-size: 21px; line-height: 1.24; overflow-wrap: anywhere; }
 .post-testo { margin: 0; color: var(--testo-2); line-height: 1.65; overflow-wrap: anywhere; }
-.tavolo-community { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px 12px; margin-top: 14px; border: 1px solid #e7d894; border-radius: 10px; background: #fffbee; }
-.tavolo-community-info { flex: 1; min-width: 130px; }
-.tavolo-community-info strong { font-size: 14px; }
-.tavolo-community-icona { flex-shrink: 0; font-size: 20px; }
 .post-azioni { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; padding: 3px 12px; border-top: 1px solid var(--bordo); }
 .post-azione { display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 5px 9px; border: 0; border-radius: 7px; background: transparent; color: var(--testo-2); font-size: 13px; font-weight: 700; }
 .post-azione:hover { background: var(--tenue); }
@@ -212,9 +199,7 @@ textarea.campo { min-height: 110px; resize: vertical; }
     .community-hero-interno { z-index: 1; padding: 18px; }
     .community-hero p { max-width: 255px; font-size: 14px; }
     .community-copertina { position: absolute; inset: 0 0 0 38%; background-position: 77% 55%; opacity: .32; }
-    .giochi-rapidi { gap: 5px; margin-block: 9px 15px; }
-    .gioco-rapido { flex-direction: column; justify-content: center; gap: 2px; min-height: 58px; padding: 6px 2px; text-align: center; font-size: 12px; }
-    .gioco-rapido .freccia { display: none; }
+    .community-colonne { margin-top: 15px; }
     .strumenti-feed, .post-interno { padding: 13px; }
     .btn-categoria, .feed-filtro { padding-inline: 7px; font-size: 12px; }
     .post-azioni { padding-inline: 5px; }
@@ -263,14 +248,6 @@ textarea.campo { min-height: 110px; resize: vertical; }
         <div class="community-copertina" aria-hidden="true"></div>
     </section>
 
-    <nav class="giochi-rapidi" aria-label="Stanze dei giochi">
-        <a class="gioco-rapido" href="https://api.giochisocieta.com/stanze.html" target="_top"><span class="emoji" aria-hidden="true">🎲</span> Gioco dell’Oca <span class="freccia" aria-hidden="true">→</span></a>
-        <a class="gioco-rapido" href="https://api.giochisocieta.com/Dama/stanzedama.html" target="_top"><span class="emoji" aria-hidden="true">🟤</span> Dama <span class="freccia" aria-hidden="true">→</span></a>
-        <a class="gioco-rapido" href="https://api.giochisocieta.com/Othello/stanzeothello.html" target="_top"><span class="emoji" aria-hidden="true">⚪</span> Othello <span class="freccia" aria-hidden="true">→</span></a>
-        <a class="gioco-rapido" href="https://api.giochisocieta.com/Scacchi/stanzescacchi.html" target="_top"><span class="emoji" aria-hidden="true">♞</span> Scacchi <span class="freccia" aria-hidden="true">→</span></a>
-        <a class="gioco-rapido" href="/Scopa/stanzescopa.html" target="_top"><span class="emoji" aria-hidden="true">🃏</span> Scopa <span class="freccia" aria-hidden="true">→</span></a>
-    </nav>
-
     <div class="community-colonne">
         <section class="feed-community" aria-labelledby="titolo-discussioni">
             <div class="strumenti-feed card">
@@ -286,7 +263,6 @@ textarea.campo { min-height: 110px; resize: vertical; }
                 <div class="categorie-community" role="group" aria-label="Categorie">
                     <button class="btn-categoria attiva" type="button" data-categoria="tutto" aria-pressed="true" onclick="selezionaCategoria(this)">Tutti</button>
                     <button class="btn-categoria" type="button" data-categoria="discussioni" aria-pressed="false" onclick="selezionaCategoria(this)">Discussioni</button>
-                    <button class="btn-categoria" type="button" data-categoria="giocatori" aria-pressed="false" onclick="selezionaCategoria(this)">Cerco giocatori</button>
                     <button class="btn-categoria" type="button" data-categoria="strategie" aria-pressed="false" onclick="selezionaCategoria(this)">Strategie</button>
                     <button class="btn-categoria" type="button" data-categoria="eventi" aria-pressed="false" onclick="selezionaCategoria(this)">Eventi</button>
                     <button class="btn-categoria" type="button" data-categoria="supporto" aria-pressed="false" onclick="selezionaCategoria(this)">Supporto</button>
@@ -332,7 +308,7 @@ textarea.campo { min-height: 110px; resize: vertical; }
         <div class="modal-body">
             <label class="form-label" for="nuovoPostCategoria">Categoria</label>
             <select id="nuovoPostCategoria" class="campo">
-                <option value="discussioni">Discussione</option><option value="giocatori">Cerco giocatori</option>
+                <option value="discussioni">Discussione</option>
                 <option value="strategie">Strategie</option><option value="eventi">Eventi</option><option value="supporto">Supporto</option>
             </select>
             <label class="form-label" for="nuovoPostTitolo">Titolo</label>
@@ -426,7 +402,7 @@ function tempoRelativo(timestamp){
 }
 
 function etichettaCategoria(categoria){
-    const etichette = {discussioni:"Discussione",giocatori:"Cerco giocatori",strategie:"Strategie",eventi:"Eventi",supporto:"Supporto"};
+    const etichette = {discussioni:"Discussione",strategie:"Strategie",eventi:"Eventi",supporto:"Supporto"};
     return etichette[categoria] || "Discussione";
 }
 
@@ -521,7 +497,9 @@ async function caricaPost(silenzioso = false){
 
     try{
         const dati = await apiCommunity("/api/community/posts");
-        postCommunity = Array.isArray(dati.posts) ? dati.posts : [];
+        postCommunity = Array.isArray(dati.posts) ? dati.posts.map(post =>
+            post.categoria === "giocatori" ? {...post, categoria: "discussioni"} : post
+        ) : [];
         renderFeed();
     }catch(errore){
         if(lista && (!silenzioso || !lista.querySelector(".post-community"))){
@@ -609,15 +587,6 @@ function creaHtmlPost(post){
     const menuTitolo = puoEliminare ? "Elimina post" : "Segnala post";
     const azioneMenu = puoEliminare ? `eliminaPost('${postId}')` : `segnalaPost('${postId}')`;
 
-    const tavolo = post.categoria === "giocatori" ? `
-        <div class="tavolo-community">
-            <div class="tavolo-community-icona">🎲</div>
-            <div class="tavolo-community-info">
-                <strong>Stanze del Gioco dell’Oca</strong>
-            </div>
-            <button class="btn-unisciti" onclick="vaiAlleStanze()">Vai alle stanze</button>
-        </div>` : "";
-
     return `
         <article class="post-community card" data-post-id="${postId}" data-categoria="${escapeAttr(post.categoria)}">
             <div class="post-interno">
@@ -637,7 +606,6 @@ function creaHtmlPost(post){
                 <div class="post-categoria">${escapeHtml(categoria)}</div>
                 <h3 class="post-titolo">${titolo}</h3>
                 <p class="post-testo">${testo}</p>
-                ${tavolo}
             </div>
 
             <div class="post-azioni">
@@ -1046,14 +1014,6 @@ function impostaFiltroFeedAttivo(filtro){
 }
 
 document.getElementById("ricercaCommunity").addEventListener("input", renderFeed);
-
-/* =========================================================
-   VAI ALLE STANZE
-========================================================= */
-
-function vaiAlleStanze(){
-    window.top.location.href = SERVER + "/stanze.html";
-}
 
 /* =========================================================
    TOP GIOCATORI
