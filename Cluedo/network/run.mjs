@@ -126,8 +126,8 @@ async function openStore(){
 const repo=await openStore();
 const allowed=new Set(['index.html','board.js','engine.js','deal.js','rooms.js','local.js','rules.js','lobby.js','notebook.js','ui.js','call.js','style.css','lobby.css',
   'dice.js','sala.css','presenze.css','presenze.js','schede-partita.js','schede-partita.css','lobby-sito.css','partita.css','percorso.js',
-  'musica.js','comandi.js','comandi.css','menu-partita.css','menu-partita.js','chat-lobby.css','chat-lobby.js']);
-const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp'};
+  'musica.js','comandi.js','comandi.css','menu-partita.css','menu-partita.js','chat-lobby.css','chat-lobby.js','bandiere-chat.woff2']);
+const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.woff2':'font/woff2'};
 export async function cluedoHandler(req,res,identity=null){
   try{
     const url=new URL(req.url,'http://localhost');

@@ -148,359 +148,113 @@ authorization of the copyright holder.
       "🇿🇦 🇿🇲 🇿🇼 🏴󠁧󠁢󠁥󠁮󠁧󠁿 🏴󠁧󠁢󠁳󠁣󠁴󠁿 🏴󠁧󠁢󠁷󠁬󠁳󠁿"
     ].join(" ").split(" ")
   };
-  const varianti = {
-    "👋": "👋🏻 👋🏼 👋🏽 👋🏾 👋🏿",
-    "🤚": "🤚🏻 🤚🏼 🤚🏽 🤚🏾 🤚🏿",
-    "🖐️": "🖐🏻 🖐🏼 🖐🏽 🖐🏾 🖐🏿",
-    "✋": "✋🏻 ✋🏼 ✋🏽 ✋🏾 ✋🏿",
-    "🖖": "🖖🏻 🖖🏼 🖖🏽 🖖🏾 🖖🏿",
-    "🫱": "🫱🏻 🫱🏼 🫱🏽 🫱🏾 🫱🏿",
-    "🫲": "🫲🏻 🫲🏼 🫲🏽 🫲🏾 🫲🏿",
-    "🫳": "🫳🏻 🫳🏼 🫳🏽 🫳🏾 🫳🏿",
-    "🫴": "🫴🏻 🫴🏼 🫴🏽 🫴🏾 🫴🏿",
-    "🫷": "🫷🏻 🫷🏼 🫷🏽 🫷🏾 🫷🏿",
-    "🫸": "🫸🏻 🫸🏼 🫸🏽 🫸🏾 🫸🏿",
-    "👌": "👌🏻 👌🏼 👌🏽 👌🏾 👌🏿",
-    "🤌": "🤌🏻 🤌🏼 🤌🏽 🤌🏾 🤌🏿",
-    "🤏": "🤏🏻 🤏🏼 🤏🏽 🤏🏾 🤏🏿",
-    "✌️": "✌🏻 ✌🏼 ✌🏽 ✌🏾 ✌🏿",
-    "🤞": "🤞🏻 🤞🏼 🤞🏽 🤞🏾 🤞🏿",
-    "🫰": "🫰🏻 🫰🏼 🫰🏽 🫰🏾 🫰🏿",
-    "🤟": "🤟🏻 🤟🏼 🤟🏽 🤟🏾 🤟🏿",
-    "🤘": "🤘🏻 🤘🏼 🤘🏽 🤘🏾 🤘🏿",
-    "🤙": "🤙🏻 🤙🏼 🤙🏽 🤙🏾 🤙🏿",
-    "👈": "👈🏻 👈🏼 👈🏽 👈🏾 👈🏿",
-    "👉": "👉🏻 👉🏼 👉🏽 👉🏾 👉🏿",
-    "👆": "👆🏻 👆🏼 👆🏽 👆🏾 👆🏿",
-    "🖕": "🖕🏻 🖕🏼 🖕🏽 🖕🏾 🖕🏿",
-    "👇": "👇🏻 👇🏼 👇🏽 👇🏾 👇🏿",
-    "☝️": "☝🏻 ☝🏼 ☝🏽 ☝🏾 ☝🏿",
-    "🫵": "🫵🏻 🫵🏼 🫵🏽 🫵🏾 🫵🏿",
-    "👍": "👍🏻 👍🏼 👍🏽 👍🏾 👍🏿",
-    "👎": "👎🏻 👎🏼 👎🏽 👎🏾 👎🏿",
-    "🫹": "🫹🏻 🫹🏼 🫹🏽 🫹🏾 🫹🏿",
-    "🫺": "🫺🏻 🫺🏼 🫺🏽 🫺🏾 🫺🏿",
-    "✊": "✊🏻 ✊🏼 ✊🏽 ✊🏾 ✊🏿",
-    "👊": "👊🏻 👊🏼 👊🏽 👊🏾 👊🏿",
-    "🤛": "🤛🏻 🤛🏼 🤛🏽 🤛🏾 🤛🏿",
-    "🤜": "🤜🏻 🤜🏼 🤜🏽 🤜🏾 🤜🏿",
-    "👏": "👏🏻 👏🏼 👏🏽 👏🏾 👏🏿",
-    "🙌": "🙌🏻 🙌🏼 🙌🏽 🙌🏾 🙌🏿",
-    "🫶": "🫶🏻 🫶🏼 🫶🏽 🫶🏾 🫶🏿",
-    "👐": "👐🏻 👐🏼 👐🏽 👐🏾 👐🏿",
-    "🤲": "🤲🏻 🤲🏼 🤲🏽 🤲🏾 🤲🏿",
-    "🤝": "🤝🏻 🤝🏼 🤝🏽 🤝🏾 🤝🏿 🫱🏻‍🫲🏼 🫱🏻‍🫲🏽 🫱🏻‍🫲🏾 🫱🏻‍🫲🏿 🫱🏼‍🫲🏻 🫱🏼‍🫲🏽 🫱🏼‍🫲🏾 🫱🏼‍🫲🏿 🫱🏽‍🫲🏻 🫱🏽‍🫲🏼 🫱🏽‍🫲🏾 🫱🏽‍🫲🏿 🫱🏾‍🫲🏻 🫱🏾‍🫲🏼 🫱🏾‍🫲🏽 🫱🏾‍🫲🏿 🫱🏿‍🫲🏻 🫱🏿‍🫲🏼 🫱🏿‍🫲🏽 🫱🏿‍🫲🏾",
-    "🙏": "🙏🏻 🙏🏼 🙏🏽 🙏🏾 🙏🏿",
-    "✍️": "✍🏻 ✍🏼 ✍🏽 ✍🏾 ✍🏿",
-    "💅": "💅🏻 💅🏼 💅🏽 💅🏾 💅🏿",
-    "🤳": "🤳🏻 🤳🏼 🤳🏽 🤳🏾 🤳🏿",
-    "💪": "💪🏻 💪🏼 💪🏽 💪🏾 💪🏿",
-    "🦵": "🦵🏻 🦵🏼 🦵🏽 🦵🏾 🦵🏿",
-    "🦶": "🦶🏻 🦶🏼 🦶🏽 🦶🏾 🦶🏿",
-    "👂": "👂🏻 👂🏼 👂🏽 👂🏾 👂🏿",
-    "🦻": "🦻🏻 🦻🏼 🦻🏽 🦻🏾 🦻🏿",
-    "👃": "👃🏻 👃🏼 👃🏽 👃🏾 👃🏿",
-    "👶": "👶🏻 👶🏼 👶🏽 👶🏾 👶🏿",
-    "🧒": "🧒🏻 🧒🏼 🧒🏽 🧒🏾 🧒🏿",
-    "👦": "👦🏻 👦🏼 👦🏽 👦🏾 👦🏿",
-    "👧": "👧🏻 👧🏼 👧🏽 👧🏾 👧🏿",
-    "🧑": "🧑🏻 🧑🏼 🧑🏽 🧑🏾 🧑🏿",
-    "👱": "👱🏻 👱🏼 👱🏽 👱🏾 👱🏿",
-    "👨": "👨🏻 👨🏼 👨🏽 👨🏾 👨🏿",
-    "🧔": "🧔🏻 🧔🏼 🧔🏽 🧔🏾 🧔🏿",
-    "🧔‍♂️": "🧔🏻‍♂️ 🧔🏼‍♂️ 🧔🏽‍♂️ 🧔🏾‍♂️ 🧔🏿‍♂️",
-    "🧔‍♀️": "🧔🏻‍♀️ 🧔🏼‍♀️ 🧔🏽‍♀️ 🧔🏾‍♀️ 🧔🏿‍♀️",
-    "👨‍🦰": "👨🏻‍🦰 👨🏼‍🦰 👨🏽‍🦰 👨🏾‍🦰 👨🏿‍🦰",
-    "👨‍🦱": "👨🏻‍🦱 👨🏼‍🦱 👨🏽‍🦱 👨🏾‍🦱 👨🏿‍🦱",
-    "👨‍🦳": "👨🏻‍🦳 👨🏼‍🦳 👨🏽‍🦳 👨🏾‍🦳 👨🏿‍🦳",
-    "👨‍🦲": "👨🏻‍🦲 👨🏼‍🦲 👨🏽‍🦲 👨🏾‍🦲 👨🏿‍🦲",
-    "👩": "👩🏻 👩🏼 👩🏽 👩🏾 👩🏿",
-    "👩‍🦰": "👩🏻‍🦰 👩🏼‍🦰 👩🏽‍🦰 👩🏾‍🦰 👩🏿‍🦰",
-    "🧑‍🦰": "🧑🏻‍🦰 🧑🏼‍🦰 🧑🏽‍🦰 🧑🏾‍🦰 🧑🏿‍🦰",
-    "👩‍🦱": "👩🏻‍🦱 👩🏼‍🦱 👩🏽‍🦱 👩🏾‍🦱 👩🏿‍🦱",
-    "🧑‍🦱": "🧑🏻‍🦱 🧑🏼‍🦱 🧑🏽‍🦱 🧑🏾‍🦱 🧑🏿‍🦱",
-    "👩‍🦳": "👩🏻‍🦳 👩🏼‍🦳 👩🏽‍🦳 👩🏾‍🦳 👩🏿‍🦳",
-    "🧑‍🦳": "🧑🏻‍🦳 🧑🏼‍🦳 🧑🏽‍🦳 🧑🏾‍🦳 🧑🏿‍🦳",
-    "👩‍🦲": "👩🏻‍🦲 👩🏼‍🦲 👩🏽‍🦲 👩🏾‍🦲 👩🏿‍🦲",
-    "🧑‍🦲": "🧑🏻‍🦲 🧑🏼‍🦲 🧑🏽‍🦲 🧑🏾‍🦲 🧑🏿‍🦲",
-    "👱‍♀️": "👱🏻‍♀️ 👱🏼‍♀️ 👱🏽‍♀️ 👱🏾‍♀️ 👱🏿‍♀️",
-    "👱‍♂️": "👱🏻‍♂️ 👱🏼‍♂️ 👱🏽‍♂️ 👱🏾‍♂️ 👱🏿‍♂️",
-    "🧓": "🧓🏻 🧓🏼 🧓🏽 🧓🏾 🧓🏿",
-    "👴": "👴🏻 👴🏼 👴🏽 👴🏾 👴🏿",
-    "👵": "👵🏻 👵🏼 👵🏽 👵🏾 👵🏿",
-    "🙍": "🙍🏻 🙍🏼 🙍🏽 🙍🏾 🙍🏿",
-    "🙍‍♂️": "🙍🏻‍♂️ 🙍🏼‍♂️ 🙍🏽‍♂️ 🙍🏾‍♂️ 🙍🏿‍♂️",
-    "🙍‍♀️": "🙍🏻‍♀️ 🙍🏼‍♀️ 🙍🏽‍♀️ 🙍🏾‍♀️ 🙍🏿‍♀️",
-    "🙎": "🙎🏻 🙎🏼 🙎🏽 🙎🏾 🙎🏿",
-    "🙎‍♂️": "🙎🏻‍♂️ 🙎🏼‍♂️ 🙎🏽‍♂️ 🙎🏾‍♂️ 🙎🏿‍♂️",
-    "🙎‍♀️": "🙎🏻‍♀️ 🙎🏼‍♀️ 🙎🏽‍♀️ 🙎🏾‍♀️ 🙎🏿‍♀️",
-    "🙅": "🙅🏻 🙅🏼 🙅🏽 🙅🏾 🙅🏿",
-    "🙅‍♂️": "🙅🏻‍♂️ 🙅🏼‍♂️ 🙅🏽‍♂️ 🙅🏾‍♂️ 🙅🏿‍♂️",
-    "🙅‍♀️": "🙅🏻‍♀️ 🙅🏼‍♀️ 🙅🏽‍♀️ 🙅🏾‍♀️ 🙅🏿‍♀️",
-    "🙆": "🙆🏻 🙆🏼 🙆🏽 🙆🏾 🙆🏿",
-    "🙆‍♂️": "🙆🏻‍♂️ 🙆🏼‍♂️ 🙆🏽‍♂️ 🙆🏾‍♂️ 🙆🏿‍♂️",
-    "🙆‍♀️": "🙆🏻‍♀️ 🙆🏼‍♀️ 🙆🏽‍♀️ 🙆🏾‍♀️ 🙆🏿‍♀️",
-    "💁": "💁🏻 💁🏼 💁🏽 💁🏾 💁🏿",
-    "💁‍♂️": "💁🏻‍♂️ 💁🏼‍♂️ 💁🏽‍♂️ 💁🏾‍♂️ 💁🏿‍♂️",
-    "💁‍♀️": "💁🏻‍♀️ 💁🏼‍♀️ 💁🏽‍♀️ 💁🏾‍♀️ 💁🏿‍♀️",
-    "🙋": "🙋🏻 🙋🏼 🙋🏽 🙋🏾 🙋🏿",
-    "🙋‍♂️": "🙋🏻‍♂️ 🙋🏼‍♂️ 🙋🏽‍♂️ 🙋🏾‍♂️ 🙋🏿‍♂️",
-    "🙋‍♀️": "🙋🏻‍♀️ 🙋🏼‍♀️ 🙋🏽‍♀️ 🙋🏾‍♀️ 🙋🏿‍♀️",
-    "🧏": "🧏🏻 🧏🏼 🧏🏽 🧏🏾 🧏🏿",
-    "🧏‍♂️": "🧏🏻‍♂️ 🧏🏼‍♂️ 🧏🏽‍♂️ 🧏🏾‍♂️ 🧏🏿‍♂️",
-    "🧏‍♀️": "🧏🏻‍♀️ 🧏🏼‍♀️ 🧏🏽‍♀️ 🧏🏾‍♀️ 🧏🏿‍♀️",
-    "🙇": "🙇🏻 🙇🏼 🙇🏽 🙇🏾 🙇🏿",
-    "🙇‍♂️": "🙇🏻‍♂️ 🙇🏼‍♂️ 🙇🏽‍♂️ 🙇🏾‍♂️ 🙇🏿‍♂️",
-    "🙇‍♀️": "🙇🏻‍♀️ 🙇🏼‍♀️ 🙇🏽‍♀️ 🙇🏾‍♀️ 🙇🏿‍♀️",
-    "🤦": "🤦🏻 🤦🏼 🤦🏽 🤦🏾 🤦🏿",
-    "🤦‍♂️": "🤦🏻‍♂️ 🤦🏼‍♂️ 🤦🏽‍♂️ 🤦🏾‍♂️ 🤦🏿‍♂️",
-    "🤦‍♀️": "🤦🏻‍♀️ 🤦🏼‍♀️ 🤦🏽‍♀️ 🤦🏾‍♀️ 🤦🏿‍♀️",
-    "🤷": "🤷🏻 🤷🏼 🤷🏽 🤷🏾 🤷🏿",
-    "🤷‍♂️": "🤷🏻‍♂️ 🤷🏼‍♂️ 🤷🏽‍♂️ 🤷🏾‍♂️ 🤷🏿‍♂️",
-    "🤷‍♀️": "🤷🏻‍♀️ 🤷🏼‍♀️ 🤷🏽‍♀️ 🤷🏾‍♀️ 🤷🏿‍♀️",
-    "🧑‍⚕️": "🧑🏻‍⚕️ 🧑🏼‍⚕️ 🧑🏽‍⚕️ 🧑🏾‍⚕️ 🧑🏿‍⚕️",
-    "👨‍⚕️": "👨🏻‍⚕️ 👨🏼‍⚕️ 👨🏽‍⚕️ 👨🏾‍⚕️ 👨🏿‍⚕️",
-    "👩‍⚕️": "👩🏻‍⚕️ 👩🏼‍⚕️ 👩🏽‍⚕️ 👩🏾‍⚕️ 👩🏿‍⚕️",
-    "🧑‍🎓": "🧑🏻‍🎓 🧑🏼‍🎓 🧑🏽‍🎓 🧑🏾‍🎓 🧑🏿‍🎓",
-    "👨‍🎓": "👨🏻‍🎓 👨🏼‍🎓 👨🏽‍🎓 👨🏾‍🎓 👨🏿‍🎓",
-    "👩‍🎓": "👩🏻‍🎓 👩🏼‍🎓 👩🏽‍🎓 👩🏾‍🎓 👩🏿‍🎓",
-    "🧑‍🏫": "🧑🏻‍🏫 🧑🏼‍🏫 🧑🏽‍🏫 🧑🏾‍🏫 🧑🏿‍🏫",
-    "👨‍🏫": "👨🏻‍🏫 👨🏼‍🏫 👨🏽‍🏫 👨🏾‍🏫 👨🏿‍🏫",
-    "👩‍🏫": "👩🏻‍🏫 👩🏼‍🏫 👩🏽‍🏫 👩🏾‍🏫 👩🏿‍🏫",
-    "🧑‍⚖️": "🧑🏻‍⚖️ 🧑🏼‍⚖️ 🧑🏽‍⚖️ 🧑🏾‍⚖️ 🧑🏿‍⚖️",
-    "👨‍⚖️": "👨🏻‍⚖️ 👨🏼‍⚖️ 👨🏽‍⚖️ 👨🏾‍⚖️ 👨🏿‍⚖️",
-    "👩‍⚖️": "👩🏻‍⚖️ 👩🏼‍⚖️ 👩🏽‍⚖️ 👩🏾‍⚖️ 👩🏿‍⚖️",
-    "🧑‍🌾": "🧑🏻‍🌾 🧑🏼‍🌾 🧑🏽‍🌾 🧑🏾‍🌾 🧑🏿‍🌾",
-    "👨‍🌾": "👨🏻‍🌾 👨🏼‍🌾 👨🏽‍🌾 👨🏾‍🌾 👨🏿‍🌾",
-    "👩‍🌾": "👩🏻‍🌾 👩🏼‍🌾 👩🏽‍🌾 👩🏾‍🌾 👩🏿‍🌾",
-    "🧑‍🍳": "🧑🏻‍🍳 🧑🏼‍🍳 🧑🏽‍🍳 🧑🏾‍🍳 🧑🏿‍🍳",
-    "👨‍🍳": "👨🏻‍🍳 👨🏼‍🍳 👨🏽‍🍳 👨🏾‍🍳 👨🏿‍🍳",
-    "👩‍🍳": "👩🏻‍🍳 👩🏼‍🍳 👩🏽‍🍳 👩🏾‍🍳 👩🏿‍🍳",
-    "🧑‍🔧": "🧑🏻‍🔧 🧑🏼‍🔧 🧑🏽‍🔧 🧑🏾‍🔧 🧑🏿‍🔧",
-    "👨‍🔧": "👨🏻‍🔧 👨🏼‍🔧 👨🏽‍🔧 👨🏾‍🔧 👨🏿‍🔧",
-    "👩‍🔧": "👩🏻‍🔧 👩🏼‍🔧 👩🏽‍🔧 👩🏾‍🔧 👩🏿‍🔧",
-    "🧑‍🏭": "🧑🏻‍🏭 🧑🏼‍🏭 🧑🏽‍🏭 🧑🏾‍🏭 🧑🏿‍🏭",
-    "👨‍🏭": "👨🏻‍🏭 👨🏼‍🏭 👨🏽‍🏭 👨🏾‍🏭 👨🏿‍🏭",
-    "👩‍🏭": "👩🏻‍🏭 👩🏼‍🏭 👩🏽‍🏭 👩🏾‍🏭 👩🏿‍🏭",
-    "🧑‍💼": "🧑🏻‍💼 🧑🏼‍💼 🧑🏽‍💼 🧑🏾‍💼 🧑🏿‍💼",
-    "👨‍💼": "👨🏻‍💼 👨🏼‍💼 👨🏽‍💼 👨🏾‍💼 👨🏿‍💼",
-    "👩‍💼": "👩🏻‍💼 👩🏼‍💼 👩🏽‍💼 👩🏾‍💼 👩🏿‍💼",
-    "🧑‍🔬": "🧑🏻‍🔬 🧑🏼‍🔬 🧑🏽‍🔬 🧑🏾‍🔬 🧑🏿‍🔬",
-    "👨‍🔬": "👨🏻‍🔬 👨🏼‍🔬 👨🏽‍🔬 👨🏾‍🔬 👨🏿‍🔬",
-    "👩‍🔬": "👩🏻‍🔬 👩🏼‍🔬 👩🏽‍🔬 👩🏾‍🔬 👩🏿‍🔬",
-    "🧑‍💻": "🧑🏻‍💻 🧑🏼‍💻 🧑🏽‍💻 🧑🏾‍💻 🧑🏿‍💻",
-    "👨‍💻": "👨🏻‍💻 👨🏼‍💻 👨🏽‍💻 👨🏾‍💻 👨🏿‍💻",
-    "👩‍💻": "👩🏻‍💻 👩🏼‍💻 👩🏽‍💻 👩🏾‍💻 👩🏿‍💻",
-    "🧑‍🎤": "🧑🏻‍🎤 🧑🏼‍🎤 🧑🏽‍🎤 🧑🏾‍🎤 🧑🏿‍🎤",
-    "👨‍🎤": "👨🏻‍🎤 👨🏼‍🎤 👨🏽‍🎤 👨🏾‍🎤 👨🏿‍🎤",
-    "👩‍🎤": "👩🏻‍🎤 👩🏼‍🎤 👩🏽‍🎤 👩🏾‍🎤 👩🏿‍🎤",
-    "🧑‍🎨": "🧑🏻‍🎨 🧑🏼‍🎨 🧑🏽‍🎨 🧑🏾‍🎨 🧑🏿‍🎨",
-    "👨‍🎨": "👨🏻‍🎨 👨🏼‍🎨 👨🏽‍🎨 👨🏾‍🎨 👨🏿‍🎨",
-    "👩‍🎨": "👩🏻‍🎨 👩🏼‍🎨 👩🏽‍🎨 👩🏾‍🎨 👩🏿‍🎨",
-    "🧑‍✈️": "🧑🏻‍✈️ 🧑🏼‍✈️ 🧑🏽‍✈️ 🧑🏾‍✈️ 🧑🏿‍✈️",
-    "👨‍✈️": "👨🏻‍✈️ 👨🏼‍✈️ 👨🏽‍✈️ 👨🏾‍✈️ 👨🏿‍✈️",
-    "👩‍✈️": "👩🏻‍✈️ 👩🏼‍✈️ 👩🏽‍✈️ 👩🏾‍✈️ 👩🏿‍✈️",
-    "🧑‍🚀": "🧑🏻‍🚀 🧑🏼‍🚀 🧑🏽‍🚀 🧑🏾‍🚀 🧑🏿‍🚀",
-    "👨‍🚀": "👨🏻‍🚀 👨🏼‍🚀 👨🏽‍🚀 👨🏾‍🚀 👨🏿‍🚀",
-    "👩‍🚀": "👩🏻‍🚀 👩🏼‍🚀 👩🏽‍🚀 👩🏾‍🚀 👩🏿‍🚀",
-    "🧑‍🚒": "🧑🏻‍🚒 🧑🏼‍🚒 🧑🏽‍🚒 🧑🏾‍🚒 🧑🏿‍🚒",
-    "👨‍🚒": "👨🏻‍🚒 👨🏼‍🚒 👨🏽‍🚒 👨🏾‍🚒 👨🏿‍🚒",
-    "👩‍🚒": "👩🏻‍🚒 👩🏼‍🚒 👩🏽‍🚒 👩🏾‍🚒 👩🏿‍🚒",
-    "👮": "👮🏻 👮🏼 👮🏽 👮🏾 👮🏿",
-    "👮‍♂️": "👮🏻‍♂️ 👮🏼‍♂️ 👮🏽‍♂️ 👮🏾‍♂️ 👮🏿‍♂️",
-    "👮‍♀️": "👮🏻‍♀️ 👮🏼‍♀️ 👮🏽‍♀️ 👮🏾‍♀️ 👮🏿‍♀️",
-    "🕵️": "🕵🏻 🕵🏼 🕵🏽 🕵🏾 🕵🏿",
-    "🕵️‍♂️": "🕵🏻‍♂️ 🕵🏼‍♂️ 🕵🏽‍♂️ 🕵🏾‍♂️ 🕵🏿‍♂️",
-    "🕵️‍♀️": "🕵🏻‍♀️ 🕵🏼‍♀️ 🕵🏽‍♀️ 🕵🏾‍♀️ 🕵🏿‍♀️",
-    "💂": "💂🏻 💂🏼 💂🏽 💂🏾 💂🏿",
-    "💂‍♂️": "💂🏻‍♂️ 💂🏼‍♂️ 💂🏽‍♂️ 💂🏾‍♂️ 💂🏿‍♂️",
-    "💂‍♀️": "💂🏻‍♀️ 💂🏼‍♀️ 💂🏽‍♀️ 💂🏾‍♀️ 💂🏿‍♀️",
-    "🥷": "🥷🏻 🥷🏼 🥷🏽 🥷🏾 🥷🏿",
-    "👷": "👷🏻 👷🏼 👷🏽 👷🏾 👷🏿",
-    "👷‍♂️": "👷🏻‍♂️ 👷🏼‍♂️ 👷🏽‍♂️ 👷🏾‍♂️ 👷🏿‍♂️",
-    "👷‍♀️": "👷🏻‍♀️ 👷🏼‍♀️ 👷🏽‍♀️ 👷🏾‍♀️ 👷🏿‍♀️",
-    "🫅": "🫅🏻 🫅🏼 🫅🏽 🫅🏾 🫅🏿",
-    "🤴": "🤴🏻 🤴🏼 🤴🏽 🤴🏾 🤴🏿",
-    "👸": "👸🏻 👸🏼 👸🏽 👸🏾 👸🏿",
-    "👳": "👳🏻 👳🏼 👳🏽 👳🏾 👳🏿",
-    "👳‍♂️": "👳🏻‍♂️ 👳🏼‍♂️ 👳🏽‍♂️ 👳🏾‍♂️ 👳🏿‍♂️",
-    "👳‍♀️": "👳🏻‍♀️ 👳🏼‍♀️ 👳🏽‍♀️ 👳🏾‍♀️ 👳🏿‍♀️",
-    "👲": "👲🏻 👲🏼 👲🏽 👲🏾 👲🏿",
-    "🧕": "🧕🏻 🧕🏼 🧕🏽 🧕🏾 🧕🏿",
-    "🤵": "🤵🏻 🤵🏼 🤵🏽 🤵🏾 🤵🏿",
-    "🤵‍♂️": "🤵🏻‍♂️ 🤵🏼‍♂️ 🤵🏽‍♂️ 🤵🏾‍♂️ 🤵🏿‍♂️",
-    "🤵‍♀️": "🤵🏻‍♀️ 🤵🏼‍♀️ 🤵🏽‍♀️ 🤵🏾‍♀️ 🤵🏿‍♀️",
-    "👰": "👰🏻 👰🏼 👰🏽 👰🏾 👰🏿",
-    "👰‍♂️": "👰🏻‍♂️ 👰🏼‍♂️ 👰🏽‍♂️ 👰🏾‍♂️ 👰🏿‍♂️",
-    "👰‍♀️": "👰🏻‍♀️ 👰🏼‍♀️ 👰🏽‍♀️ 👰🏾‍♀️ 👰🏿‍♀️",
-    "🤰": "🤰🏻 🤰🏼 🤰🏽 🤰🏾 🤰🏿",
-    "🫃": "🫃🏻 🫃🏼 🫃🏽 🫃🏾 🫃🏿",
-    "🫄": "🫄🏻 🫄🏼 🫄🏽 🫄🏾 🫄🏿",
-    "🤱": "🤱🏻 🤱🏼 🤱🏽 🤱🏾 🤱🏿",
-    "👩‍🍼": "👩🏻‍🍼 👩🏼‍🍼 👩🏽‍🍼 👩🏾‍🍼 👩🏿‍🍼",
-    "👨‍🍼": "👨🏻‍🍼 👨🏼‍🍼 👨🏽‍🍼 👨🏾‍🍼 👨🏿‍🍼",
-    "🧑‍🍼": "🧑🏻‍🍼 🧑🏼‍🍼 🧑🏽‍🍼 🧑🏾‍🍼 🧑🏿‍🍼",
-    "👼": "👼🏻 👼🏼 👼🏽 👼🏾 👼🏿",
-    "🎅": "🎅🏻 🎅🏼 🎅🏽 🎅🏾 🎅🏿",
-    "🤶": "🤶🏻 🤶🏼 🤶🏽 🤶🏾 🤶🏿",
-    "🧑‍🎄": "🧑🏻‍🎄 🧑🏼‍🎄 🧑🏽‍🎄 🧑🏾‍🎄 🧑🏿‍🎄",
-    "🦸": "🦸🏻 🦸🏼 🦸🏽 🦸🏾 🦸🏿",
-    "🦸‍♂️": "🦸🏻‍♂️ 🦸🏼‍♂️ 🦸🏽‍♂️ 🦸🏾‍♂️ 🦸🏿‍♂️",
-    "🦸‍♀️": "🦸🏻‍♀️ 🦸🏼‍♀️ 🦸🏽‍♀️ 🦸🏾‍♀️ 🦸🏿‍♀️",
-    "🦹": "🦹🏻 🦹🏼 🦹🏽 🦹🏾 🦹🏿",
-    "🦹‍♂️": "🦹🏻‍♂️ 🦹🏼‍♂️ 🦹🏽‍♂️ 🦹🏾‍♂️ 🦹🏿‍♂️",
-    "🦹‍♀️": "🦹🏻‍♀️ 🦹🏼‍♀️ 🦹🏽‍♀️ 🦹🏾‍♀️ 🦹🏿‍♀️",
-    "🧙": "🧙🏻 🧙🏼 🧙🏽 🧙🏾 🧙🏿",
-    "🧙‍♂️": "🧙🏻‍♂️ 🧙🏼‍♂️ 🧙🏽‍♂️ 🧙🏾‍♂️ 🧙🏿‍♂️",
-    "🧙‍♀️": "🧙🏻‍♀️ 🧙🏼‍♀️ 🧙🏽‍♀️ 🧙🏾‍♀️ 🧙🏿‍♀️",
-    "🧚": "🧚🏻 🧚🏼 🧚🏽 🧚🏾 🧚🏿",
-    "🧚‍♂️": "🧚🏻‍♂️ 🧚🏼‍♂️ 🧚🏽‍♂️ 🧚🏾‍♂️ 🧚🏿‍♂️",
-    "🧚‍♀️": "🧚🏻‍♀️ 🧚🏼‍♀️ 🧚🏽‍♀️ 🧚🏾‍♀️ 🧚🏿‍♀️",
-    "🧛": "🧛🏻 🧛🏼 🧛🏽 🧛🏾 🧛🏿",
-    "🧛‍♂️": "🧛🏻‍♂️ 🧛🏼‍♂️ 🧛🏽‍♂️ 🧛🏾‍♂️ 🧛🏿‍♂️",
-    "🧛‍♀️": "🧛🏻‍♀️ 🧛🏼‍♀️ 🧛🏽‍♀️ 🧛🏾‍♀️ 🧛🏿‍♀️",
-    "🧜": "🧜🏻 🧜🏼 🧜🏽 🧜🏾 🧜🏿",
-    "🧜‍♂️": "🧜🏻‍♂️ 🧜🏼‍♂️ 🧜🏽‍♂️ 🧜🏾‍♂️ 🧜🏿‍♂️",
-    "🧜‍♀️": "🧜🏻‍♀️ 🧜🏼‍♀️ 🧜🏽‍♀️ 🧜🏾‍♀️ 🧜🏿‍♀️",
-    "🧝": "🧝🏻 🧝🏼 🧝🏽 🧝🏾 🧝🏿",
-    "🧝‍♂️": "🧝🏻‍♂️ 🧝🏼‍♂️ 🧝🏽‍♂️ 🧝🏾‍♂️ 🧝🏿‍♂️",
-    "🧝‍♀️": "🧝🏻‍♀️ 🧝🏼‍♀️ 🧝🏽‍♀️ 🧝🏾‍♀️ 🧝🏿‍♀️",
-    "💆": "💆🏻 💆🏼 💆🏽 💆🏾 💆🏿",
-    "💆‍♂️": "💆🏻‍♂️ 💆🏼‍♂️ 💆🏽‍♂️ 💆🏾‍♂️ 💆🏿‍♂️",
-    "💆‍♀️": "💆🏻‍♀️ 💆🏼‍♀️ 💆🏽‍♀️ 💆🏾‍♀️ 💆🏿‍♀️",
-    "💇": "💇🏻 💇🏼 💇🏽 💇🏾 💇🏿",
-    "💇‍♂️": "💇🏻‍♂️ 💇🏼‍♂️ 💇🏽‍♂️ 💇🏾‍♂️ 💇🏿‍♂️",
-    "💇‍♀️": "💇🏻‍♀️ 💇🏼‍♀️ 💇🏽‍♀️ 💇🏾‍♀️ 💇🏿‍♀️",
-    "🚶": "🚶🏻 🚶🏼 🚶🏽 🚶🏾 🚶🏿",
-    "🚶‍♂️": "🚶🏻‍♂️ 🚶🏼‍♂️ 🚶🏽‍♂️ 🚶🏾‍♂️ 🚶🏿‍♂️",
-    "🚶‍♀️": "🚶🏻‍♀️ 🚶🏼‍♀️ 🚶🏽‍♀️ 🚶🏾‍♀️ 🚶🏿‍♀️",
-    "🚶‍➡️": "🚶🏻‍➡️ 🚶🏼‍➡️ 🚶🏽‍➡️ 🚶🏾‍➡️ 🚶🏿‍➡️",
-    "🚶‍♀️‍➡️": "🚶🏻‍♀️‍➡️ 🚶🏼‍♀️‍➡️ 🚶🏽‍♀️‍➡️ 🚶🏾‍♀️‍➡️ 🚶🏿‍♀️‍➡️",
-    "🚶‍♂️‍➡️": "🚶🏻‍♂️‍➡️ 🚶🏼‍♂️‍➡️ 🚶🏽‍♂️‍➡️ 🚶🏾‍♂️‍➡️ 🚶🏿‍♂️‍➡️",
-    "🧍": "🧍🏻 🧍🏼 🧍🏽 🧍🏾 🧍🏿",
-    "🧍‍♂️": "🧍🏻‍♂️ 🧍🏼‍♂️ 🧍🏽‍♂️ 🧍🏾‍♂️ 🧍🏿‍♂️",
-    "🧍‍♀️": "🧍🏻‍♀️ 🧍🏼‍♀️ 🧍🏽‍♀️ 🧍🏾‍♀️ 🧍🏿‍♀️",
-    "🧎": "🧎🏻 🧎🏼 🧎🏽 🧎🏾 🧎🏿",
-    "🧎‍♂️": "🧎🏻‍♂️ 🧎🏼‍♂️ 🧎🏽‍♂️ 🧎🏾‍♂️ 🧎🏿‍♂️",
-    "🧎‍♀️": "🧎🏻‍♀️ 🧎🏼‍♀️ 🧎🏽‍♀️ 🧎🏾‍♀️ 🧎🏿‍♀️",
-    "🧎‍➡️": "🧎🏻‍➡️ 🧎🏼‍➡️ 🧎🏽‍➡️ 🧎🏾‍➡️ 🧎🏿‍➡️",
-    "🧎‍♀️‍➡️": "🧎🏻‍♀️‍➡️ 🧎🏼‍♀️‍➡️ 🧎🏽‍♀️‍➡️ 🧎🏾‍♀️‍➡️ 🧎🏿‍♀️‍➡️",
-    "🧎‍♂️‍➡️": "🧎🏻‍♂️‍➡️ 🧎🏼‍♂️‍➡️ 🧎🏽‍♂️‍➡️ 🧎🏾‍♂️‍➡️ 🧎🏿‍♂️‍➡️",
-    "🧑‍🦯": "🧑🏻‍🦯 🧑🏼‍🦯 🧑🏽‍🦯 🧑🏾‍🦯 🧑🏿‍🦯",
-    "🧑‍🦯‍➡️": "🧑🏻‍🦯‍➡️ 🧑🏼‍🦯‍➡️ 🧑🏽‍🦯‍➡️ 🧑🏾‍🦯‍➡️ 🧑🏿‍🦯‍➡️",
-    "👨‍🦯": "👨🏻‍🦯 👨🏼‍🦯 👨🏽‍🦯 👨🏾‍🦯 👨🏿‍🦯",
-    "👨‍🦯‍➡️": "👨🏻‍🦯‍➡️ 👨🏼‍🦯‍➡️ 👨🏽‍🦯‍➡️ 👨🏾‍🦯‍➡️ 👨🏿‍🦯‍➡️",
-    "👩‍🦯": "👩🏻‍🦯 👩🏼‍🦯 👩🏽‍🦯 👩🏾‍🦯 👩🏿‍🦯",
-    "👩‍🦯‍➡️": "👩🏻‍🦯‍➡️ 👩🏼‍🦯‍➡️ 👩🏽‍🦯‍➡️ 👩🏾‍🦯‍➡️ 👩🏿‍🦯‍➡️",
-    "🧑‍🦼": "🧑🏻‍🦼 🧑🏼‍🦼 🧑🏽‍🦼 🧑🏾‍🦼 🧑🏿‍🦼",
-    "🧑‍🦼‍➡️": "🧑🏻‍🦼‍➡️ 🧑🏼‍🦼‍➡️ 🧑🏽‍🦼‍➡️ 🧑🏾‍🦼‍➡️ 🧑🏿‍🦼‍➡️",
-    "👨‍🦼": "👨🏻‍🦼 👨🏼‍🦼 👨🏽‍🦼 👨🏾‍🦼 👨🏿‍🦼",
-    "👨‍🦼‍➡️": "👨🏻‍🦼‍➡️ 👨🏼‍🦼‍➡️ 👨🏽‍🦼‍➡️ 👨🏾‍🦼‍➡️ 👨🏿‍🦼‍➡️",
-    "👩‍🦼": "👩🏻‍🦼 👩🏼‍🦼 👩🏽‍🦼 👩🏾‍🦼 👩🏿‍🦼",
-    "👩‍🦼‍➡️": "👩🏻‍🦼‍➡️ 👩🏼‍🦼‍➡️ 👩🏽‍🦼‍➡️ 👩🏾‍🦼‍➡️ 👩🏿‍🦼‍➡️",
-    "🧑‍🦽": "🧑🏻‍🦽 🧑🏼‍🦽 🧑🏽‍🦽 🧑🏾‍🦽 🧑🏿‍🦽",
-    "🧑‍🦽‍➡️": "🧑🏻‍🦽‍➡️ 🧑🏼‍🦽‍➡️ 🧑🏽‍🦽‍➡️ 🧑🏾‍🦽‍➡️ 🧑🏿‍🦽‍➡️",
-    "👨‍🦽": "👨🏻‍🦽 👨🏼‍🦽 👨🏽‍🦽 👨🏾‍🦽 👨🏿‍🦽",
-    "👨‍🦽‍➡️": "👨🏻‍🦽‍➡️ 👨🏼‍🦽‍➡️ 👨🏽‍🦽‍➡️ 👨🏾‍🦽‍➡️ 👨🏿‍🦽‍➡️",
-    "👩‍🦽": "👩🏻‍🦽 👩🏼‍🦽 👩🏽‍🦽 👩🏾‍🦽 👩🏿‍🦽",
-    "👩‍🦽‍➡️": "👩🏻‍🦽‍➡️ 👩🏼‍🦽‍➡️ 👩🏽‍🦽‍➡️ 👩🏾‍🦽‍➡️ 👩🏿‍🦽‍➡️",
-    "🏃": "🏃🏻 🏃🏼 🏃🏽 🏃🏾 🏃🏿",
-    "🏃‍♂️": "🏃🏻‍♂️ 🏃🏼‍♂️ 🏃🏽‍♂️ 🏃🏾‍♂️ 🏃🏿‍♂️",
-    "🏃‍♀️": "🏃🏻‍♀️ 🏃🏼‍♀️ 🏃🏽‍♀️ 🏃🏾‍♀️ 🏃🏿‍♀️",
-    "🏃‍➡️": "🏃🏻‍➡️ 🏃🏼‍➡️ 🏃🏽‍➡️ 🏃🏾‍➡️ 🏃🏿‍➡️",
-    "🏃‍♀️‍➡️": "🏃🏻‍♀️‍➡️ 🏃🏼‍♀️‍➡️ 🏃🏽‍♀️‍➡️ 🏃🏾‍♀️‍➡️ 🏃🏿‍♀️‍➡️",
-    "🏃‍♂️‍➡️": "🏃🏻‍♂️‍➡️ 🏃🏼‍♂️‍➡️ 🏃🏽‍♂️‍➡️ 🏃🏾‍♂️‍➡️ 🏃🏿‍♂️‍➡️",
-    "🧑‍🩰": "🧑🏻‍🩰 🧑🏼‍🩰 🧑🏽‍🩰 🧑🏾‍🩰 🧑🏿‍🩰",
-    "💃": "💃🏻 💃🏼 💃🏽 💃🏾 💃🏿",
-    "🕺": "🕺🏻 🕺🏼 🕺🏽 🕺🏾 🕺🏿",
-    "🕴️": "🕴🏻 🕴🏼 🕴🏽 🕴🏾 🕴🏿",
-    "👯": "👯🏻 👯🏼 👯🏽 👯🏾 👯🏿",
-    "👯‍♂️": "👯🏻‍♂️ 👯🏼‍♂️ 👯🏽‍♂️ 👯🏾‍♂️ 👯🏿‍♂️",
-    "👯‍♀️": "👯🏻‍♀️ 👯🏼‍♀️ 👯🏽‍♀️ 👯🏾‍♀️ 👯🏿‍♀️ 🧑🏻‍🐰‍🧑🏼 🧑🏻‍🐰‍🧑🏽 🧑🏻‍🐰‍🧑🏾 🧑🏻‍🐰‍🧑🏿 🧑🏼‍🐰‍🧑🏻 🧑🏼‍🐰‍🧑🏽 🧑🏼‍🐰‍🧑🏾 🧑🏼‍🐰‍🧑🏿 🧑🏽‍🐰‍🧑🏻 🧑🏽‍🐰‍🧑🏼 🧑🏽‍🐰‍🧑🏾 🧑🏽‍🐰‍🧑🏿 🧑🏾‍🐰‍🧑🏻 🧑🏾‍🐰‍🧑🏼 🧑🏾‍🐰‍🧑🏽 🧑🏾‍🐰‍🧑🏿 🧑🏿‍🐰‍🧑🏻 🧑🏿‍🐰‍🧑🏼 🧑🏿‍🐰‍🧑🏽 🧑🏿‍🐰‍🧑🏾 👨🏻‍🐰‍👨🏼 👨🏻‍🐰‍👨🏽 👨🏻‍🐰‍👨🏾 👨🏻‍🐰‍👨🏿 👨🏼‍🐰‍👨🏻 👨🏼‍🐰‍👨🏽 👨🏼‍🐰‍👨🏾 👨🏼‍🐰‍👨🏿 👨🏽‍🐰‍👨🏻 👨🏽‍🐰‍👨🏼 👨🏽‍🐰‍👨🏾 👨🏽‍🐰‍👨🏿 👨🏾‍🐰‍👨🏻 👨🏾‍🐰‍👨🏼 👨🏾‍🐰‍👨🏽 👨🏾‍🐰‍👨🏿 👨🏿‍🐰‍👨🏻 👨🏿‍🐰‍👨🏼 👨🏿‍🐰‍👨🏽 👨🏿‍🐰‍👨🏾 👩🏻‍🐰‍👩🏼 👩🏻‍🐰‍👩🏽 👩🏻‍🐰‍👩🏾 👩🏻‍🐰‍👩🏿 👩🏼‍🐰‍👩🏻 👩🏼‍🐰‍👩🏽 👩🏼‍🐰‍👩🏾 👩🏼‍🐰‍👩🏿 👩🏽‍🐰‍👩🏻 👩🏽‍🐰‍👩🏼 👩🏽‍🐰‍👩🏾 👩🏽‍🐰‍👩🏿 👩🏾‍🐰‍👩🏻 👩🏾‍🐰‍👩🏼 👩🏾‍🐰‍👩🏽 👩🏾‍🐰‍👩🏿 👩🏿‍🐰‍👩🏻 👩🏿‍🐰‍👩🏼 👩🏿‍🐰‍👩🏽 👩🏿‍🐰‍👩🏾",
-    "🧖": "🧖🏻 🧖🏼 🧖🏽 🧖🏾 🧖🏿",
-    "🧖‍♂️": "🧖🏻‍♂️ 🧖🏼‍♂️ 🧖🏽‍♂️ 🧖🏾‍♂️ 🧖🏿‍♂️",
-    "🧖‍♀️": "🧖🏻‍♀️ 🧖🏼‍♀️ 🧖🏽‍♀️ 🧖🏾‍♀️ 🧖🏿‍♀️",
-    "🧗": "🧗🏻 🧗🏼 🧗🏽 🧗🏾 🧗🏿",
-    "🧗‍♂️": "🧗🏻‍♂️ 🧗🏼‍♂️ 🧗🏽‍♂️ 🧗🏾‍♂️ 🧗🏿‍♂️",
-    "🧗‍♀️": "🧗🏻‍♀️ 🧗🏼‍♀️ 🧗🏽‍♀️ 🧗🏾‍♀️ 🧗🏿‍♀️",
-    "🏇": "🏇🏻 🏇🏼 🏇🏽 🏇🏾 🏇🏿",
-    "🏂": "🏂🏻 🏂🏼 🏂🏽 🏂🏾 🏂🏿",
-    "🏌️": "🏌🏻 🏌🏼 🏌🏽 🏌🏾 🏌🏿",
-    "🏌️‍♂️": "🏌🏻‍♂️ 🏌🏼‍♂️ 🏌🏽‍♂️ 🏌🏾‍♂️ 🏌🏿‍♂️",
-    "🏌️‍♀️": "🏌🏻‍♀️ 🏌🏼‍♀️ 🏌🏽‍♀️ 🏌🏾‍♀️ 🏌🏿‍♀️",
-    "🏄": "🏄🏻 🏄🏼 🏄🏽 🏄🏾 🏄🏿",
-    "🏄‍♂️": "🏄🏻‍♂️ 🏄🏼‍♂️ 🏄🏽‍♂️ 🏄🏾‍♂️ 🏄🏿‍♂️",
-    "🏄‍♀️": "🏄🏻‍♀️ 🏄🏼‍♀️ 🏄🏽‍♀️ 🏄🏾‍♀️ 🏄🏿‍♀️",
-    "🚣": "🚣🏻 🚣🏼 🚣🏽 🚣🏾 🚣🏿",
-    "🚣‍♂️": "🚣🏻‍♂️ 🚣🏼‍♂️ 🚣🏽‍♂️ 🚣🏾‍♂️ 🚣🏿‍♂️",
-    "🚣‍♀️": "🚣🏻‍♀️ 🚣🏼‍♀️ 🚣🏽‍♀️ 🚣🏾‍♀️ 🚣🏿‍♀️",
-    "🏊": "🏊🏻 🏊🏼 🏊🏽 🏊🏾 🏊🏿",
-    "🏊‍♂️": "🏊🏻‍♂️ 🏊🏼‍♂️ 🏊🏽‍♂️ 🏊🏾‍♂️ 🏊🏿‍♂️",
-    "🏊‍♀️": "🏊🏻‍♀️ 🏊🏼‍♀️ 🏊🏽‍♀️ 🏊🏾‍♀️ 🏊🏿‍♀️",
-    "⛹️": "⛹🏻 ⛹🏼 ⛹🏽 ⛹🏾 ⛹🏿",
-    "⛹️‍♂️": "⛹🏻‍♂️ ⛹🏼‍♂️ ⛹🏽‍♂️ ⛹🏾‍♂️ ⛹🏿‍♂️",
-    "⛹️‍♀️": "⛹🏻‍♀️ ⛹🏼‍♀️ ⛹🏽‍♀️ ⛹🏾‍♀️ ⛹🏿‍♀️",
-    "🏋️": "🏋🏻 🏋🏼 🏋🏽 🏋🏾 🏋🏿",
-    "🏋️‍♂️": "🏋🏻‍♂️ 🏋🏼‍♂️ 🏋🏽‍♂️ 🏋🏾‍♂️ 🏋🏿‍♂️",
-    "🏋️‍♀️": "🏋🏻‍♀️ 🏋🏼‍♀️ 🏋🏽‍♀️ 🏋🏾‍♀️ 🏋🏿‍♀️",
-    "🚴": "🚴🏻 🚴🏼 🚴🏽 🚴🏾 🚴🏿",
-    "🚴‍♂️": "🚴🏻‍♂️ 🚴🏼‍♂️ 🚴🏽‍♂️ 🚴🏾‍♂️ 🚴🏿‍♂️",
-    "🚴‍♀️": "🚴🏻‍♀️ 🚴🏼‍♀️ 🚴🏽‍♀️ 🚴🏾‍♀️ 🚴🏿‍♀️",
-    "🚵": "🚵🏻 🚵🏼 🚵🏽 🚵🏾 🚵🏿",
-    "🚵‍♂️": "🚵🏻‍♂️ 🚵🏼‍♂️ 🚵🏽‍♂️ 🚵🏾‍♂️ 🚵🏿‍♂️",
-    "🚵‍♀️": "🚵🏻‍♀️ 🚵🏼‍♀️ 🚵🏽‍♀️ 🚵🏾‍♀️ 🚵🏿‍♀️",
-    "🤸": "🤸🏻 🤸🏼 🤸🏽 🤸🏾 🤸🏿",
-    "🤸‍♂️": "🤸🏻‍♂️ 🤸🏼‍♂️ 🤸🏽‍♂️ 🤸🏾‍♂️ 🤸🏿‍♂️",
-    "🤸‍♀️": "🤸🏻‍♀️ 🤸🏼‍♀️ 🤸🏽‍♀️ 🤸🏾‍♀️ 🤸🏿‍♀️",
-    "🤼": "🤼🏻 🤼🏼 🤼🏽 🤼🏾 🤼🏿",
-    "🤼‍♂️": "🤼🏻‍♂️ 🤼🏼‍♂️ 🤼🏽‍♂️ 🤼🏾‍♂️ 🤼🏿‍♂️",
-    "🤼‍♀️": "🤼🏻‍♀️ 🤼🏼‍♀️ 🤼🏽‍♀️ 🤼🏾‍♀️ 🤼🏿‍♀️ 🧑🏻‍🫯‍🧑🏼 🧑🏻‍🫯‍🧑🏽 🧑🏻‍🫯‍🧑🏾 🧑🏻‍🫯‍🧑🏿 🧑🏼‍🫯‍🧑🏻 🧑🏼‍🫯‍🧑🏽 🧑🏼‍🫯‍🧑🏾 🧑🏼‍🫯‍🧑🏿 🧑🏽‍🫯‍🧑🏻 🧑🏽‍🫯‍🧑🏼 🧑🏽‍🫯‍🧑🏾 🧑🏽‍🫯‍🧑🏿 🧑🏾‍🫯‍🧑🏻 🧑🏾‍🫯‍🧑🏼 🧑🏾‍🫯‍🧑🏽 🧑🏾‍🫯‍🧑🏿 🧑🏿‍🫯‍🧑🏻 🧑🏿‍🫯‍🧑🏼 🧑🏿‍🫯‍🧑🏽 🧑🏿‍🫯‍🧑🏾 👨🏻‍🫯‍👨🏼 👨🏻‍🫯‍👨🏽 👨🏻‍🫯‍👨🏾 👨🏻‍🫯‍👨🏿 👨🏼‍🫯‍👨🏻 👨🏼‍🫯‍👨🏽 👨🏼‍🫯‍👨🏾 👨🏼‍🫯‍👨🏿 👨🏽‍🫯‍👨🏻 👨🏽‍🫯‍👨🏼 👨🏽‍🫯‍👨🏾 👨🏽‍🫯‍👨🏿 👨🏾‍🫯‍👨🏻 👨🏾‍🫯‍👨🏼 👨🏾‍🫯‍👨🏽 👨🏾‍🫯‍👨🏿 👨🏿‍🫯‍👨🏻 👨🏿‍🫯‍👨🏼 👨🏿‍🫯‍👨🏽 👨🏿‍🫯‍👨🏾 👩🏻‍🫯‍👩🏼 👩🏻‍🫯‍👩🏽 👩🏻‍🫯‍👩🏾 👩🏻‍🫯‍👩🏿 👩🏼‍🫯‍👩🏻 👩🏼‍🫯‍👩🏽 👩🏼‍🫯‍👩🏾 👩🏼‍🫯‍👩🏿 👩🏽‍🫯‍👩🏻 👩🏽‍🫯‍👩🏼 👩🏽‍🫯‍👩🏾 👩🏽‍🫯‍👩🏿 👩🏾‍🫯‍👩🏻 👩🏾‍🫯‍👩🏼 👩🏾‍🫯‍👩🏽 👩🏾‍🫯‍👩🏿 👩🏿‍🫯‍👩🏻 👩🏿‍🫯‍👩🏼 👩🏿‍🫯‍👩🏽 👩🏿‍🫯‍👩🏾",
-    "🤽": "🤽🏻 🤽🏼 🤽🏽 🤽🏾 🤽🏿",
-    "🤽‍♂️": "🤽🏻‍♂️ 🤽🏼‍♂️ 🤽🏽‍♂️ 🤽🏾‍♂️ 🤽🏿‍♂️",
-    "🤽‍♀️": "🤽🏻‍♀️ 🤽🏼‍♀️ 🤽🏽‍♀️ 🤽🏾‍♀️ 🤽🏿‍♀️",
-    "🤾": "🤾🏻 🤾🏼 🤾🏽 🤾🏾 🤾🏿",
-    "🤾‍♂️": "🤾🏻‍♂️ 🤾🏼‍♂️ 🤾🏽‍♂️ 🤾🏾‍♂️ 🤾🏿‍♂️",
-    "🤾‍♀️": "🤾🏻‍♀️ 🤾🏼‍♀️ 🤾🏽‍♀️ 🤾🏾‍♀️ 🤾🏿‍♀️",
-    "🤹": "🤹🏻 🤹🏼 🤹🏽 🤹🏾 🤹🏿",
-    "🤹‍♂️": "🤹🏻‍♂️ 🤹🏼‍♂️ 🤹🏽‍♂️ 🤹🏾‍♂️ 🤹🏿‍♂️",
-    "🤹‍♀️": "🤹🏻‍♀️ 🤹🏼‍♀️ 🤹🏽‍♀️ 🤹🏾‍♀️ 🤹🏿‍♀️",
-    "🧘": "🧘🏻 🧘🏼 🧘🏽 🧘🏾 🧘🏿",
-    "🧘‍♂️": "🧘🏻‍♂️ 🧘🏼‍♂️ 🧘🏽‍♂️ 🧘🏾‍♂️ 🧘🏿‍♂️",
-    "🧘‍♀️": "🧘🏻‍♀️ 🧘🏼‍♀️ 🧘🏽‍♀️ 🧘🏾‍♀️ 🧘🏿‍♀️",
-    "🛀": "🛀🏻 🛀🏼 🛀🏽 🛀🏾 🛀🏿",
-    "🛌": "🛌🏻 🛌🏼 🛌🏽 🛌🏾 🛌🏿",
-    "🧑‍🤝‍🧑": "🧑🏻‍🤝‍🧑🏻 🧑🏻‍🤝‍🧑🏼 🧑🏻‍🤝‍🧑🏽 🧑🏻‍🤝‍🧑🏾 🧑🏻‍🤝‍🧑🏿 🧑🏼‍🤝‍🧑🏻 🧑🏼‍🤝‍🧑🏼 🧑🏼‍🤝‍🧑🏽 🧑🏼‍🤝‍🧑🏾 🧑🏼‍🤝‍🧑🏿 🧑🏽‍🤝‍🧑🏻 🧑🏽‍🤝‍🧑🏼 🧑🏽‍🤝‍🧑🏽 🧑🏽‍🤝‍🧑🏾 🧑🏽‍🤝‍🧑🏿 🧑🏾‍🤝‍🧑🏻 🧑🏾‍🤝‍🧑🏼 🧑🏾‍🤝‍🧑🏽 🧑🏾‍🤝‍🧑🏾 🧑🏾‍🤝‍🧑🏿 🧑🏿‍🤝‍🧑🏻 🧑🏿‍🤝‍🧑🏼 🧑🏿‍🤝‍🧑🏽 🧑🏿‍🤝‍🧑🏾 🧑🏿‍🤝‍🧑🏿",
-    "👭": "👭🏻 👩🏻‍🤝‍👩🏼 👩🏻‍🤝‍👩🏽 👩🏻‍🤝‍👩🏾 👩🏻‍🤝‍👩🏿 👩🏼‍🤝‍👩🏻 👭🏼 👩🏼‍🤝‍👩🏽 👩🏼‍🤝‍👩🏾 👩🏼‍🤝‍👩🏿 👩🏽‍🤝‍👩🏻 👩🏽‍🤝‍👩🏼 👭🏽 👩🏽‍🤝‍👩🏾 👩🏽‍🤝‍👩🏿 👩🏾‍🤝‍👩🏻 👩🏾‍🤝‍👩🏼 👩🏾‍🤝‍👩🏽 👭🏾 👩🏾‍🤝‍👩🏿 👩🏿‍🤝‍👩🏻 👩🏿‍🤝‍👩🏼 👩🏿‍🤝‍👩🏽 👩🏿‍🤝‍👩🏾 👭🏿",
-    "👫": "👫🏻 👩🏻‍🤝‍👨🏼 👩🏻‍🤝‍👨🏽 👩🏻‍🤝‍👨🏾 👩🏻‍🤝‍👨🏿 👩🏼‍🤝‍👨🏻 👫🏼 👩🏼‍🤝‍👨🏽 👩🏼‍🤝‍👨🏾 👩🏼‍🤝‍👨🏿 👩🏽‍🤝‍👨🏻 👩🏽‍🤝‍👨🏼 👫🏽 👩🏽‍🤝‍👨🏾 👩🏽‍🤝‍👨🏿 👩🏾‍🤝‍👨🏻 👩🏾‍🤝‍👨🏼 👩🏾‍🤝‍👨🏽 👫🏾 👩🏾‍🤝‍👨🏿 👩🏿‍🤝‍👨🏻 👩🏿‍🤝‍👨🏼 👩🏿‍🤝‍👨🏽 👩🏿‍🤝‍👨🏾 👫🏿",
-    "👬": "👬🏻 👨🏻‍🤝‍👨🏼 👨🏻‍🤝‍👨🏽 👨🏻‍🤝‍👨🏾 👨🏻‍🤝‍👨🏿 👨🏼‍🤝‍👨🏻 👬🏼 👨🏼‍🤝‍👨🏽 👨🏼‍🤝‍👨🏾 👨🏼‍🤝‍👨🏿 👨🏽‍🤝‍👨🏻 👨🏽‍🤝‍👨🏼 👬🏽 👨🏽‍🤝‍👨🏾 👨🏽‍🤝‍👨🏿 👨🏾‍🤝‍👨🏻 👨🏾‍🤝‍👨🏼 👨🏾‍🤝‍👨🏽 👬🏾 👨🏾‍🤝‍👨🏿 👨🏿‍🤝‍👨🏻 👨🏿‍🤝‍👨🏼 👨🏿‍🤝‍👨🏽 👨🏿‍🤝‍👨🏾 👬🏿",
-    "💏": "💏🏻 💏🏼 💏🏽 💏🏾 💏🏿 🧑🏻‍❤️‍💋‍🧑🏼 🧑🏻‍❤️‍💋‍🧑🏽 🧑🏻‍❤️‍💋‍🧑🏾 🧑🏻‍❤️‍💋‍🧑🏿 🧑🏼‍❤️‍💋‍🧑🏻 🧑🏼‍❤️‍💋‍🧑🏽 🧑🏼‍❤️‍💋‍🧑🏾 🧑🏼‍❤️‍💋‍🧑🏿 🧑🏽‍❤️‍💋‍🧑🏻 🧑🏽‍❤️‍💋‍🧑🏼 🧑🏽‍❤️‍💋‍🧑🏾 🧑🏽‍❤️‍💋‍🧑🏿 🧑🏾‍❤️‍💋‍🧑🏻 🧑🏾‍❤️‍💋‍🧑🏼 🧑🏾‍❤️‍💋‍🧑🏽 🧑🏾‍❤️‍💋‍🧑🏿 🧑🏿‍❤️‍💋‍🧑🏻 🧑🏿‍❤️‍💋‍🧑🏼 🧑🏿‍❤️‍💋‍🧑🏽 🧑🏿‍❤️‍💋‍🧑🏾",
-    "👩‍❤️‍💋‍👨": "👩🏻‍❤️‍💋‍👨🏻 👩🏻‍❤️‍💋‍👨🏼 👩🏻‍❤️‍💋‍👨🏽 👩🏻‍❤️‍💋‍👨🏾 👩🏻‍❤️‍💋‍👨🏿 👩🏼‍❤️‍💋‍👨🏻 👩🏼‍❤️‍💋‍👨🏼 👩🏼‍❤️‍💋‍👨🏽 👩🏼‍❤️‍💋‍👨🏾 👩🏼‍❤️‍💋‍👨🏿 👩🏽‍❤️‍💋‍👨🏻 👩🏽‍❤️‍💋‍👨🏼 👩🏽‍❤️‍💋‍👨🏽 👩🏽‍❤️‍💋‍👨🏾 👩🏽‍❤️‍💋‍👨🏿 👩🏾‍❤️‍💋‍👨🏻 👩🏾‍❤️‍💋‍👨🏼 👩🏾‍❤️‍💋‍👨🏽 👩🏾‍❤️‍💋‍👨🏾 👩🏾‍❤️‍💋‍👨🏿 👩🏿‍❤️‍💋‍👨🏻 👩🏿‍❤️‍💋‍👨🏼 👩🏿‍❤️‍💋‍👨🏽 👩🏿‍❤️‍💋‍👨🏾 👩🏿‍❤️‍💋‍👨🏿",
-    "👨‍❤️‍💋‍👨": "👨🏻‍❤️‍💋‍👨🏻 👨🏻‍❤️‍💋‍👨🏼 👨🏻‍❤️‍💋‍👨🏽 👨🏻‍❤️‍💋‍👨🏾 👨🏻‍❤️‍💋‍👨🏿 👨🏼‍❤️‍💋‍👨🏻 👨🏼‍❤️‍💋‍👨🏼 👨🏼‍❤️‍💋‍👨🏽 👨🏼‍❤️‍💋‍👨🏾 👨🏼‍❤️‍💋‍👨🏿 👨🏽‍❤️‍💋‍👨🏻 👨🏽‍❤️‍💋‍👨🏼 👨🏽‍❤️‍💋‍👨🏽 👨🏽‍❤️‍💋‍👨🏾 👨🏽‍❤️‍💋‍👨🏿 👨🏾‍❤️‍💋‍👨🏻 👨🏾‍❤️‍💋‍👨🏼 👨🏾‍❤️‍💋‍👨🏽 👨🏾‍❤️‍💋‍👨🏾 👨🏾‍❤️‍💋‍👨🏿 👨🏿‍❤️‍💋‍👨🏻 👨🏿‍❤️‍💋‍👨🏼 👨🏿‍❤️‍💋‍👨🏽 👨🏿‍❤️‍💋‍👨🏾 👨🏿‍❤️‍💋‍👨🏿",
-    "👩‍❤️‍💋‍👩": "👩🏻‍❤️‍💋‍👩🏻 👩🏻‍❤️‍💋‍👩🏼 👩🏻‍❤️‍💋‍👩🏽 👩🏻‍❤️‍💋‍👩🏾 👩🏻‍❤️‍💋‍👩🏿 👩🏼‍❤️‍💋‍👩🏻 👩🏼‍❤️‍💋‍👩🏼 👩🏼‍❤️‍💋‍👩🏽 👩🏼‍❤️‍💋‍👩🏾 👩🏼‍❤️‍💋‍👩🏿 👩🏽‍❤️‍💋‍👩🏻 👩🏽‍❤️‍💋‍👩🏼 👩🏽‍❤️‍💋‍👩🏽 👩🏽‍❤️‍💋‍👩🏾 👩🏽‍❤️‍💋‍👩🏿 👩🏾‍❤️‍💋‍👩🏻 👩🏾‍❤️‍💋‍👩🏼 👩🏾‍❤️‍💋‍👩🏽 👩🏾‍❤️‍💋‍👩🏾 👩🏾‍❤️‍💋‍👩🏿 👩🏿‍❤️‍💋‍👩🏻 👩🏿‍❤️‍💋‍👩🏼 👩🏿‍❤️‍💋‍👩🏽 👩🏿‍❤️‍💋‍👩🏾 👩🏿‍❤️‍💋‍👩🏿",
-    "💑": "💑🏻 💑🏼 💑🏽 💑🏾 💑🏿 🧑🏻‍❤️‍🧑🏼 🧑🏻‍❤️‍🧑🏽 🧑🏻‍❤️‍🧑🏾 🧑🏻‍❤️‍🧑🏿 🧑🏼‍❤️‍🧑🏻 🧑🏼‍❤️‍🧑🏽 🧑🏼‍❤️‍🧑🏾 🧑🏼‍❤️‍🧑🏿 🧑🏽‍❤️‍🧑🏻 🧑🏽‍❤️‍🧑🏼 🧑🏽‍❤️‍🧑🏾 🧑🏽‍❤️‍🧑🏿 🧑🏾‍❤️‍🧑🏻 🧑🏾‍❤️‍🧑🏼 🧑🏾‍❤️‍🧑🏽 🧑🏾‍❤️‍🧑🏿 🧑🏿‍❤️‍🧑🏻 🧑🏿‍❤️‍🧑🏼 🧑🏿‍❤️‍🧑🏽 🧑🏿‍❤️‍🧑🏾",
-    "👩‍❤️‍👨": "👩🏻‍❤️‍👨🏻 👩🏻‍❤️‍👨🏼 👩🏻‍❤️‍👨🏽 👩🏻‍❤️‍👨🏾 👩🏻‍❤️‍👨🏿 👩🏼‍❤️‍👨🏻 👩🏼‍❤️‍👨🏼 👩🏼‍❤️‍👨🏽 👩🏼‍❤️‍👨🏾 👩🏼‍❤️‍👨🏿 👩🏽‍❤️‍👨🏻 👩🏽‍❤️‍👨🏼 👩🏽‍❤️‍👨🏽 👩🏽‍❤️‍👨🏾 👩🏽‍❤️‍👨🏿 👩🏾‍❤️‍👨🏻 👩🏾‍❤️‍👨🏼 👩🏾‍❤️‍👨🏽 👩🏾‍❤️‍👨🏾 👩🏾‍❤️‍👨🏿 👩🏿‍❤️‍👨🏻 👩🏿‍❤️‍👨🏼 👩🏿‍❤️‍👨🏽 👩🏿‍❤️‍👨🏾 👩🏿‍❤️‍👨🏿",
-    "👨‍❤️‍👨": "👨🏻‍❤️‍👨🏻 👨🏻‍❤️‍👨🏼 👨🏻‍❤️‍👨🏽 👨🏻‍❤️‍👨🏾 👨🏻‍❤️‍👨🏿 👨🏼‍❤️‍👨🏻 👨🏼‍❤️‍👨🏼 👨🏼‍❤️‍👨🏽 👨🏼‍❤️‍👨🏾 👨🏼‍❤️‍👨🏿 👨🏽‍❤️‍👨🏻 👨🏽‍❤️‍👨🏼 👨🏽‍❤️‍👨🏽 👨🏽‍❤️‍👨🏾 👨🏽‍❤️‍👨🏿 👨🏾‍❤️‍👨🏻 👨🏾‍❤️‍👨🏼 👨🏾‍❤️‍👨🏽 👨🏾‍❤️‍👨🏾 👨🏾‍❤️‍👨🏿 👨🏿‍❤️‍👨🏻 👨🏿‍❤️‍👨🏼 👨🏿‍❤️‍👨🏽 👨🏿‍❤️‍👨🏾 👨🏿‍❤️‍👨🏿",
-    "👩‍❤️‍👩": "👩🏻‍❤️‍👩🏻 👩🏻‍❤️‍👩🏼 👩🏻‍❤️‍👩🏽 👩🏻‍❤️‍👩🏾 👩🏻‍❤️‍👩🏿 👩🏼‍❤️‍👩🏻 👩🏼‍❤️‍👩🏼 👩🏼‍❤️‍👩🏽 👩🏼‍❤️‍👩🏾 👩🏼‍❤️‍👩🏿 👩🏽‍❤️‍👩🏻 👩🏽‍❤️‍👩🏼 👩🏽‍❤️‍👩🏽 👩🏽‍❤️‍👩🏾 👩🏽‍❤️‍👩🏿 👩🏾‍❤️‍👩🏻 👩🏾‍❤️‍👩🏼 👩🏾‍❤️‍👩🏽 👩🏾‍❤️‍👩🏾 👩🏾‍❤️‍👩🏿 👩🏿‍❤️‍👩🏻 👩🏿‍❤️‍👩🏼 👩🏿‍❤️‍👩🏽 👩🏿‍❤️‍👩🏾 👩🏿‍❤️‍👩🏿"
+  // Unicode prevede sia toni singoli, sia combinazioni con due tonalità.
+  const toni = ["🏻","🏼","🏽","🏾","🏿"];
+  const toniSemplici = new Set("👋 🤚 🖐️ ✋ 🖖 🫱 🫲 🫳 🫴 🫷 🫸 👌 🤌 🤏 ✌️ 🤞 🫰 🤟 🤘 🤙 👈 👉 👆 🖕 👇 ☝️ 🫵 👍 👎 🫹 🫺 ✊ 👊 🤛 🤜 👏 🙌 🫶 👐 🤲 🙏 ✍️ 💅 🤳 💪 🦵 🦶 👂 🦻 👃 👶 🧒 👦 👧 🧑 👱 👨 🧔 🧔‍♂️ 🧔‍♀️ 👨‍🦰 👨‍🦱 👨‍🦳 👨‍🦲 👩 👩‍🦰 🧑‍🦰 👩‍🦱 🧑‍🦱 👩‍🦳 🧑‍🦳 👩‍🦲 🧑‍🦲 👱‍♀️ 👱‍♂️ 🧓 👴 👵 🙍 🙍‍♂️ 🙍‍♀️ 🙎 🙎‍♂️ 🙎‍♀️ 🙅 🙅‍♂️ 🙅‍♀️ 🙆 🙆‍♂️ 🙆‍♀️ 💁 💁‍♂️ 💁‍♀️ 🙋 🙋‍♂️ 🙋‍♀️ 🧏 🧏‍♂️ 🧏‍♀️ 🙇 🙇‍♂️ 🙇‍♀️ 🤦 🤦‍♂️ 🤦‍♀️ 🤷 🤷‍♂️ 🤷‍♀️ 🧑‍⚕️ 👨‍⚕️ 👩‍⚕️ 🧑‍🎓 👨‍🎓 👩‍🎓 🧑‍🏫 👨‍🏫 👩‍🏫 🧑‍⚖️ 👨‍⚖️ 👩‍⚖️ 🧑‍🌾 👨‍🌾 👩‍🌾 🧑‍🍳 👨‍🍳 👩‍🍳 🧑‍🔧 👨‍🔧 👩‍🔧 🧑‍🏭 👨‍🏭 👩‍🏭 🧑‍💼 👨‍💼 👩‍💼 🧑‍🔬 👨‍🔬 👩‍🔬 🧑‍💻 👨‍💻 👩‍💻 🧑‍🎤 👨‍🎤 👩‍🎤 🧑‍🎨 👨‍🎨 👩‍🎨 🧑‍✈️ 👨‍✈️ 👩‍✈️ 🧑‍🚀 👨‍🚀 👩‍🚀 🧑‍🚒 👨‍🚒 👩‍🚒 👮 👮‍♂️ 👮‍♀️ 🕵️ 🕵️‍♂️ 🕵️‍♀️ 💂 💂‍♂️ 💂‍♀️ 🥷 👷 👷‍♂️ 👷‍♀️ 🫅 🤴 👸 👳 👳‍♂️ 👳‍♀️ 👲 🧕 🤵 🤵‍♂️ 🤵‍♀️ 👰 👰‍♂️ 👰‍♀️ 🤰 🫃 🫄 🤱 👩‍🍼 👨‍🍼 🧑‍🍼 👼 🎅 🤶 🧑‍🎄 🦸 🦸‍♂️ 🦸‍♀️ 🦹 🦹‍♂️ 🦹‍♀️ 🧙 🧙‍♂️ 🧙‍♀️ 🧚 🧚‍♂️ 🧚‍♀️ 🧛 🧛‍♂️ 🧛‍♀️ 🧜 🧜‍♂️ 🧜‍♀️ 🧝 🧝‍♂️ 🧝‍♀️ 💆 💆‍♂️ 💆‍♀️ 💇 💇‍♂️ 💇‍♀️ 🚶 🚶‍♂️ 🚶‍♀️ 🚶‍➡️ 🚶‍♀️‍➡️ 🚶‍♂️‍➡️ 🧍 🧍‍♂️ 🧍‍♀️ 🧎 🧎‍♂️ 🧎‍♀️ 🧎‍➡️ 🧎‍♀️‍➡️ 🧎‍♂️‍➡️ 🧑‍🦯 🧑‍🦯‍➡️ 👨‍🦯 👨‍🦯‍➡️ 👩‍🦯 👩‍🦯‍➡️ 🧑‍🦼 🧑‍🦼‍➡️ 👨‍🦼 👨‍🦼‍➡️ 👩‍🦼 👩‍🦼‍➡️ 🧑‍🦽 🧑‍🦽‍➡️ 👨‍🦽 👨‍🦽‍➡️ 👩‍🦽 👩‍🦽‍➡️ 🏃 🏃‍♂️ 🏃‍♀️ 🏃‍➡️ 🏃‍♀️‍➡️ 🏃‍♂️‍➡️ 🧑‍🩰 💃 🕺 🕴️ 👯 👯‍♂️ 🧖 🧖‍♂️ 🧖‍♀️ 🧗 🧗‍♂️ 🧗‍♀️ 🏇 🏂 🏌️ 🏌️‍♂️ 🏌️‍♀️ 🏄 🏄‍♂️ 🏄‍♀️ 🚣 🚣‍♂️ 🚣‍♀️ 🏊 🏊‍♂️ 🏊‍♀️ ⛹️ ⛹️‍♂️ ⛹️‍♀️ 🏋️ 🏋️‍♂️ 🏋️‍♀️ 🚴 🚴‍♂️ 🚴‍♀️ 🚵 🚵‍♂️ 🚵‍♀️ 🤸 🤸‍♂️ 🤸‍♀️ 🤼 🤼‍♂️ 🤽 🤽‍♂️ 🤽‍♀️ 🤾 🤾‍♂️ 🤾‍♀️ 🤹 🤹‍♂️ 🤹‍♀️ 🧘 🧘‍♂️ 🧘‍♀️ 🛀 🛌".split(" "));
+  const coppie = {
+    "🤝": ["🫱‍🫲"],
+    "👯‍♀️": ["🧑‍🐰‍🧑","👨‍🐰‍👨","👩‍🐰‍👩"],
+    "🤼‍♀️": ["🧑‍🫯‍🧑","👨‍🫯‍👨","👩‍🫯‍👩"],
+    "🧑‍🤝‍🧑": ["🧑‍🤝‍🧑"], "👭": ["👩‍🤝‍👩"], "👫": ["👩‍🤝‍👨"], "👬": ["👨‍🤝‍👨"],
+    "💏": ["🧑‍❤️‍💋‍🧑"], "👩‍❤️‍💋‍👨": ["👩‍❤️‍💋‍👨"], "👨‍❤️‍💋‍👨": ["👨‍❤️‍💋‍👨"], "👩‍❤️‍💋‍👩": ["👩‍❤️‍💋‍👩"],
+    "💑": ["🧑‍❤️‍🧑"], "👩‍❤️‍👨": ["👩‍❤️‍👨"], "👨‍❤️‍👨": ["👨‍❤️‍👨"], "👩‍❤️‍👩": ["👩‍❤️‍👩"]
   };
+  function haVarianti(emoji) {
+    return toniSemplici.has(emoji) || Object.hasOwn(coppie, emoji);
+  }
+  function variantiDi(emoji) {
+    if (!haVarianti(emoji)) return;
+    const modelli = coppie[emoji];
+    const singole = toni.map(t => emoji.replace(/^(.)(?:\ufe0f)?/u, "$1" + t));
+    if (!modelli) return singole.join(" ");
+    // Conserva l'ordine del catalogo, comprese le forme brevi a toni uguali.
+    const formaBreve = emoji !== modelli[0];
+    const perCoppia = ["👭","👫","👬"].includes(emoji);
+    const lista = formaBreve && !perCoppia ? singole : [];
+    for (const modello of modelli) {
+      for (const primo of toni) {
+        for (const secondo of toni) {
+          if (formaBreve && primo === secondo) {
+            if (perCoppia) lista.push(emoji + primo);
+          } else lista.push(modello.replace(/^(.)/u, "$1" + primo) + secondo);
+        }
+      }
+    }
+    return lista.join(" ");
+  }
   const recentissime = new Set("🫫 🫩 🫪 🫯 🫹 🫺 🫈 🫆 🫍 🫌 🪾 🫝 🫜 🛘 🛙 🪋 🪊 🪉 🪎 🪌 🪍 🪏 🫟 🇨🇶".split(" "));
   // Alcuni sistemi hanno ancora un carattere vuoto al posto delle emoji più nuove.
-  const supporto = new Map();
-  function disponibile(emoji) {
-    if (!recentissime.has(emoji)) return true;
-    if (supporto.has(emoji)) return supporto.get(emoji);
-    const canvas = document.createElement("canvas");
-    canvas.width = canvas.height = 32;
-    const ctx = canvas.getContext("2d", {willReadFrequently:true});
-    if (!ctx) return true;
-    ctx.font = '22px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
-    ctx.fillText(emoji, 0, 25);
-    const pixel = ctx.getImageData(0, 0, 32, 32).data;
-    let colore = false;
-    for (let i = 0; i < pixel.length; i += 4) {
-      if (pixel[i+3] && (pixel[i] !== pixel[i+1] || pixel[i+1] !== pixel[i+2])) { colore = true; break; }
+  const catalogo = new Map();
+  // Su alcuni dispositivi la prima misura di ogni glifo richiede tempo.
+  // Usiamo solo i momenti liberi e ci fermiamo poco oltre la parte visibile.
+  let lavoro, contesto;
+  const preparati = new WeakMap();
+  function preparaGlifi(elenco, da, fino) {
+    if (!window.requestIdleCallback || !elenco.length) return;
+    const limite = Math.min(fino, elenco.length);
+    const indice = Math.max(da, preparati.get(elenco) || 0);
+    if (indice >= limite) return;
+    if (lavoro?.elenco === elenco) {
+      lavoro.indice = Math.max(indice, lavoro.indice);
+      lavoro.limite = limite;
+      return;
     }
-    supporto.set(emoji, colore);
-    return colore;
+    if (!lavoro) window.requestIdleCallback(preparaBlocco);
+    lavoro = {elenco, indice, limite};
+  }
+  function preparaBlocco(tempo) {
+    const parte = lavoro;
+    lavoro = null;
+    if (document.hidden || !parte) return;
+    if (!contesto) {
+      contesto = document.createElement("canvas").getContext("2d");
+      if (!contesto) return;
+      const piccolo = matchMedia("(pointer:coarse),(max-width:725px)").matches;
+      contesto.font = (piccolo ? "24px" : "22px") + ' "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+    }
+    const termine = performance.now() + Math.min(5, tempo.timeRemaining() - 1);
+    while (parte.indice < parte.limite && performance.now() < termine) {
+      contesto.measureText(parte.elenco[parte.indice++]);
+    }
+    preparati.set(parte.elenco, parte.indice);
+    if (parte.indice < parte.limite) preparaGlifi(parte.elenco, parte.indice, parte.limite);
+  }
+
+  function preparaCatalogo() {
+    if (!window.requestIdleCallback || catalogo.has("Faccine")) return;
+    window.requestIdleCallback(() => {
+      if (!aperto) preparaGlifi(elencoGruppo("Faccine"), 0, 81);
+    });
+  }
+
+  function elencoGruppo(nome) {
+    if (nome === "Recenti") return gruppi.Recenti;
+    if (catalogo.has(nome)) return catalogo.get(nome);
+    // Un'unica lettura dei pixel per tutte le emoji recenti di questa categoria.
+    const elenco = gruppi[nome];
+    const nuove = elenco.filter(emoji => recentissime.has(emoji));
+    const escluse = new Set();
+    if (nuove.length) {
+      const canvas = document.createElement("canvas");
+      canvas.width = 32;
+      canvas.height = 32 * nuove.length;
+      const ctx = canvas.getContext("2d", {willReadFrequently:true});
+      if (ctx) {
+        ctx.font = '22px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+        nuove.forEach((emoji, i) => ctx.fillText(emoji, 0, 25 + i * 32));
+        const dati = ctx.getImageData(0, 0, 32, canvas.height).data;
+        const passo = 4 * 32 * 32;
+        nuove.forEach((emoji, i) => {
+          for (let p = i * passo; p < (i+1) * passo; p += 4) {
+            if (dati[p+3] && (dati[p] !== dati[p+1] || dati[p+1] !== dati[p+2])) return;
+          }
+          escluse.add(emoji);
+        });
+      }
+    }
+    const visibili = escluse.size ? elenco.filter(e => !escluse.has(e)) : elenco;
+    catalogo.set(nome, visibili);
+    return visibili;
   }
   const icona = corpo => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + corpo + '</svg>';
   const faccina = icona('<circle cx="12" cy="12" r="9.5"/><path d="M8 14.2a4.6 4.6 0 0 0 8 0M9 9.5h.02m5.98 0h.02"/>');
@@ -611,24 +365,133 @@ authorization of the copyright holder.
       avviso.textContent = "";
     }
     const schede = Array.from(pannello.querySelectorAll("[data-gruppo]"));
-    let attiva = "Faccine";
-    function gruppo(nome) {
-      attiva = nome;
-      toni.hidden = true;
-      for (const btn of schede) {
-        const selezionata = btn.dataset.gruppo === nome;
-        btn.setAttribute("aria-selected", String(selezionata));
-        btn.tabIndex = selezionata ? 0 : -1;
+    const celle = [];
+    let attiva = "Faccine", elenco, scheda, colonne, lato, righeVisibili;
+    let inizio = -1, fine = -1, selezionato;
+    const vuoto = document.createElement("span");
+    vuoto.className = "gs-chat-vuoto";
+    vuoto.textContent = "Qui troverai le ultime emoji che hai usato.";
+
+    function seleziona(btn) {
+      if (btn === selezionato) return;
+      if (selezionato) selezionato.tabIndex = -1;
+      selezionato = btn;
+      if (btn) btn.tabIndex = 0;
+    }
+
+    // Una riga di anticipo per lato, più quella parziale durante lo scorrimento.
+    // Le celle che rimangono in vista conservano lo stesso nodo e il loro focus.
+    function aggiornaRighe(scorrimento) {
+      if (!elenco?.length) return;
+      const riga = Math.floor(scorrimento / lato);
+      const capacita = (righeVisibili + 3) * colonne;
+      const da = Math.max(0, Math.min(riga - 1, Math.ceil(elenco.length / colonne) - righeVisibili - 3)) * colonne;
+      const a = Math.min(elenco.length, da + capacita);
+      if (da === inizio && a === fine) return;
+      const corrente = Number(selezionato?.dataset.indice);
+      const ricicla = !selezionato || corrente < da || corrente >= a;
+      if (ricicla && selezionato === document.activeElement) scheda.focus({preventScroll:true});
+      for (let i = da; i < a; i++) {
+        if (i >= inizio && i < fine) continue;
+        const posto = i % capacita;
+        let btn = celle[posto];
+        if (!btn) {
+          btn = document.createElement("button");
+          btn.type = "button";
+          btn.tabIndex = -1;
+          btn.style.gridColumn = 1 + i % colonne;
+          btn.append(document.createTextNode(""));
+          celle[posto] = btn;
+          griglia.append(btn);
+        }
+        const emoji = elenco[i];
+        if (btn.hidden) btn.hidden = false;
+        btn.dataset.indice = i;
+        btn.dataset.emoji = emoji;
+        btn.firstChild.data = emoji;
+        btn.style.gridRow = 1 + Math.floor(i / colonne);
+        const toniDisponibili = haVarianti(emoji);
+        if (btn.hasAttribute("data-varianti") !== toniDisponibili) {
+          btn.toggleAttribute("data-varianti", toniDisponibili);
+          if (toniDisponibili) {
+            btn.title = "Tieni premuto per le varianti";
+            btn.setAttribute("aria-keyshortcuts", "Shift+Enter");
+          } else {
+            btn.removeAttribute("title");
+            btn.removeAttribute("aria-keyshortcuts");
+          }
+        }
       }
-      griglia.setAttribute("aria-labelledby", id + "-" + nome);
-      griglia.innerHTML = gruppi[nome].filter(disponibile).map((emoji, i) =>
-        '<button type="button" tabindex="' + (i ? -1 : 0) + '" data-emoji="' + emoji + '"' +
-        (varianti[emoji] ? ' data-varianti title="Tieni premuto per le varianti" aria-keyshortcuts="Shift+Enter"' : '') + '>' + emoji + '</button>').join("") ||
-        '<span class="gs-chat-vuoto">Qui troverai le ultime emoji che hai usato.</span>';
-      griglia.scrollTop = 0;
+      if (a - da < capacita) {
+        for (const btn of celle) {
+          const i = Number(btn.dataset.indice);
+          if (!btn.hidden && (i < da || i >= a)) btn.hidden = true;
+        }
+      }
+      if (ricicla) seleziona(celle[Math.min(a - 1, riga * colonne) % capacita] || celle[0]);
+      inizio = da;
+      fine = a;
+      if (attiva !== "Bandiere") preparaGlifi(elenco, a, a + capacita);
+    }
+    griglia.addEventListener("scroll", () => {
+      clearTimeout(attesa);
+      if (!pannello.hidden) aggiornaRighe(griglia.scrollTop);
+    }, {passive:true});
+
+    function misura() {
+      const stile = getComputedStyle(griglia);
+      const numero = Number(stile.getPropertyValue("--colonne")) || 9;
+      const altezza = parseInt(stile.getPropertyValue("--lato"), 10) || 34;
+      const visibili = Number(stile.getPropertyValue("--visibili")) || 6;
+      if (colonne === numero && righeVisibili === visibili && lato === altezza) return;
+      colonne = numero;
+      lato = altezza;
+      righeVisibili = visibili;
+      griglia.replaceChildren();
+      celle.length = 0;
+      elenco = null;
+      if (!pannello.hidden) gruppo(attiva);
+    }
+
+    function gruppo(nome) {
+      const prossimo = elencoGruppo(nome);
+      if (griglia.scrollTop) griglia.scrollTop = 0;
+      if (!toni.hidden) toni.hidden = true;
+      if (elenco !== prossimo) {
+        attiva = nome;
+        elenco = prossimo;
+        inizio = fine = -1;
+        for (const btn of schede) {
+          const attuale = btn.dataset.gruppo === nome;
+          btn.setAttribute("aria-selected", String(attuale));
+          btn.tabIndex = attuale ? 0 : -1;
+          if (attuale) scheda = btn;
+        }
+        griglia.setAttribute("aria-labelledby", scheda.id);
+        griglia.style.setProperty("--righe", Math.max(1, Math.ceil(elenco.length / colonne)));
+        if (!elenco.length) {
+          for (const btn of celle) btn.hidden = true;
+          griglia.append(vuoto);
+        } else vuoto.remove();
+      }
+      aggiornaRighe(0);
+      seleziona(elenco.length ? celle[0] : null);
+    }
+
+    function vaiA(indice) {
+      if (indice < 0 || indice >= elenco.length) return;
+      const y = Math.floor(indice / colonne) * lato;
+      const h = griglia.clientHeight;
+      const prima = griglia.scrollTop;
+      const dopo = Math.max(y + lato - h, Math.min(y, prima));
+      if (prima !== dopo) griglia.scrollTop = dopo;
+      aggiornaRighe(dopo);
+      const btn = celle[indice % ((righeVisibili + 3) * colonne)];
+      seleziona(btn);
+      btn.focus({preventScroll:true});
     }
     function mostraVarianti(btn) {
-      const lista = varianti[btn.dataset.emoji];
+      const lista = variantiDi(btn.dataset.emoji);
       if (!lista) return;
       toni.innerHTML = [btn.dataset.emoji, ...lista.split(" ")].map(x =>
         '<button type="button" data-emoji="' + x + '">' + x + '</button>').join("");
@@ -664,16 +527,18 @@ authorization of the copyright holder.
       if (!btn || !["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Home","End"].includes(e.key)) return;
       e.preventDefault();
       const inSchede = !!btn.dataset.gruppo;
-      const pulsanti = inSchede ? schede : Array.from(btn.parentElement.querySelectorAll("button"));
-      const indice = pulsanti.indexOf(btn);
-      const colonne = toni.contains(btn) ? 6 : Number(getComputedStyle(griglia).getPropertyValue("--colonne"));
-      if (inSchede && e.key === "ArrowDown") return griglia.querySelector("button")?.focus();
-      if (!inSchede && indice < colonne && e.key === "ArrowUp") return pannello.querySelector("[aria-selected=true]").focus();
+      if (inSchede && e.key === "ArrowDown") return vaiA(0);
+      const inGriglia = griglia.contains(btn);
+      const pulsanti = inSchede ? schede : toni.children;
+      const indice = inGriglia ? Number(btn.dataset.indice) : Array.prototype.indexOf.call(pulsanti, btn);
+      const passo = inGriglia ? colonne : 6;
+      if (!inSchede && indice < passo && e.key === "ArrowUp") return scheda.focus();
       const destinazioni = {
         ArrowLeft: indice - 1, ArrowRight: indice + 1,
-        ArrowUp: indice - colonne, ArrowDown: indice + colonne,
-        Home: 0, End: pulsanti.length - 1
+        ArrowUp: indice - passo, ArrowDown: indice + passo,
+        Home: 0, End: (inGriglia ? elenco.length : pulsanti.length) - 1
       };
+      if (inGriglia) return vaiA(destinazioni[e.key]);
       const nuovo = pulsanti[destinazioni[e.key]];
       if (!nuovo) return;
       if (inSchede) gruppo(nuovo.dataset.gruppo);
@@ -682,6 +547,7 @@ authorization of the copyright holder.
     };
     function adatta() {
       if (!form.isConnected) return chiudiEmoji();
+      misura();
       const bordo = form.closest(".chat-mobile-schermata, #lobby[data-vista='chat'] .gs-chat")?.querySelector(".gs-chat-lista")
         || form.closest(".centro, .gs-main, .gs-wait");
       const alto = Math.max(window.visualViewport?.offsetTop || 0, bordo?.getBoundingClientRect().top || 0);
@@ -694,12 +560,12 @@ authorization of the copyright holder.
     pulsante.onclick = () => {
       if (!pannello.hidden) { chiudiEmoji(); return; }
       chiudiEmoji();
-      gruppo(attiva);
       aperto = {pannello, pulsante, adatta, toni};
       adatta();
       pannello.hidden = false;
+      gruppo(attiva);
       pulsante.setAttribute("aria-expanded","true");
-      pannello.querySelector("[aria-selected=true]").focus({preventScroll:true});
+      scheda.focus({preventScroll:true});
     };
     pannello.onclick = e => {
       const btn = e.target.closest("button");
@@ -740,6 +606,7 @@ authorization of the copyright holder.
       }
     };
     stato();
+    preparaCatalogo();
   }
 
   window.ChatLobby = { collega, messaggio, aggiungi, chiudiEmoji };
