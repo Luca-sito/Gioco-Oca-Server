@@ -43,10 +43,18 @@ app.use(cors({
 }));
 
 app.use(helmet({ crossOriginResourcePolicy: false, contentSecurityPolicy: false, frameguard: false }));
-require('./Cluedo/collega.cjs')(app, richiediAuth, cookieParser, sonoBloccatiTraLoro, registraLogChat, caricaUtenteRealtimeLeggero);
+require('./public/Cluedo/collega.cjs')(app, richiediAuth, cookieParser, sonoBloccatiTraLoro, registraLogChat, caricaUtenteRealtimeLeggero);
 app.use(express.json());
 app.use(cookieParser());
-app.use(express.static(path.join(__dirname, "public")));
+const filePubblici = express.static(path.join(__dirname, "public"));
+app.use((req, res, next) => {
+  // Solo il gestore di Cluedo può pubblicare i file consentiti, anche con percorsi codificati.
+  let percorso;
+  try { percorso = path.posix.normalize(decodeURIComponent(req.path).replace(/\\/g, "/")); }
+  catch { return res.sendStatus(400); }
+  if (/^\/Cluedo(?:\/|$)/i.test(percorso)) return res.sendStatus(404);
+  return filePubblici(req, res, next);
+});
 app.use(passport.initialize());
 
 const server = http.createServer(app);

@@ -7,6 +7,8 @@ import {runInNewContext} from 'node:vm';
 import {randomUUID} from 'node:crypto';
 import {handleApi} from './server.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
+// Keep the existing room databases outside the web root after moving the game.
+const privateRoot=fileURLToPath(new URL('../../../Cluedo/',import.meta.url));
 // Keep the two shared browser scripts isolated from the surrounding Express process.
 const context={window:{}};
 for (const filename of ['board.js','engine.js']) {
@@ -117,9 +119,9 @@ async function openStore(){
     let DatabaseSync;
     try{({DatabaseSync}=await import('node:sqlite'));}
     catch(error){if(type==='sqlite'||error.code!=='ERR_UNKNOWN_BUILTIN_MODULE')throw error;}
-    if(DatabaseSync)return sqliteStore(DatabaseSync,await privatePath(configured||path.join(root,'cluedo.sqlite')));
+    if(DatabaseSync)return sqliteStore(DatabaseSync,await privatePath(configured||path.join(privateRoot,'cluedo.sqlite')));
   }
-  const file=configured||path.join(root,'data','rooms.json');
+  const file=configured||path.join(privateRoot,'data','rooms.json');
   // Never reuse a SQLite file as JSON, even on a downgrade to Node 18 or 20.
   return jsonStore(await privatePath(/\.(sqlite3?|db)$/i.test(file)?file+'.json':file));
 }

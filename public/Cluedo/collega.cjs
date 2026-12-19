@@ -1,7 +1,7 @@
 "use strict";
 const {createHash} = require("node:crypto");
 
-// Mount before express.json(), outside the site's public files.
+// Mount before express.json() and express.static() to keep Cluedo behind sign-in.
 module.exports = function collegaCluedo(app, richiediAuth, cookieParser, sonoBloccatiTraLoro, registraLogChat, caricaUtenteRealtimeLeggero) {
   const sessions = new Map();
   const parseCookies = cookieParser();
