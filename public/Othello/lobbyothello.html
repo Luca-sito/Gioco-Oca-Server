@@ -275,33 +275,7 @@ body.tema-scuro .btn-modalita-partita.attiva{
     word-break:break-word;
     overflow-wrap:anywhere;
 }
-#messaggio{
-    width:75%;
-    display:inline-block;
-}
-#messaggio+button{
-    width:23%;
-    display:inline-block;
-}
-#pannelloEmoji{
-    display:none;
-    position:absolute;
-    bottom:55px;
-    left:0;
-    width:100%;
-    padding:10px;
-    background:white;
-    border:1px solid #ccc;
-    border-radius:10px;
-    box-shadow:0 4px 12px rgba(0,0,0,.2);
-    z-index:100;
-    font-size:22px;
-}
-#pannelloEmoji span{
-    cursor:pointer;
-    display:inline-block;
-    padding:3px;
-}
+
 #top{
     padding:10px;
 }
@@ -1089,9 +1063,7 @@ body.tema-scuro .btn-modalita-partita.attiva{
     }
     .centro h2:nth-of-type(2),
     #chat,
-    #messaggio,
-    #messaggio+button,
-    #pannelloEmoji{
+    #scriviChat{
         display:none;
     }
     #menuMobile{
@@ -1323,60 +1295,6 @@ body.tema-scuro .btn-modalita-partita.attiva{
         background:#f5f5f5;
         -webkit-overflow-scrolling:touch;
     }
-    .chat-mobile-messaggi .messaggio{
-        background:white;
-        border:1px solid #e1e1e1;
-        border-radius:10px;
-        padding:9px 11px;
-        margin-bottom:7px;
-        box-shadow:0 1px 3px rgba(0,0,0,.06);
-        word-break:break-word;
-        overflow-wrap:anywhere;
-    }
-    .chat-mobile-input{
-        flex-shrink:0;
-        display:flex;
-        align-items:center;
-        gap:7px;
-        padding:9px;
-        background:white;
-        border-top:1px solid #ddd;
-        box-shadow:0 -2px 8px rgba(0,0,0,.08);
-    }
-    .chat-mobile-input input{
-        flex:1;
-        width:auto;
-        height:44px;
-        margin:0;
-        padding:10px;
-        background:#fff;
-        color:#222;
-        border:1px solid #ccc;
-        border-radius:4px;
-        font-size:15px;
-        outline:none;
-    }
-    .chat-mobile-input input:focus{
-        border-color:#999;
-    }
-    .chat-mobile-invia{
-        flex-shrink:0;
-        width:90px !important;
-        height:44px !important;
-        margin:0 !important;
-        padding:0 14px !important;
-        background:#333 !important;
-        color:#fff !important;
-        border:1px solid #444 !important;
-        border-radius:4px !important;
-        font-size:14px !important;
-        font-weight:bold !important;
-        box-shadow:none !important;
-    }
-    .chat-mobile-invia:hover{
-        background:#222 !important;
-        opacity:1 !important;
-    }
     .chiudi-mobile{
         position:absolute;
         right:8px;
@@ -1474,17 +1392,6 @@ body.tema-scuro .btn-modalita-partita.attiva{
     .chat-mobile-messaggi{
         padding:10px 8px 15px;
     }
-    .chat-mobile-input{
-        padding:8px;
-    }
-    .chat-mobile-input input{
-        height:43px;
-        font-size:15px;
-    }
-    .chat-mobile-invia{
-        width:65px !important;
-        height:43px !important;
-    }
     #contenitoreNotifiche{
         left:16px;
         right:16px;
@@ -1530,12 +1437,6 @@ body.tema-scuro .btn-modalita-partita.attiva{
         font-size:14px;
         padding:7px;
     }
-    .chat-mobile-input input{
-        font-size:14px;
-    }
-    .chat-mobile-invia{
-        width:60px !important;
-    }
 }
 body.tema-scuro{
     background:#111;
@@ -1572,32 +1473,13 @@ body.tema-scuro .chat-mobile-schermata{
 body.tema-scuro .chat-mobile-messaggi{
     background:#222;
 }
-body.tema-scuro .chat-mobile-messaggi .messaggio{
-    background:#333;
-    border-color:#444;
-    color:white;
-}
-body.tema-scuro .chat-mobile-input{
-    background:#222;
-    border-color:#444;
-}
-body.tema-scuro .chat-mobile-input input{
-    background:#333;
-    color:white;
-    border-color:#555;
-}
 body.tema-scuro #contenutoMobile[data-vista="opzioni"]{
     background:#222;
 }
 body.tema-scuro .giocatore-online{
     border-color:#444;
 }
-@media (max-width:600px){
-    button[onclick="apriEmoji()"],
-    button[onclick="mostraEmojiMobile()"]{
-        display:none !important;
-    }
-}
+
 
 .player-card-azione.segnala{
     background:rgba(255,170,0,.10) !important;
@@ -1714,6 +1596,8 @@ body.tema-scuro .giocatore-online{
 <link rel="stylesheet" href="../menu-lobby.css?v=1">
 <script defer src="../menu-lobby.js?v=2"></script>
 <script defer src="/natale/inverno.js?v=1"></script>
+<link rel="stylesheet" href="../chat-lobby.css?v=2">
+<script src="../chat-lobby.js?v=2"></script>
 </head>
 <body>
 <div id="contenitoreNotifiche" aria-live="polite"></div>
@@ -1802,50 +1686,9 @@ body.tema-scuro .giocatore-online{
   <div class="centro">
     <h2>OTHELLO</h2>
     <div id="partite"><p>Nessuna partita disponibile</p></div>
-    <h2>Chat</h2>
-    <div id="chat"></div>
-    <div style="position:relative;">
-<div id="pannelloEmoji" style="
-  display:none;
-  position:absolute;
-  bottom:55px;
-  left:0;
-  width:100%;
-  padding:10px;
-  background:white;
-  border:1px solid #ccc;
-  border-radius:10px;
-  box-shadow:0 4px 12px rgba(0,0,0,0.2);
-  z-index:100;
-  font-size:22px;
-">
-<span>😀</span>
-<span>😃</span>
-<span>😄</span>
-<span>😁</span>
-<span>😂</span>
-<span>😊</span>
-<span>😉</span>
-<span>😎</span>
-<span>😍</span>
-<span>😢</span>
-<span>😡</span>
-<span>😱</span>
-<span>👍</span>
-<span>👎</span>
-<span>❤️</span>
-<span>🔥</span>
-<span>🎲</span>
-<span>🏆</span>
-<span>🎉</span>
-<span>👋</span>
-</div>
-  <div style="display:flex; gap:5px;">
-    <button onclick="apriEmoji()" style="width:45px;">😊</button>
-    <input id="messaggio" maxlength="300" placeholder="Scrivi un messaggio">
-    <button onclick="inviaChat()">Invia</button>
-  </div>
-</div>
+    <h2 class="gs-chat-titolo">Chat</h2>
+    <div id="chat" class="gs-chat-lista" role="log" aria-label="Messaggi della lobby"></div>
+    <form id="scriviChat"><input id="messaggio"></form>
   </div>
   <div class="destra">
     <h2>🏆 Top giocatori</h2>
@@ -2574,112 +2417,25 @@ function apriOnlineMobile(){
   apriMobile();
 }
 function apriChatMobile(){
-const popup = document.getElementById("popupMobile");
-popup.classList.remove("crea-schermo-intero");
-document.getElementById("contenutoMobile").dataset.vista = "chat";
-nuoviMessaggiMobile = 0;
-aggiornaBadgeChatMobile();
-document.getElementById("contenutoMobile").innerHTML=`
-<div class="chat-mobile-schermata" style="
-height:100%;
-display:flex;
-flex-direction:column;
-">
-<h2 class="chat-mobile-titolo" style="
-margin-bottom:10px;
-">
-CHAT
-</h2>
-<div id="chatMobile" class="chat-mobile-messaggi" style="flex:1; overflow-y:auto;">
-${document.getElementById("chat").innerHTML}
-</div>
-<div id="emojiMobile" style="
-display:none;
-background:white;
-border:1px solid #ddd;
-border-radius:10px;
-padding:10px;
-font-size:25px;
-line-height:35px;
-margin-bottom:8px;
-">
-<span onclick="aggiungiEmojiMobile('😀')">😀</span>
-<span onclick="aggiungiEmojiMobile('😂')">😂</span>
-<span onclick="aggiungiEmojiMobile('😊')">😊</span>
-<span onclick="aggiungiEmojiMobile('😉')">😉</span>
-<span onclick="aggiungiEmojiMobile('😎')">😎</span>
-<span onclick="aggiungiEmojiMobile('😍')">😍</span>
-<span onclick="aggiungiEmojiMobile('😢')">😢</span>
-<span onclick="aggiungiEmojiMobile('😡')">😡</span>
-<span onclick="aggiungiEmojiMobile('👍')">👍</span>
-<span onclick="aggiungiEmojiMobile('❤️')">❤️</span>
-<span onclick="aggiungiEmojiMobile('🔥')">🔥</span>
-<span onclick="aggiungiEmojiMobile('🎲')">🎲</span>
-<span onclick="aggiungiEmojiMobile('🏆')">🏆</span>
-<span onclick="aggiungiEmojiMobile('🎉')">🎉</span>
-</div>
-<div class="chat-mobile-input" style="
-display:flex;
-gap:6px;
-">
-<button onclick="mostraEmojiMobile()"
-style="
-width:45px;
-margin:0;
-padding:0;
-">
-😊
-</button>
-<input id="messaggioMobile"
-maxlength="300"
-placeholder="Scrivi un messaggio..."
-style="
-flex:1;
-margin:0;
-width:auto;
-">
-<button class="chat-mobile-invia" onclick="inviaChatMobile()"
-style="
-width:70px;
-margin:0;
-padding:0;
-">
-Invia
-</button>
-</div>
-</div>
-`;
-const inputMobile = document.getElementById("messaggioMobile");
-inputMobile.addEventListener("keydown", (e) => {
-  if (e.key === "Enter") { e.preventDefault(); inviaChatMobile(); }
-});
-apriMobile();
-const chatMobileBox = document.getElementById("chatMobile");
-chatMobileBox.scrollTop = chatMobileBox.scrollHeight;
+  const popup = document.getElementById("popupMobile");
+  popup.classList.remove("crea-schermo-intero");
+  const contenuto = document.getElementById("contenutoMobile");
+  contenuto.dataset.vista = "chat";
+  nuoviMessaggiMobile = 0;
+  aggiornaBadgeChatMobile();
+  contenuto.innerHTML = `
+    <div class="chat-mobile-schermata">
+      <h2 class="chat-mobile-titolo gs-chat-titolo">Chat</h2>
+      <div id="chatMobile" class="chat-mobile-messaggi gs-chat-lista" role="log" aria-label="Messaggi della lobby"></div>
+      <form id="scriviChatMobile"><input id="messaggioMobile"></form>
+    </div>`;
+  const lista = document.getElementById("chatMobile");
+  lista.innerHTML = document.getElementById("chat").innerHTML;
+  ChatLobby.collega(document.getElementById("scriviChatMobile"), inviaChatMobile, mostraNotifica);
+  apriMobile();
+  lista.scrollTop = lista.scrollHeight;
 }
-function inviaChatMobile(){
-const input = document.getElementById("messaggioMobile");
-if(!input) return;
-const testo = input.value.trim();
-if(!testo) return;
-  if (testo.length > 300) { mostraNotifica("Massimo 300 caratteri."); return; }
-  if (!inviaMessaggioSocket({
-   tipo:"chat",
-   testo:testo
-  })) return;
-  input.value="";
-}
-function mostraEmojiMobile() {
-  const pannello = document.getElementById("emojiMobile");
-  if (!pannello) return;
-  pannello.style.display = (pannello.style.display === "block") ? "none" : "block";
-}
-function aggiungiEmojiMobile(emoji) {
-  const input = document.getElementById("messaggioMobile");
-  if (!input) return;
-  input.value += emoji;
-  input.focus();
-}
+function inviaChatMobile(testo) { return inviaChat(testo); }
 function apriOpzioniMobile(){
 const popup = document.getElementById("popupMobile");
 popup.classList.remove("crea-schermo-intero");
@@ -2731,6 +2487,7 @@ document.body.classList.toggle("tema-scuro", tema === "scuro");
 localStorage.setItem("tema",tema);
 }
 function chiudiMobile(){
+ChatLobby.chiudiEmoji();
 const popup = document.getElementById("popupMobile");
 popup.classList.remove("aperto", "crea-schermo-intero");
 document.getElementById("contenutoMobile").dataset.vista = "";
@@ -2959,37 +2716,10 @@ async function entraPartita(id, mediaAttiva) {
   if (!(await richiediConsensoMediaSeNecessario(richiedeMedia))) return;
   inviaMessaggioSocket({ tipo: "entraPartita", id: id, mediaConsenso: richiedeMedia });
 }
-function inviaChat() {
-  let testo = document.getElementById("messaggio").value.trim();
-  if (testo === "") return;
-  if (testo.length > 300) {
-    mostraNotifica("Massimo 300 caratteri.");
-    return;
-  }
-  if (!inviaMessaggioSocket({ tipo: "chat", testo: testo })) return;
-  document.getElementById("messaggio").value = "";
+function inviaChat(testo) {
+  return inviaMessaggioSocket({tipo: "chat", testo});
 }
-document.getElementById("messaggio").addEventListener("keydown", function(e) {
-  if (e.key === "Enter") {
-    e.preventDefault();
-    inviaChat();
-  }
-});
-function apriEmoji() {
-  const pannello = document.getElementById("pannelloEmoji");
-  if (pannello.style.display === "none") {
-    pannello.style.display = "block";
-  } else {
-    pannello.style.display = "none";
-  }
-}
-document.getElementById("pannelloEmoji").addEventListener("click", function(e) {
-  if (e.target.tagName === "SPAN") {
-    const input = document.getElementById("messaggio");
-    input.value += e.target.innerText;
-    input.focus();
-  }
-});
+ChatLobby.collega(document.getElementById("scriviChat"), inviaChat, mostraNotifica);
 let nuoviMessaggiMobile = 0;
 function pulisciTestoChat(testo) {
   return pulisciTestoHtml(testo);
@@ -3029,13 +2759,8 @@ function aggiungiMessaggio(uid, nome, testo) {
       >${nomePulito}</span>`
     : `<b style="color:${coloreNickname};">${nomePulito}</b>`;
 
-  const rigaHtml = `
-    <div class="messaggio">
-      ${nomeHtml}: ${pulisciTestoChat(testo)}
-    </div>`;
-
-  chat.innerHTML += rigaHtml;
-  chat.scrollTop = chat.scrollHeight;
+  const rigaHtml = ChatLobby.messaggio(nomeHtml, pulisciTestoChat(testo), sonoIo);
+  ChatLobby.aggiungi(chat, rigaHtml, sonoIo);
 
   const chatMobile = document.getElementById("chatMobile");
   const contenutoMobile = document.getElementById("contenutoMobile");
@@ -3046,8 +2771,7 @@ function aggiungiMessaggio(uid, nome, testo) {
     contenutoMobile.dataset.vista === "chat";
 
   if (chatMobile && vistaChatAttiva) {
-    chatMobile.innerHTML += rigaHtml;
-    chatMobile.scrollTop = chatMobile.scrollHeight;
+    ChatLobby.aggiungi(chatMobile, rigaHtml, sonoIo);
   } else if (uid !== mioUid) {
     nuoviMessaggiMobile++;
     aggiornaBadgeChatMobile();

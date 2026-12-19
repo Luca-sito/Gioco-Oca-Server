@@ -19,15 +19,7 @@
 .gs-online .gs-chat {flex:1;min-height:0;height:auto;font:16px/normal Arial,sans-serif}
 .gs-online .gs-chat #messages {margin-left:10px;border-top:1px solid #ddd;padding:10px;min-height:0}
 #lobby .gs-chat #messages p {padding:5px;border-bottom:1px dashed #ddd;margin:0;overflow-wrap:anywhere}
-.gs-chat #gs-send {position:relative;display:flex;gap:5px;padding:0 0 9px}
-.gs-chat #gs-send input,.gs-chat #gs-send>button {margin:0;border-radius:5px;height:40px}
-.gs-chat #gs-send>button:first-child {width:45px;font-size:16px;padding:0}
-.gs-chat #gs-send>button:last-child {width:22%}
-.gs-chat .emoji-list {position:absolute;bottom:55px;left:0;width:100%;padding:10px;background:white;border:1px solid #ccc;border-radius:10px;box-shadow:0 4px 12px #0003;z-index:5}
-.gs-chat .emoji-list button {padding:3px;min-height:34px;background:transparent;border:0;font:22px/1.1 Arial}
-.gs-chat .emoji-list button:hover {background:#ffdf80}
-.gs-chat .emoji-list[hidden],.gs-online .chiudi-vista {display:none}
-#lobby.gs-dark .emoji-list {background:#222;border-color:#555}
+.gs-online .chiudi-vista {display:none}
 #lobby .gs-people .character {display:block;border-radius:6px;padding:1px}
 .gs-people .coppia,.gs-all .coppia {display:flex;align-items:center;flex-direction:column;justify-content:center;gap:4px;width:100%}
 .gs-people .coppia img.face {width:100%;aspect-ratio:0.66;object-fit:contain}
@@ -66,8 +58,6 @@
   #lobby .gs-online .gs-settings {padding:16px 20px max(22px,env(safe-area-inset-bottom))}
   #lobby .gs-online .gs-settings .gs-people>div {max-width:395px}
   #lobby .gs-online .gs-chat #messages {margin:0;padding:10px}
-  #lobby .gs-online .gs-chat #gs-send {padding:8px 8px max(10px,env(safe-area-inset-bottom))}
-  #lobby .gs-online .gs-chat #gs-send input {font-size:16px}
   #lobby .gs-online .chiudi-vista {display:grid;place-items:center;position:absolute;right:9px;top:50%;transform:translateY(-50%);background:transparent;color:#fff;border:0;font-size:20px;line-height:1;height:38px;min-height:38px;width:38px;padding:0}
   .gs-online~#menuMobile {padding:5px 5px calc(5px + env(safe-area-inset-bottom));height:calc(75px + env(safe-area-inset-bottom));background:black}
   .gs-online~#menuMobile button {font-size:9px;border:2px solid #000}

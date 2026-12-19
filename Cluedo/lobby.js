@@ -32,7 +32,7 @@
   const preferences={num:3,seconds:0,visibility:'public',call:0};
   let roster=ids.slice(), guests=ids.map(()=>"");
   function warn(text){const e=$('.gs-alert');if(!e)return;e.textContent=text;clearTimeout(errorTimer);errorTimer=setTimeout(()=>e.textContent='',4600);}
-  function stop(){clearInterval(refresh);clearInterval(heartbeat);activity=null;delete root.dataset.vista;Presenze.stop();}
+  function stop(){ChatLobby.chiudiEmoji();clearInterval(refresh);clearInterval(heartbeat);activity=null;delete root.dataset.vista;Presenze.stop();}
   function cover(){
     return '<div class="gs-hero">'+pic('board.jpg','estate')+'<div>'+pic('logo.png','wordmark','Cluedo')+'<span>Il mistero di Casa Tudor</span></div><div class="mini-fan">'+['mustard','peacock','scarlett'].map(id=>card(id)).join('')+'</div></div>';
   }
@@ -82,7 +82,8 @@
   }
   function chatPanel(privateRoom=false){
     return '<section class="gs-chat">'+heading(privateRoom?'Chat del tavolo':'Chat')+
-      '<div id="messages" role="log" aria-live="polite"></div><form id="gs-send"><button type="button" data-do="emoji" aria-label="Aggiungi una faccina" aria-expanded="false">😊</button><div class="emoji-list" hidden>'+['😀','😃','😄','😁','😂','😊','😉','😎','😍','😢','😡','😱','👍','👎','❤️','🔥','🎲','🏆','🎉','👋'].map(x=>'<button type="button" data-face="'+x+'">'+x+'</button>').join('')+'</div><input id="chatInput" autocomplete="off" aria-label="Messaggio" maxlength="300" placeholder="Scrivi un messaggio"><button>Invia</button></form></section>';
+      '<div class="gs-chat-lista" id="messages" role="log" aria-label="Messaggi"></div>'+
+      '<form id="gs-send"><input id="chatInput"></form></section>';
   }
   async function social(message){
     const key=activity;
@@ -100,24 +101,15 @@
     }
   }
   function renderMessages(box,items){
-    const html=items.map(m=>'<p>'+Presenze.name(m.name)+': '+esc(m.text)+'</p>').join('');
+    const html=items.map(m=>ChatLobby.messaggio(
+      Presenze.name(m.name), esc(m.text), m.name===(profile||guest), m.at
+    )).join("");
     if(box.dataset.last===html)return;
     const bottom=!box.dataset.last||box.scrollHeight-box.scrollTop-box.clientHeight<45;
     box.dataset.last=html;box.innerHTML=html;if(bottom)box.scrollTop=box.scrollHeight;
   }
   function bindChat(scope,send,err){
-    const form=scope.querySelector('#gs-send'),input=scope.querySelector('#chatInput');
-    const trigger=form.querySelector('button'),picker=form.querySelector('.emoji-list');
-    const toggle=show=>{picker.hidden=!show;trigger.setAttribute('aria-expanded',String(show));};
-    trigger.onclick=()=>toggle(picker.hidden);
-    picker.onclick=e=>{
-      const face=e.target.closest('button')?.dataset.face;
-      if(!face)return;
-      if(input.value.length+face.length<=300)input.setRangeText(face,input.selectionStart,input.selectionEnd,"end");
-      toggle(false);input.focus();
-    };
-    input.onfocus=()=>toggle(false);
-    form.onsubmit=async e=>{e.preventDefault();const msg=input.value.trim();if(!msg||form.dataset.busy)return;form.dataset.busy='1';try{await send(msg);input.value='';input.focus();}catch(ex){err(ex.message);}finally{delete form.dataset.busy;}};
+    ChatLobby.collega(scope.querySelector("#gs-send"),send,err);
   }
   function pollChat(){
     activity={};bindChat(root,social,warn);
@@ -157,6 +149,7 @@
     if(tag){tag.hidden=!n;tag.textContent=n;}
   }
   function mobilePage(view){
+    ChatLobby.chiudiEmoji();
     if(local || !mobile())return;
     if(view)root.dataset.vista=view;else delete root.dataset.vista;
     gear(false);
@@ -186,14 +179,9 @@
     setTheme(dark);
   }
   function jump(sel,view){if(!local&&mobile()){mobilePage(view);return;}$(sel)?.scrollIntoView({block:'start'});}
-  function closeEmoji(){
-    const pop=$('.emoji-list');
-    if(pop){pop.hidden=true;$('[data-do=emoji]').setAttribute('aria-expanded','false');}
-  }
   document.addEventListener('keydown',e=>{
     if(e.key!=='Escape' || root.hidden || document.querySelector('dialog[open]'))return;
-    if($('.emoji-list:not([hidden])'))closeEmoji();
-    else if($('.gs-gear:not([hidden])'))gear(false);
+    if($('.gs-gear:not([hidden])'))gear(false);
     else mobilePage();
   });
   function lobby(h){
@@ -265,7 +253,6 @@
     if(el.id.startsWith('pawn')){const i=+el.id.slice(4),j=roster.indexOf(el.value);[roster[i],roster[j]]=[roster[j],roster[i]];seats();}
   };
   root.onclick=async e=>{
-    if(!e.target.closest('#gs-send'))closeEmoji();
     if(!e.target.closest('[data-do=gear],[data-do=theme]'))gear(false);
     const b=e.target.closest('button');if(!b||b.disabled)return;
     const d=b.dataset;
