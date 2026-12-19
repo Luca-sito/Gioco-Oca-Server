@@ -82,7 +82,7 @@ function standings(rows){
       if(data.game.winner===seat.id)stats.wins++;
     }
   }
-  return [...players.values()].sort((a,b)=>b.wins-a.wins||b.played-a.played||a.name.localeCompare(b.name,"it")).slice(0,2);
+  return [...players.values()].sort((a,b)=>b.wins-a.wins||b.played-a.played||a.name.localeCompare(b.name,"it")).slice(0,3);
 }
 
 // The site's block lookup has its own invalidated cache. Only coalesce concurrent

@@ -58,8 +58,9 @@
   }
   function ranks(wins){
     const map=new Map();for(const n of wins)map.set(n,(map.get(n)||0)+1);
-    $('#ranking').innerHTML=[...map].sort((a,b)=>b[1]-a[1]).slice(0,12).map(([name,n],i)=>'<div class="leader"><b>'+(i+1)+'</b><strong>'+esc(name)+'</strong><span>'+n+(n===1?' vittoria':' vittorie')+'</span></div>').join('')||
-      '<div class="gs-empty">'+icon('cup')+'<b>Classifica di Cluedo</b><span>Qui appariranno i vincitori delle partite in modalità Classifica.</span></div>';
+    const giocatori=[...map].sort((a,b)=>b[1]-a[1]).slice(0,12)
+      .map(([nickname,vinte])=>({nickname,vinte}));
+    TopGiocatori.mostra($('#ranking'),giocatori,{profili:false,stato:"Qui appariranno i vincitori delle partite in modalità Classifica."});
   }
   function guide(){
     return heading("Come si gioca","book")+'<div class="gs-guide">'+['Obiettivo del gioco','Preparazione','Lancio e movimento','Passaggi segreti','Ipotesi','Convocazioni','Risposte private','Accusa finale','Accusa errata'].map((s,i)=>'<button data-rule="'+i+'"><span>'+String(i+1).padStart(2,'0')+'</span>'+s+icon("arrow")+'</button>').join("")+'</div>';
@@ -131,7 +132,12 @@
       const html=mine+data.rooms.map(r=>tableCard(r,false)).join('')||'<p>Nessuna partita disponibile</p>';
       if(box.dataset.last!==html){box.innerHTML=html;box.dataset.last=html;}
       Presenze.top(data);
-    }catch(error){if(box.isConnected)box.textContent=error.message;}
+    }catch(error){
+      if(!box.isConnected)return;
+      box.textContent=error.message;
+      const ranking=$('#ranking');
+      if(ranking && !ranking.lastPresenze)TopGiocatori.mostra(ranking,[],{stato:"Classifica non disponibile."});
+    }
   }
   function setTheme(dark){
     root.classList.toggle("gs-dark",dark);
@@ -189,7 +195,7 @@
     const onlinePanel=(invite()?'<div class="invited">Hai ricevuto un invito.'+btn('Entra su invito','invite','gs-create')+'</div>':'')+'<div id="partite"><div id="tables">Caricamento…</div></div>'+chatPanel();
     root.innerHTML='<div class="gs-layout '+(local?'gs-local':'gs-online')+'"><section class="gs-col gs-options">'+options()+'</section>'+
       '<section class="gs-col gs-main">'+heading('CLUEDO')+(local?cover()+localCenter():onlinePanel)+'</section>'+
-      '<section class="gs-col gs-extra">'+(local?heading('Top giocatori','cup')+'<div id="ranking"></div>'+guide():Presenze.colonna())+'</section></div><p role="alert" class="gs-alert"></p>';
+      '<section class="gs-col gs-extra">'+(local?'<h2 class="gs-top-titolo">Top giocatori</h2><div id="ranking" class="gs-top"></div>'+guide():Presenze.colonna())+'</section></div><p role="alert" class="gs-alert"></p>';
     delete root.dataset.vista;
     nav();
     if(local){seats();ranks(LocalTable.winners());}

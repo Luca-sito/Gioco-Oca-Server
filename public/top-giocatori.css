@@ -1,0 +1,253 @@
+/* Classifica della lobby e dettaglio aperto dalla vista Online. */
+:is(.gs-top, .gs-top-dialog, #contenutoMobile[data-vista="online"]) {
+  --top-carta:#fff;
+  --top-inchiostro:#14243d;
+  --top-nota:#546581;
+  --top-linea:#e1e7f0;
+  --top-link:#1c51ca;
+  --top-evidenza:#edf4ff;
+  --top-base:#f5f8fd;
+  --top-freccia:#8494ac;
+}
+:is(.tema-scuro,.gs-dark) :is(.gs-top,.gs-top-dialog,#contenutoMobile[data-vista="online"]), .gs-top-dialog.gs-dark {
+  --top-carta:#182337;
+  --top-inchiostro:#f6f9ff;
+  --top-nota:#becde4;
+  --top-linea:#34435b;
+  --top-link:#acc9ff;
+  --top-evidenza:#273c5c;
+  --top-base:#1e2d46;
+  --top-freccia:#a4b7d3;
+}
+.destra > h2.gs-top-titolo, #lobby .gs-extra > h2.gs-top-titolo, dialog.gs-top-dialog h2.gs-top-titolo {
+  box-sizing:border-box;
+  position:relative;
+  margin:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex:none;
+  height:45px;
+  min-height:45px;
+  padding:0 12px;
+  gap:9px;
+  color:#fff;
+  background:#141f33;
+  font:700 17px/1.2 system-ui,sans-serif;
+}
+.gs-top-titolo > svg, #lobby .gs-extra .gs-top-titolo > svg {
+  width:23px;
+  height:23px;
+  color:#ffcd56;
+  flex:none;
+}
+.destra #top.gs-top, #lobby .gs-extra #ranking.gs-top, .gs-top-risultati {
+  container-type:inline-size;
+  background:var(--top-carta);
+  color:var(--top-inchiostro);
+  padding:0;
+  border:0;
+  margin:0;
+  flex:0 1 auto;
+  min-height:0;
+  max-height:47vh;
+  height:auto;
+  overflow:auto;
+  scrollbar-width:thin;
+  scrollbar-color:var(--top-freccia) transparent;
+}
+.gs-top *, .gs-top-dialog *, #lobby .gs-top * {
+  box-sizing:border-box;
+  font-family:system-ui,sans-serif;
+}
+.gs-top-lista, .gs-top-lista > li {
+  list-style:none;
+  margin:0;
+  padding:0;
+}
+.gs-top-lista > li + li {border-top:1px solid var(--top-linea)}
+.gs-top-lista .gs-top-riga, #lobby .gs-top-lista .gs-top-riga {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  width:100%;
+  min-height:67px;
+  padding:9px 12px;
+  text-decoration:none;
+  text-align:left;
+  color:var(--top-inchiostro);
+  background:linear-gradient(100deg,var(--bagliore,transparent),transparent 46%);
+  font-variant-numeric:tabular-nums;
+}
+.gs-top-riga[data-posto="1"] {
+  --metallo:#ffc138;--smalto:#ffdc6b;--bordo:#d78508;--incisione:#7d4100;
+  --nastro:#2860da;--bagliore:#ffbd221c;
+}
+.gs-top-riga[data-posto="2"] {
+  --metallo:#b3c5db;--smalto:#dde6f1;--bordo:#8499b5;--incisione:#334b6b;
+  --nastro:#52688f;--bagliore:#94aecb1f;
+}
+.gs-top-riga[data-posto="3"] {
+  --metallo:#e58b50;--smalto:#ffbd89;--bordo:#bd5e2a;--incisione:#77310e;
+  --nastro:#a44d35;--bagliore:#ec87491a;
+}
+.gs-top-medaglia, .gs-top-numero {width:42px;flex:none;text-align:center}
+.gs-top-medaglia svg, #lobby .gs-top-medaglia svg {display:block;width:100%;height:auto}
+.gs-top-medaglia text {font-size:21px;font-weight:850}
+.gs-top-numero {font-size:16px;font-weight:700;color:var(--top-nota)}
+.gs-top-dati {display:grid;flex:1;min-width:0;gap:4px}
+.gs-top-nome {
+  color:inherit;
+  font-size:16px;
+  line-height:1.28;
+  font-weight:700;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.gs-top-partite {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  column-gap:6px;
+  color:var(--top-nota);
+  font-size:12.5px;
+  font-weight:500;
+  line-height:1.35;
+}
+.gs-top-partite > span {display:inline-flex;align-items:center;gap:5px}
+.gs-top-partite > span + span::before {content:"";width:3px;height:3px;border-radius:50%;background:var(--top-freccia)}
+.gs-top-partite svg, #lobby .gs-top-partite svg {width:15px;height:15px}
+.gs-top-punti {
+  display:grid;
+  min-width:46px;
+  gap:2px;
+  text-align:right;
+  font-size:12px;
+  line-height:1.25;
+  font-weight:550;
+  color:var(--top-nota);
+}
+.gs-top-punti strong {font-size:20px;line-height:1.12;letter-spacing:-.4px;color:var(--top-link);font-weight:750}
+.gs-top-riga > svg, #lobby .gs-top-riga > svg {width:16px;height:16px;color:var(--top-freccia);flex:none}
+.gs-top-lista a.gs-top-riga:is(:hover,:focus-visible), #lobby .gs-top-lista a.gs-top-riga:is(:hover,:focus-visible) {
+  background:var(--top-evidenza);
+  color:var(--top-link);
+}
+.gs-top-lista a:focus-visible, .gs-top button:focus-visible, .gs-top-dialog button:focus-visible {
+  outline:2px solid #679aff;
+  outline-offset:-3px;
+}
+.gs-top button.gs-top-apri, #lobby .gs-top button.gs-top-apri,
+#contenutoMobile button.gs-top-apri, button.gs-top-riprova {
+  margin:0;
+  padding:8px 12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  width:100%;
+  min-height:39px;
+  border:0;
+  border-radius:0;
+  border-top:1px solid var(--top-linea);
+  background:var(--top-base);
+  color:var(--top-link);
+  box-shadow:none;
+  font:650 13px/1.2 system-ui,sans-serif;
+  cursor:pointer;
+}
+.gs-top-apri svg, #lobby .gs-top-apri svg {width:16px;height:16px;flex:none}
+.gs-top button.gs-top-apri:hover, #lobby .gs-top button.gs-top-apri:hover, button.gs-top-riprova:hover {background:var(--top-evidenza)}
+#contenutoMobile button.gs-top-apri {
+  justify-content:flex-start;
+  border:1px solid var(--top-linea);
+  border-radius:12px;
+  min-height:48px;
+  font-size:15px;
+  gap:10px;
+  margin-bottom:12px;
+}
+#contenutoMobile button.gs-top-apri svg:first-child {width:22px;height:22px}
+#contenutoMobile button.gs-top-apri svg:last-child {margin-left:auto}
+.gs-top-stato, .gs-top-dialog p {
+  margin:0;
+  padding:25px 12px;
+  text-align:center;
+  font:500 14px/1.4 system-ui,sans-serif;
+  color:var(--top-nota);
+}
+.gs-top-stato > svg, #lobby .gs-top-stato > svg {display:block;margin:0 auto 8px;width:28px;height:28px;color:var(--top-freccia)}
+.gs-top-stato button.gs-top-riprova {border:0;border-radius:9px;width:auto;margin:10px auto 0}
+dialog.gs-top-dialog {
+  box-sizing:border-box;
+  position:fixed;
+  inset:0;
+  margin:auto;
+  padding:0;
+  width:min(440px,calc(100% - 24px));
+  min-width:0;
+  max-width:none;
+  max-height:88vh;
+  max-height:min(720px,88dvh);
+  height:fit-content;
+  border:none;
+  border-radius:18px;
+  box-shadow:0 20px 70px #08163238;
+  background:var(--top-carta);
+  color:var(--top-inchiostro);
+  overflow:hidden;
+}
+dialog.gs-top-dialog[open] {display:flex;flex-direction:column}
+dialog.gs-top-dialog.con-ricerca {height:min(720px,88dvh)}
+dialog.gs-top-dialog::backdrop {background:#08132685}
+dialog.gs-top-dialog h2.gs-top-titolo {justify-content:flex-start;padding:0 8px 0 18px;height:56px}
+.gs-top-dialog .gs-top-titolo button {
+  margin:0 0 0 auto;
+  border:0;
+  display:grid;
+  place-items:center;
+  width:40px;
+  height:40px;
+  padding:0;
+  border-radius:50%;
+  color:#fff;
+  background:transparent;
+  box-shadow:none;
+  cursor:pointer;
+}
+.gs-top-dialog .gs-top-titolo button:hover {background:#ffffff1a}
+.gs-top-dialog .gs-top-titolo button svg {width:23px;height:23px}
+.gs-top-dialog .gs-top-risultati {max-height:none;overscroll-behavior:contain}
+.gs-top-dialog .gs-top-riga {min-height:62px;padding:10px 16px}
+.gs-top-dialog .gs-top-nome {white-space:normal;overflow-wrap:anywhere}
+.gs-top-ricerca:not([hidden]) {display:flex;align-items:center;gap:8px;padding:8px 17px;border-bottom:1px solid var(--top-linea);background:var(--top-base)}
+.gs-top-ricerca svg {flex:none;width:19px;height:19px;color:var(--top-nota)}
+.gs-top-ricerca input[type="search"] {
+  flex:1;
+  min-width:0;
+  padding:7px 0;
+  font-size:16px;
+  border:0;
+  color:var(--top-inchiostro);
+  background:transparent;
+  box-shadow:none;
+  outline:none;
+}
+.gs-top-ricerca input::placeholder {color:var(--top-nota);opacity:1}
+.gs-top-ricerca:focus-within {box-shadow:inset 0 -2px var(--top-link)}
+@container (max-width:300px) {
+  .gs-top-lista .gs-top-riga, #lobby .gs-top-lista .gs-top-riga {padding:8px;gap:7px}
+  .gs-top-medaglia,.gs-top-numero {width:35px}
+  .gs-top-punti strong {font-size:18px}
+  .gs-top-nome {font-size:15px}
+  .gs-top-partite {font-size:12px}
+}
+@container (max-width:260px) {
+  .gs-top-riga > svg,#lobby .gs-top-riga > svg {display:none}
+  .gs-top-partite {flex-direction:column;align-items:flex-start}
+  .gs-top-partite > span + span::before {display:none}
+}
+@media (max-height:550px) {
+  .gs-top-lista .gs-top-riga,#lobby .gs-top-lista .gs-top-riga {min-height:55px;padding-block:6px}
+}
