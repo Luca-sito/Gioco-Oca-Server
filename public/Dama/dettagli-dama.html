@@ -1,104 +1,157 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" id="inizioPagina">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dama Italiana - Dettagli del gioco | GIOCHI SOCIETÀ</title>
-<style>
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:#fff;color:#111;font-family:Arial,Helvetica,sans-serif;line-height:1.65}
-.header{background:#111;color:#fff;border-bottom:4px solid #ffd400;padding:28px 20px}
-.header-inner{width:min(1120px,calc(100% - 32px));margin:0 auto}
-.brand{display:inline-block;color:#ffd400;font-size:14px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
-.header h1{margin:0;font-size:clamp(30px,5vw,48px);line-height:1.1;font-weight:900}
-.header p{margin:10px 0 0;color:#ccc;font-size:15px}
-.container{width:min(1120px,calc(100% - 32px));margin:0 auto;padding:45px 0 70px}
-.indice{background:#111;border-radius:16px;padding:24px;margin-bottom:36px;border-left:6px solid #ffd400}
-.indice h2{margin:0 0 14px;color:#ffd400;font-size:18px}
-.indice-griglia{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 24px}
-.indice a{display:block;color:#fff;text-decoration:none;padding:7px 0;font-size:14px;transition:color .2s}
-.indice a:hover{color:#ffd400}
-.sezione{margin-bottom:46px}
-.sezione h2{position:relative;margin:0 0 18px;padding-bottom:10px;font-size:27px;line-height:1.2;font-weight:900;text-transform:uppercase}
-.sezione h2::after{content:"";display:block;width:62px;height:4px;background:#ffd400;margin-top:10px}
-.sezione p{margin:0 0 16px;font-size:16px}
-.introduzione{background:#f6f6f6;border:1px solid #ddd;border-radius:16px;padding:24px;margin-bottom:28px}
-.introduzione p:last-child{margin-bottom:0}
-.due-colonne{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:center}
-.diagramma-box{background:#fff;border:1px solid #ddd;border-radius:16px;padding:18px;text-align:center}
-.diagramma-box svg{width:100%;height:auto;max-width:336px;display:block;margin:0 auto}
-.diagramma-didascalia{margin-top:10px;color:#555;font-size:13px;font-weight:700}
-.diagramma-doppio{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
-.diagramma-doppio svg{width:100%;height:auto;display:block}
-.diagramma-freccia{color:#ffd400;font-size:30px;font-weight:900}
-.regola{display:flex;align-items:flex-start;gap:16px;padding:18px 0;border-bottom:1px solid #e4e4e4}
-.regola:last-child{border-bottom:none}
-.regola-numero{flex:0 0 42px;width:42px;height:42px;border-radius:12px;background:#ffd400;color:#111;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px}
-.regola-testo{flex:1;font-size:16px}
-.box-evidenza{background:#111;color:#fff;border-radius:16px;padding:26px;border-left:6px solid #ffd400}
-.box-evidenza strong{color:#ffd400}
-.caselle-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.casella{background:#fff;border:1px solid #ddd;border-radius:14px;padding:18px;display:flex;gap:14px;align-items:flex-start;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
-.casella:hover{transform:translateY(-2px);border-color:#ffd400;box-shadow:0 8px 24px rgba(0,0,0,.08)}
-.casella-numero{flex:0 0 48px;width:48px;height:48px;background:#111;color:#ffd400;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900}
-.casella-testo{flex:1;font-size:15px}
-.casella-testo strong{display:block;margin-bottom:3px;color:#111}
-.priorita{counter-reset:p;list-style:none;margin:0;padding:0}
-.priorita li{counter-increment:p;position:relative;padding:15px 18px 15px 60px;border:1px solid #ddd;border-radius:12px;margin-bottom:10px;background:#fafafa}
-.priorita li::before{content:counter(p);position:absolute;left:16px;top:13px;width:30px;height:30px;border-radius:9px;background:#111;color:#ffd400;display:flex;align-items:center;justify-content:center;font-weight:900}
-.notazione{display:inline-block;background:#111;color:#ffd400;padding:3px 8px;border-radius:7px;font-weight:800;font-family:Consolas,monospace}
-.footer{background:#111;color:#aaa;text-align:center;padding:28px 20px;border-top:4px solid #ffd400;font-size:13px}
-.footer strong{color:#ffd400}
-.nota-fonti{font-size:13px;color:#666;border-top:1px solid #ddd;padding-top:16px;margin-top:22px}
-@media(max-width:760px){
-.container{padding-top:30px}
-.caselle-grid,.indice-griglia{grid-template-columns:1fr}
-.due-colonne{grid-template-columns:1fr}
-.diagramma-box svg{max-width:290px}
-.regola{gap:12px}
-.regola-numero{flex-basis:38px;width:38px;height:38px;border-radius:10px}
-.sezione h2{font-size:23px}
-.sezione p,.regola-testo{font-size:15px}
-}
-@media(max-width:480px){
-.header{padding:22px 16px}
-.container{width:min(100% - 22px,1120px)}
-.indice,.introduzione,.box-evidenza{padding:18px}
-.casella{padding:14px}
-}
-</style>
-<script defer src="/natale/inverno.js?v=1"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dama italiana – Dettagli del gioco | Giochi Società</title>
+  <meta name="description" content="Cattura tutte le pedine avversarie o bloccale fino a lasciare il tuo avversario senza mosse.">
+  <link rel="stylesheet" href="../dettagli.css?v=1">
+  <script defer src="../dettagli.js?v=1"></script>
 </head>
-<body>
-
-<header class="header">
-  <div class="header-inner">
-    <div class="brand">GIOCHI SOCIETÀ</div>
-    <h1>DAMA ITALIANA</h1>
-    <p>Dettagli, regole, catture, damatura e strategie della specialità italiana.</p>
+<body class="dama">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 3h12v5c0 5-3 8-6 8S6 13 6 8zm0 2H2c0 5 2 7 5 7m11-7h4c0 5-2 7-5 7M12 16v4m-5 1h10"/><path fill="currentColor" stroke="none" d="m12 5 1 2.2 2.4.3-1.8 1.7.5 2.5L12 10.5l-2.1 1.2.5-2.5-1.8-1.7L11 7.2Z"/></symbol>
+  <symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="9" r="7"/><path d="m7 14-2 8 7-4 7 4-2-8M9 9l2 2 4-4"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 11V6a3 3 0 0 0-3-3H5a3 3 0 0 0-3 3v9l4-3h3"/><path d="M21 21l-4-3h-5a3 3 0 0 1-3-3v-4a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v6z"/></symbol>
+  <symbol id="i-die" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-width="3" d="M8 8h.1M16 8h.1m-4 4h.1M8 16h.1m8 0h.1"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 17c0-3-4-4-4-8a7 7 0 0 1 14 0c0 4-4 5-4 8zm1 4h4m-2-4v-5l-2-2m2 2 2-2"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h.5M3 12h.5M3 18h.5"/></symbol>
+  <symbol id="i-move" viewBox="0 0 24 24"><path d="M3 6h11a3 3 0 0 1 0 6h-4a3 3 0 0 0 0 6h11m-4-4 4 4-4 4"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M18 12a6 6 0 1 1-12 0 6 6 0 1 1 12 0m-4 0a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0M16 16l5 5"/></symbol>
+  <symbol id="i-players" viewBox="0 0 24 24"><path d="M13 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0M2 21v-2q0-5 7-5t7 5v2M17 4q6 4 0 8m1 3q4 1 4 5v1"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></symbol>
+</svg>
+<header class="barra">
+  <div class="barra-interno">
+    <a class="marchio" href="https://solfriniluca1.wixstudio.com/giochisocieta/" target="_top">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <g transform="rotate(13 30 18)" fill="#152342">
+          <rect x="15" y="3" width="30" height="30" rx="8"/>
+          <circle cx="37" cy="11" r="2.8" fill="white"/>
+        </g>
+        <g transform="rotate(-13 19 28)" fill="#152342">
+          <rect x="3" y="12" width="32" height="32" rx="8" fill="#ffce49" stroke="white" stroke-width="2.5"/>
+          <circle cx="12.5" cy="21.5" r="2.7"/><circle cx="25.5" cy="34.5" r="2.7"/><circle cx="19" cy="28" r="2.7"/>
+        </g>
+      </svg>
+      <span>Giochi Società</span>
+    </a>
+    <nav class="testata-azioni" aria-label="Navigazione">
+      <details id="cambiaGioco">
+        <summary><svg class="icona" aria-hidden="true"><use href="#i-grid"></use></svg> <span>Cambia gioco</span><svg class="icona" aria-hidden="true"><use href="#i-down"></use></svg></summary>
+        <div class="giochi">
+          <a href="../dettagli-gioco-oca.html"><span class="punto oca"></span>Gioco dell’Oca</a>
+          <a href="dettagli-dama.html" aria-current="page"><span class="punto dama"></span>Dama italiana<svg class="icona" aria-hidden="true"><use href="#i-check"></use></svg></a>
+          <a href="../Othello/dettagliothello.html"><span class="punto othello"></span>Othello</a>
+          <a href="../Scacchi/dettagli-scacchi.html"><span class="punto scacchi"></span>Scacchi</a>
+          <a href="../Scopa/dettagli-scopa.html"><span class="punto scopa"></span>Scopa</a>
+          <a href="../dettagli-cluedo.html"><span class="punto cluedo"></span>Cluedo</a>
+        </div>
+      </details>
+      <a class="gioca" href="stanzedama.html" target="_top" aria-label="Gioca a Dama italiana">Gioca <svg class="icona" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+    </nav>
   </div>
 </header>
+<main>
+  <header class="copertina">
+    <svg class="illustrazione" viewBox="0 0 480 252" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="ar-gold" x2=".92" y2=".3"><stop offset="0%" stop-color="#d9770d"/><stop offset="20%" stop-color="#ffc03d"/><stop offset="40%" stop-color="#fff1a6"/><stop offset="60%" stop-color="#ffd456"/><stop offset="80%" stop-color="#f5ac22"/><stop offset="100%" stop-color="#b95511"/></linearGradient>
+        <linearGradient id="ar-ink" x2=".92" y2=".3"><stop offset="0%" stop-color="#0a1427"/><stop offset="33%" stop-color="#35466a"/><stop offset="67%" stop-color="#192743"/><stop offset="100%" stop-color="#070e21"/></linearGradient>
+      <linearGradient id="ar-ivory" x2=".92" y2=".3"><stop offset="0%" stop-color="#b7c8e8"/><stop offset="25%" stop-color="#fffdf9"/><stop offset="50%" stop-color="#fff8ea"/><stop offset="75%" stop-color="#f3e0c3"/><stop offset="100%" stop-color="#a4846a"/></linearGradient>
+      <radialGradient id="ar-black" cx=".28" cy=".2" r=".8"><stop offset="0%" stop-color="#8c9ec4"/><stop offset="33%" stop-color="#364764"/><stop offset="67%" stop-color="#17233c"/><stop offset="100%" stop-color="#0a1021"/></radialGradient>
+      <radialGradient id="ar-white" cx=".28" cy=".2" r=".8"><stop offset="0%" stop-color="#ffffff"/><stop offset="33%" stop-color="#fffef5"/><stop offset="67%" stop-color="#fbf0d8"/><stop offset="100%" stop-color="#e5c8a9"/></radialGradient>
+        <path id="ar-star" d="M0-12Q1-1 10 0 1 1 0 12-1 1-10 0-1-1 0-12Z" fill="#ffdb72"/>
+      </defs>
+      <g fill="none" stroke="#fff">
+        <circle cx="266" cy="134" r="95" opacity=".11"/><circle cx="266" cy="134" r="132" opacity=".12"/>
+        <circle cx="266" cy="134" r="175" stroke-dasharray="4 10" opacity=".21"/>
+      </g>
+      <circle cx="266" cy="134" r="132" fill="#fff" opacity=".025"/>
+      <use href="#ar-star" x="85" y="106"/><use href="#ar-star" x="380" y="48"/>
+      <use href="#ar-star" transform="translate(143 45) scale(.5)"/><use href="#ar-star" transform="translate(433 143) scale(.65)"/>
+      <g transform="translate(254 183) scale(1 .36) rotate(45)">
+      <rect x="-155" y="-155" width="310" height="310" rx="26" fill="#0b1331" opacity=".35"/>
+      <rect x="-168" y="-168" width="310" height="310" rx="22" fill="#0a1a33"/>
+      <rect x="-186" y="-186" width="310" height="310" rx="22" fill="#703d52" stroke="#ce8a6e" stroke-width="2"/>
+      <path fill="#ce8a6e" d="M-108-185h77v77h-77zm154 0h57q20 0 20 20v57H46zm-231 77h77v77h-77zm154 0h77v77h-77zm-77 77h77v77h-77zm154 0h77v77H46zm-231 77h77v77h-57q-20 0-20-20zm154 0h77v77h-77z"/>
+      </g><g transform="translate(287 102) scale(0.83)">
+       <ellipse cx="4" cy="16" rx="56" ry="24" fill="#081432" opacity=".37"/>
+       <path d="M-54-4V9a54 22 0 0 0 108 0V-4Z" fill="url(#ar-ink)"/>
+       <ellipse cy="-4" rx="54" ry="23" fill="url(#ar-black)" stroke="#55678b" stroke-width="1.6"/>
+       <ellipse cy="-4" rx="41" ry="16.5" fill="none" stroke="#071127" stroke-width="3"/><ellipse cy="-3" rx="37" ry="14" fill="none" stroke="#586b90" stroke-width="1.6"/>
+       </g><g transform="translate(158 141) scale(1.08)">
+       <ellipse cx="4" cy="16" rx="56" ry="24" fill="#081432" opacity=".37"/>
+       <path d="M-54-4V9a54 22 0 0 0 108 0V-4Z" fill="url(#ar-ink)"/>
+       <ellipse cy="-4" rx="54" ry="23" fill="url(#ar-black)" stroke="#55678b" stroke-width="1.6"/>
+       <ellipse cy="-4" rx="41" ry="16.5" fill="none" stroke="#071127" stroke-width="3"/><ellipse cy="-3" rx="37" ry="14" fill="none" stroke="#586b90" stroke-width="1.6"/>
+       </g><g transform="translate(247 181) scale(1.3)">
+       <ellipse cx="4" cy="16" rx="56" ry="24" fill="#081432" opacity=".37"/>
+       <path d="M-54-4V9a54 22 0 0 0 108 0V-4Z" fill="url(#ar-ivory)"/>
+       <ellipse cy="-4" rx="54" ry="23" fill="url(#ar-white)" stroke="#fffbef" stroke-width="1.6"/>
+       <ellipse cy="-4" rx="41" ry="16.5" fill="none" stroke="#b79271" stroke-width="3"/><ellipse cy="-3" rx="37" ry="14" fill="none" stroke="white" stroke-width="1.6"/>
+       </g><g transform="translate(247 158) scale(1.3)">
+       <ellipse cx="4" cy="16" rx="56" ry="24" fill="#081432" opacity=".37"/>
+       <path d="M-54-4V9a54 22 0 0 0 108 0V-4Z" fill="url(#ar-ivory)"/>
+       <ellipse cy="-4" rx="54" ry="23" fill="url(#ar-white)" stroke="#fffbef" stroke-width="1.6"/>
+       <ellipse cy="-4" rx="41" ry="16.5" fill="none" stroke="#b79271" stroke-width="3"/><ellipse cy="-3" rx="37" ry="14" fill="none" stroke="white" stroke-width="1.6"/>
+       </g><g transform="translate(369 156) scale(0.67)">
+       <ellipse cx="4" cy="16" rx="56" ry="24" fill="#081432" opacity=".37"/>
+       <path d="M-54-4V9a54 22 0 0 0 108 0V-4Z" fill="url(#ar-ink)"/>
+       <ellipse cy="-4" rx="54" ry="23" fill="url(#ar-black)" stroke="#55678b" stroke-width="1.6"/>
+       <ellipse cy="-4" rx="41" ry="16.5" fill="none" stroke="#071127" stroke-width="3"/><ellipse cy="-3" rx="37" ry="14" fill="none" stroke="#586b90" stroke-width="1.6"/>
+       </g>
+     <g transform="translate(238 75) rotate(-9)">
+       <path d="M-38-20L-18-8 0-33 18-8 38-20 30 14Q0 22-30 14Z" fill="url(#ar-gold)" stroke="#ffdf71" stroke-width="2"/>
+       <path d="M-29 23Q0 30 29 23" stroke="#ffce44" fill="none" stroke-width="6" stroke-linecap="round"/>
+       <circle cx="-39" cy="-22" r="5" fill="#ffdf6e"/><circle cx="39" cy="-22" r="5" fill="#ffdf6e"/><circle cy="-34" r="6" fill="#ffdf6e"/>
+     </g>
+    </svg>
+    <div class="etichetta"><svg class="icona" aria-hidden="true"><use href="#i-book"></use></svg> Dettagli del gioco</div>
+    <h1>Dama italiana</h1>
+    <p>Cattura tutte le pedine avversarie o bloccale fino a lasciare il tuo avversario senza mosse.</p>
+    <ul class="dati" aria-label="In breve">
+      <li><svg class="icona" aria-hidden="true"><use href="#i-players"></use></svg> 2 giocatori</li>
+      <li><svg class="icona" aria-hidden="true"><use href="#i-grid"></use></svg> 8 × 8 caselle</li>
+      <li><svg class="icona" aria-hidden="true"><use href="#i-layers"></use></svg> 24 pedine</li>
+    </ul>
+  </header>
 
-<main class="container">
-
-<nav class="indice">
-  <h2>INDICE</h2>
-  <div class="indice-griglia">
-    <a href="#gioco">Dama Italiana</a>
-    <a href="#materiale">Materiale e disposizione iniziale</a>
-    <a href="#regole">Regole del gioco</a>
-    <a href="#movimento">Movimento e damatura</a>
-    <a href="#presa">Presa e cattura</a>
-    <a href="#priorita">Priorità nelle prese</a>
-    <a href="#multipla">Presa multipla e damatura</a>
-    <a href="#fine">Fine partita e risultato</a>
-    <a href="#strategia">Consigli strategici</a>
-  </div>
-</nav>
-
-<section class="sezione" id="gioco">
-  <h2>Dama Italiana</h2>
+  <div class="contenuto">
+    <div class="strumenti">
+      <div class="comandi">
+        <div class="ricerca" role="search">
+          <svg class="icona" aria-hidden="true"><use href="#i-search"></use></svg>
+          <input type="search" id="cercaRegola" placeholder="Cerca nelle regole…" aria-label="Cerca nelle regole" autocomplete="off">
+          <button type="button" id="azzeraRicerca" aria-label="Cancella ricerca" hidden><svg class="icona" aria-hidden="true"><use href="#i-close"></use></svg></button>
+        </div>
+        <button type="button" id="apriIndice" aria-controls="indiceGuida" aria-expanded="false"><svg class="icona" aria-hidden="true"><use href="#i-list"></use></svg> Indice</button>
+      </div>
+      <nav class="indice" id="indiceGuida" aria-label="Indice della guida">
+        <h2>Indice</h2>
+        <a href="#gioco" aria-current="location"><span aria-hidden="true">01</span>Il gioco</a>
+        <a href="#materiale"><span aria-hidden="true">02</span>Preparazione</a>
+        <a href="#regole"><span aria-hidden="true">03</span>Regole del gioco</a>
+        <a href="#movimento"><span aria-hidden="true">04</span>Movimento e damatura</a>
+        <a href="#presa"><span aria-hidden="true">05</span>Presa e cattura</a>
+        <a href="#priorita"><span aria-hidden="true">06</span>Priorità nelle prese</a>
+        <a href="#multipla"><span aria-hidden="true">07</span>Presa multipla</a>
+        <a href="#fine"><span aria-hidden="true">08</span>Fine partita</a>
+        <a href="#strategia"><span aria-hidden="true">09</span>Strategie</a>
+      </nav>
+    </div>
+    <div class="guida">
+      <div id="esitoRicerca" role="status" hidden></div>
+      <section class="sezione" id="gioco" aria-labelledby="titolo-gioco" tabindex="-1">
+    <h2 id="titolo-gioco"><span class="icona-sezione"><svg class="icona" aria-hidden="true"><use href="#i-book"></use></svg></span>Il gioco</h2>
   <div class="introduzione">
     <p>
       La <strong>Dama Italiana</strong> si gioca su una damiera di <strong>64 caselle</strong>, ma
@@ -114,8 +167,8 @@ body{margin:0;background:#fff;color:#111;font-family:Arial,Helvetica,sans-serif;
   </div>
 </section>
 
-<section class="sezione" id="materiale">
-  <h2>Materiale e disposizione iniziale</h2>
+<section class="sezione" id="materiale" aria-labelledby="titolo-materiale" tabindex="-1">
+    <h2 id="titolo-materiale"><span class="icona-sezione"><svg class="icona" aria-hidden="true"><use href="#i-grid"></use></svg></span>Materiale e disposizione iniziale</h2>
   <div class="due-colonne">
     <div>
       <p>
@@ -130,14 +183,14 @@ body{margin:0;background:#fff;color:#111;font-family:Arial,Helvetica,sans-serif;
       </p>
     </div>
     <div class="diagramma-box">
-      <svg viewBox="0 0 336 336" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Damiera della Dama Italiana"><defs><radialGradient id="di-bianco" cx="32%" cy="28%" r="78%"><stop offset="0%" stop-color="#ffffff"/><stop offset="65%" stop-color="#e6e6e6"/><stop offset="100%" stop-color="#b8b8b8"/></radialGradient><radialGradient id="di-nero" cx="32%" cy="28%" r="78%"><stop offset="0%" stop-color="#4d4d4d"/><stop offset="62%" stop-color="#1c1c1c"/><stop offset="100%" stop-color="#050505"/></radialGradient><filter id="di-shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity=".28"/></filter></defs><rect width="336" height="336" rx="8" fill="#222"/><rect x="0" y="0" width="42" height="42" fill="#f1f1f1"/><rect x="42" y="0" width="42" height="42" fill="#1d5b3a"/><text x="46" y="12" font-size="8" font-family="Arial" fill="#d9f0e4">29</text><rect x="84" y="0" width="42" height="42" fill="#f1f1f1"/><rect x="126" y="0" width="42" height="42" fill="#1d5b3a"/><text x="130" y="12" font-size="8" font-family="Arial" fill="#d9f0e4">30</text><rect x="168" y="0" width="42" height="42" fill="#f1f1f1"/><rect x="210" y="0" width="42" height="42" fill="#1d5b3a"/><text x="214" y="12" font-size="8" font-family="Arial" fill="#d9f0e4">31</text><rect x="252" y="0" width="42" height="42" fill="#f1f1f1"/><rect x="294" y="0" width="42" height="42" fill="#1d5b3a"/><text x="298" y="12" font-size="8" font-family="Arial" fill="#d9f0e4">32</text><rect x="0" y="42" width="42" height="42" fill="#1d5b3a"/><text x="4" y="54" font-size="8" font-family="Arial" fill="#d9f0e4">25</text><rect x="42" y="42" width="42" height="42" fill="#f1f1f1"/><rect x="84" y="42" width="42" height="42" fill="#1d5b3a"/><text x="88" y="54" font-size="8" font-family="Arial" fill="#d9f0e4">26</text><rect x="126" y="42" width="42" height="42" fill="#f1f1f1"/><rect x="168" y="42" width="42" height="42" fill="#1d5b3a"/><text x="172" y="54" font-size="8" font-family="Arial" fill="#d9f0e4">27</text><rect x="210" y="42" width="42" height="42" fill="#f1f1f1"/><rect x="252" y="42" width="42" height="42" fill="#1d5b3a"/><text x="256" y="54" font-size="8" font-family="Arial" fill="#d9f0e4">28</text><rect x="294" y="42" width="42" height="42" fill="#f1f1f1"/><rect x="0" y="84" width="42" height="42" fill="#f1f1f1"/><rect x="42" y="84" width="42" height="42" fill="#1d5b3a"/><text x="46" y="96" font-size="8" font-family="Arial" fill="#d9f0e4">21</text><rect x="84" y="84" width="42" height="42" fill="#f1f1f1"/><rect x="126" y="84" width="42" height="42" fill="#1d5b3a"/><text x="130" y="96" font-size="8" font-family="Arial" fill="#d9f0e4">22</text><rect x="168" y="84" width="42" height="42" fill="#f1f1f1"/><rect x="210" y="84" width="42" height="42" fill="#1d5b3a"/><text x="214" y="96" font-size="8" font-family="Arial" fill="#d9f0e4">23</text><rect x="252" y="84" width="42" height="42" fill="#f1f1f1"/><rect x="294" y="84" width="42" height="42" fill="#1d5b3a"/><text x="298" y="96" font-size="8" font-family="Arial" fill="#d9f0e4">24</text><rect x="0" y="126" width="42" height="42" fill="#1d5b3a"/><text x="4" y="138" font-size="8" font-family="Arial" fill="#d9f0e4">17</text><rect x="42" y="126" width="42" height="42" fill="#f1f1f1"/><rect x="84" y="126" width="42" height="42" fill="#1d5b3a"/><text x="88" y="138" font-size="8" font-family="Arial" fill="#d9f0e4">18</text><rect x="126" y="126" width="42" height="42" fill="#f1f1f1"/><rect x="168" y="126" width="42" height="42" fill="#1d5b3a"/><text x="172" y="138" font-size="8" font-family="Arial" fill="#d9f0e4">19</text><rect x="210" y="126" width="42" height="42" fill="#f1f1f1"/><rect x="252" y="126" width="42" height="42" fill="#1d5b3a"/><text x="256" y="138" font-size="8" font-family="Arial" fill="#d9f0e4">20</text><rect x="294" y="126" width="42" height="42" fill="#f1f1f1"/><rect x="0" y="168" width="42" height="42" fill="#f1f1f1"/><rect x="42" y="168" width="42" height="42" fill="#1d5b3a"/><text x="46" y="180" font-size="8" font-family="Arial" fill="#d9f0e4">13</text><rect x="84" y="168" width="42" height="42" fill="#f1f1f1"/><rect x="126" y="168" width="42" height="42" fill="#1d5b3a"/><text x="130" y="180" font-size="8" font-family="Arial" fill="#d9f0e4">14</text><rect x="168" y="168" width="42" height="42" fill="#f1f1f1"/><rect x="210" y="168" width="42" height="42" fill="#1d5b3a"/><text x="214" y="180" font-size="8" font-family="Arial" fill="#d9f0e4">15</text><rect x="252" y="168" width="42" height="42" fill="#f1f1f1"/><rect x="294" y="168" width="42" height="42" fill="#1d5b3a"/><text x="298" y="180" font-size="8" font-family="Arial" fill="#d9f0e4">16</text><rect x="0" y="210" width="42" height="42" fill="#1d5b3a"/><text x="4" y="222" font-size="8" font-family="Arial" fill="#d9f0e4">9</text><rect x="42" y="210" width="42" height="42" fill="#f1f1f1"/><rect x="84" y="210" width="42" height="42" fill="#1d5b3a"/><text x="88" y="222" font-size="8" font-family="Arial" fill="#d9f0e4">10</text><rect x="126" y="210" width="42" height="42" fill="#f1f1f1"/><rect x="168" y="210" width="42" height="42" fill="#1d5b3a"/><text x="172" y="222" font-size="8" font-family="Arial" fill="#d9f0e4">11</text><rect x="210" y="210" width="42" height="42" fill="#f1f1f1"/><rect x="252" y="210" width="42" height="42" fill="#1d5b3a"/><text x="256" y="222" font-size="8" font-family="Arial" fill="#d9f0e4">12</text><rect x="294" y="210" width="42" height="42" fill="#f1f1f1"/><rect x="0" y="252" width="42" height="42" fill="#f1f1f1"/><rect x="42" y="252" width="42" height="42" fill="#1d5b3a"/><text x="46" y="264" font-size="8" font-family="Arial" fill="#d9f0e4">5</text><rect x="84" y="252" width="42" height="42" fill="#f1f1f1"/><rect x="126" y="252" width="42" height="42" fill="#1d5b3a"/><text x="130" y="264" font-size="8" font-family="Arial" fill="#d9f0e4">6</text><rect x="168" y="252" width="42" height="42" fill="#f1f1f1"/><rect x="210" y="252" width="42" height="42" fill="#1d5b3a"/><text x="214" y="264" font-size="8" font-family="Arial" fill="#d9f0e4">7</text><rect x="252" y="252" width="42" height="42" fill="#f1f1f1"/><rect x="294" y="252" width="42" height="42" fill="#1d5b3a"/><text x="298" y="264" font-size="8" font-family="Arial" fill="#d9f0e4">8</text><rect x="0" y="294" width="42" height="42" fill="#1d5b3a"/><text x="4" y="306" font-size="8" font-family="Arial" fill="#d9f0e4">1</text><rect x="42" y="294" width="42" height="42" fill="#f1f1f1"/><rect x="84" y="294" width="42" height="42" fill="#1d5b3a"/><text x="88" y="306" font-size="8" font-family="Arial" fill="#d9f0e4">2</text><rect x="126" y="294" width="42" height="42" fill="#f1f1f1"/><rect x="168" y="294" width="42" height="42" fill="#1d5b3a"/><text x="172" y="306" font-size="8" font-family="Arial" fill="#d9f0e4">3</text><rect x="210" y="294" width="42" height="42" fill="#f1f1f1"/><rect x="252" y="294" width="42" height="42" fill="#1d5b3a"/><text x="256" y="306" font-size="8" font-family="Arial" fill="#d9f0e4">4</text><rect x="294" y="294" width="42" height="42" fill="#f1f1f1"/><circle cx="21.0" cy="315.0" r="14" fill="url(#di-nero)" stroke="#111" filter="url(#di-shadow)"/><circle cx="105.0" cy="315.0" r="14" fill="url(#di-nero)" stroke="#111" filter="url(#di-shadow)"/><circle cx="189.0" cy="315.0" r="14" fill="url(#di-nero)" stroke="#111" filter="url(#di-shadow)"/><circle cx="273.0" cy="315.0" r="14" fill="url(#di-nero)" stroke="#111" filter="url(#di-shadow)"/><circle cx="63.0" cy="273.0" r="14" fill="url(#di-nero)" stroke="#111" filter="url(#di-shadow)"/><circle cx="147.0" cy="273.0" r="14" fill="url(#di-nero)" stroke="#111" filter="url(#di-shadow)"/><circle cx="231.0" cy="273.0" r="14" fill="url(#di-nero)" stroke="#111" filter="url(#di-shadow)"/><circle cx="315.0" cy="273.0" r="14" fill="url(#di-nero)" stroke="#111" filter="url(#di-shadow)"/><circle cx="21.0" cy="231.0" r="14" fill="url(#di-nero)" stroke="#111" filter="url(#di-shadow)"/><circle cx="105.0" cy="231.0" r="14" fill="url(#di-nero)" stroke="#111" filter="url(#di-shadow)"/><circle cx="189.0" cy="231.0" r="14" fill="url(#di-nero)" stroke="#111" filter="url(#di-shadow)"/><circle cx="273.0" cy="231.0" r="14" fill="url(#di-nero)" stroke="#111" filter="url(#di-shadow)"/><circle cx="63.0" cy="21.0" r="14" fill="url(#di-bianco)" stroke="#111" filter="url(#di-shadow)"/><circle cx="147.0" cy="21.0" r="14" fill="url(#di-bianco)" stroke="#111" filter="url(#di-shadow)"/><circle cx="231.0" cy="21.0" r="14" fill="url(#di-bianco)" stroke="#111" filter="url(#di-shadow)"/><circle cx="315.0" cy="21.0" r="14" fill="url(#di-bianco)" stroke="#111" filter="url(#di-shadow)"/><circle cx="21.0" cy="63.0" r="14" fill="url(#di-bianco)" stroke="#111" filter="url(#di-shadow)"/><circle cx="105.0" cy="63.0" r="14" fill="url(#di-bianco)" stroke="#111" filter="url(#di-shadow)"/><circle cx="189.0" cy="63.0" r="14" fill="url(#di-bianco)" stroke="#111" filter="url(#di-shadow)"/><circle cx="273.0" cy="63.0" r="14" fill="url(#di-bianco)" stroke="#111" filter="url(#di-shadow)"/><circle cx="63.0" cy="105.0" r="14" fill="url(#di-bianco)" stroke="#111" filter="url(#di-shadow)"/><circle cx="147.0" cy="105.0" r="14" fill="url(#di-bianco)" stroke="#111" filter="url(#di-shadow)"/><circle cx="231.0" cy="105.0" r="14" fill="url(#di-bianco)" stroke="#111" filter="url(#di-shadow)"/><circle cx="315.0" cy="105.0" r="14" fill="url(#di-bianco)" stroke="#111" filter="url(#di-shadow)"/></svg>
+      <svg viewBox="0 0 336 336" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Damiera della Dama Italiana"><defs><radialGradient id="di-bianco-3" cx="32%" cy="28%" r="78%"><stop offset="0%" stop-color="#ffffff"/><stop offset="65%" stop-color="#e6e6e6"/><stop offset="100%" stop-color="#b8b8b8"/></radialGradient><radialGradient id="di-nero-3" cx="32%" cy="28%" r="78%"><stop offset="0%" stop-color="#4d4d4d"/><stop offset="62%" stop-color="#1c1c1c"/><stop offset="100%" stop-color="#050505"/></radialGradient><filter id="di-shadow-3" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity=".28"/></filter></defs><rect width="336" height="336" rx="8" fill="#222"/><rect x="0" y="0" width="42" height="42" fill="#f1f1f1"/><rect x="42" y="0" width="42" height="42" fill="#1d5b3a"/><text x="46" y="12" font-size="8" font-family="Arial" fill="#d9f0e4">29</text><rect x="84" y="0" width="42" height="42" fill="#f1f1f1"/><rect x="126" y="0" width="42" height="42" fill="#1d5b3a"/><text x="130" y="12" font-size="8" font-family="Arial" fill="#d9f0e4">30</text><rect x="168" y="0" width="42" height="42" fill="#f1f1f1"/><rect x="210" y="0" width="42" height="42" fill="#1d5b3a"/><text x="214" y="12" font-size="8" font-family="Arial" fill="#d9f0e4">31</text><rect x="252" y="0" width="42" height="42" fill="#f1f1f1"/><rect x="294" y="0" width="42" height="42" fill="#1d5b3a"/><text x="298" y="12" font-size="8" font-family="Arial" fill="#d9f0e4">32</text><rect x="0" y="42" width="42" height="42" fill="#1d5b3a"/><text x="4" y="54" font-size="8" font-family="Arial" fill="#d9f0e4">25</text><rect x="42" y="42" width="42" height="42" fill="#f1f1f1"/><rect x="84" y="42" width="42" height="42" fill="#1d5b3a"/><text x="88" y="54" font-size="8" font-family="Arial" fill="#d9f0e4">26</text><rect x="126" y="42" width="42" height="42" fill="#f1f1f1"/><rect x="168" y="42" width="42" height="42" fill="#1d5b3a"/><text x="172" y="54" font-size="8" font-family="Arial" fill="#d9f0e4">27</text><rect x="210" y="42" width="42" height="42" fill="#f1f1f1"/><rect x="252" y="42" width="42" height="42" fill="#1d5b3a"/><text x="256" y="54" font-size="8" font-family="Arial" fill="#d9f0e4">28</text><rect x="294" y="42" width="42" height="42" fill="#f1f1f1"/><rect x="0" y="84" width="42" height="42" fill="#f1f1f1"/><rect x="42" y="84" width="42" height="42" fill="#1d5b3a"/><text x="46" y="96" font-size="8" font-family="Arial" fill="#d9f0e4">21</text><rect x="84" y="84" width="42" height="42" fill="#f1f1f1"/><rect x="126" y="84" width="42" height="42" fill="#1d5b3a"/><text x="130" y="96" font-size="8" font-family="Arial" fill="#d9f0e4">22</text><rect x="168" y="84" width="42" height="42" fill="#f1f1f1"/><rect x="210" y="84" width="42" height="42" fill="#1d5b3a"/><text x="214" y="96" font-size="8" font-family="Arial" fill="#d9f0e4">23</text><rect x="252" y="84" width="42" height="42" fill="#f1f1f1"/><rect x="294" y="84" width="42" height="42" fill="#1d5b3a"/><text x="298" y="96" font-size="8" font-family="Arial" fill="#d9f0e4">24</text><rect x="0" y="126" width="42" height="42" fill="#1d5b3a"/><text x="4" y="138" font-size="8" font-family="Arial" fill="#d9f0e4">17</text><rect x="42" y="126" width="42" height="42" fill="#f1f1f1"/><rect x="84" y="126" width="42" height="42" fill="#1d5b3a"/><text x="88" y="138" font-size="8" font-family="Arial" fill="#d9f0e4">18</text><rect x="126" y="126" width="42" height="42" fill="#f1f1f1"/><rect x="168" y="126" width="42" height="42" fill="#1d5b3a"/><text x="172" y="138" font-size="8" font-family="Arial" fill="#d9f0e4">19</text><rect x="210" y="126" width="42" height="42" fill="#f1f1f1"/><rect x="252" y="126" width="42" height="42" fill="#1d5b3a"/><text x="256" y="138" font-size="8" font-family="Arial" fill="#d9f0e4">20</text><rect x="294" y="126" width="42" height="42" fill="#f1f1f1"/><rect x="0" y="168" width="42" height="42" fill="#f1f1f1"/><rect x="42" y="168" width="42" height="42" fill="#1d5b3a"/><text x="46" y="180" font-size="8" font-family="Arial" fill="#d9f0e4">13</text><rect x="84" y="168" width="42" height="42" fill="#f1f1f1"/><rect x="126" y="168" width="42" height="42" fill="#1d5b3a"/><text x="130" y="180" font-size="8" font-family="Arial" fill="#d9f0e4">14</text><rect x="168" y="168" width="42" height="42" fill="#f1f1f1"/><rect x="210" y="168" width="42" height="42" fill="#1d5b3a"/><text x="214" y="180" font-size="8" font-family="Arial" fill="#d9f0e4">15</text><rect x="252" y="168" width="42" height="42" fill="#f1f1f1"/><rect x="294" y="168" width="42" height="42" fill="#1d5b3a"/><text x="298" y="180" font-size="8" font-family="Arial" fill="#d9f0e4">16</text><rect x="0" y="210" width="42" height="42" fill="#1d5b3a"/><text x="4" y="222" font-size="8" font-family="Arial" fill="#d9f0e4">9</text><rect x="42" y="210" width="42" height="42" fill="#f1f1f1"/><rect x="84" y="210" width="42" height="42" fill="#1d5b3a"/><text x="88" y="222" font-size="8" font-family="Arial" fill="#d9f0e4">10</text><rect x="126" y="210" width="42" height="42" fill="#f1f1f1"/><rect x="168" y="210" width="42" height="42" fill="#1d5b3a"/><text x="172" y="222" font-size="8" font-family="Arial" fill="#d9f0e4">11</text><rect x="210" y="210" width="42" height="42" fill="#f1f1f1"/><rect x="252" y="210" width="42" height="42" fill="#1d5b3a"/><text x="256" y="222" font-size="8" font-family="Arial" fill="#d9f0e4">12</text><rect x="294" y="210" width="42" height="42" fill="#f1f1f1"/><rect x="0" y="252" width="42" height="42" fill="#f1f1f1"/><rect x="42" y="252" width="42" height="42" fill="#1d5b3a"/><text x="46" y="264" font-size="8" font-family="Arial" fill="#d9f0e4">5</text><rect x="84" y="252" width="42" height="42" fill="#f1f1f1"/><rect x="126" y="252" width="42" height="42" fill="#1d5b3a"/><text x="130" y="264" font-size="8" font-family="Arial" fill="#d9f0e4">6</text><rect x="168" y="252" width="42" height="42" fill="#f1f1f1"/><rect x="210" y="252" width="42" height="42" fill="#1d5b3a"/><text x="214" y="264" font-size="8" font-family="Arial" fill="#d9f0e4">7</text><rect x="252" y="252" width="42" height="42" fill="#f1f1f1"/><rect x="294" y="252" width="42" height="42" fill="#1d5b3a"/><text x="298" y="264" font-size="8" font-family="Arial" fill="#d9f0e4">8</text><rect x="0" y="294" width="42" height="42" fill="#1d5b3a"/><text x="4" y="306" font-size="8" font-family="Arial" fill="#d9f0e4">1</text><rect x="42" y="294" width="42" height="42" fill="#f1f1f1"/><rect x="84" y="294" width="42" height="42" fill="#1d5b3a"/><text x="88" y="306" font-size="8" font-family="Arial" fill="#d9f0e4">2</text><rect x="126" y="294" width="42" height="42" fill="#f1f1f1"/><rect x="168" y="294" width="42" height="42" fill="#1d5b3a"/><text x="172" y="306" font-size="8" font-family="Arial" fill="#d9f0e4">3</text><rect x="210" y="294" width="42" height="42" fill="#f1f1f1"/><rect x="252" y="294" width="42" height="42" fill="#1d5b3a"/><text x="256" y="306" font-size="8" font-family="Arial" fill="#d9f0e4">4</text><rect x="294" y="294" width="42" height="42" fill="#f1f1f1"/><circle cx="21.0" cy="315.0" r="14" fill="url(#di-nero-3)" stroke="#111" filter="url(#di-shadow-3)"/><circle cx="105.0" cy="315.0" r="14" fill="url(#di-nero-3)" stroke="#111" filter="url(#di-shadow-3)"/><circle cx="189.0" cy="315.0" r="14" fill="url(#di-nero-3)" stroke="#111" filter="url(#di-shadow-3)"/><circle cx="273.0" cy="315.0" r="14" fill="url(#di-nero-3)" stroke="#111" filter="url(#di-shadow-3)"/><circle cx="63.0" cy="273.0" r="14" fill="url(#di-nero-3)" stroke="#111" filter="url(#di-shadow-3)"/><circle cx="147.0" cy="273.0" r="14" fill="url(#di-nero-3)" stroke="#111" filter="url(#di-shadow-3)"/><circle cx="231.0" cy="273.0" r="14" fill="url(#di-nero-3)" stroke="#111" filter="url(#di-shadow-3)"/><circle cx="315.0" cy="273.0" r="14" fill="url(#di-nero-3)" stroke="#111" filter="url(#di-shadow-3)"/><circle cx="21.0" cy="231.0" r="14" fill="url(#di-nero-3)" stroke="#111" filter="url(#di-shadow-3)"/><circle cx="105.0" cy="231.0" r="14" fill="url(#di-nero-3)" stroke="#111" filter="url(#di-shadow-3)"/><circle cx="189.0" cy="231.0" r="14" fill="url(#di-nero-3)" stroke="#111" filter="url(#di-shadow-3)"/><circle cx="273.0" cy="231.0" r="14" fill="url(#di-nero-3)" stroke="#111" filter="url(#di-shadow-3)"/><circle cx="63.0" cy="21.0" r="14" fill="url(#di-bianco-3)" stroke="#111" filter="url(#di-shadow-3)"/><circle cx="147.0" cy="21.0" r="14" fill="url(#di-bianco-3)" stroke="#111" filter="url(#di-shadow-3)"/><circle cx="231.0" cy="21.0" r="14" fill="url(#di-bianco-3)" stroke="#111" filter="url(#di-shadow-3)"/><circle cx="315.0" cy="21.0" r="14" fill="url(#di-bianco-3)" stroke="#111" filter="url(#di-shadow-3)"/><circle cx="21.0" cy="63.0" r="14" fill="url(#di-bianco-3)" stroke="#111" filter="url(#di-shadow-3)"/><circle cx="105.0" cy="63.0" r="14" fill="url(#di-bianco-3)" stroke="#111" filter="url(#di-shadow-3)"/><circle cx="189.0" cy="63.0" r="14" fill="url(#di-bianco-3)" stroke="#111" filter="url(#di-shadow-3)"/><circle cx="273.0" cy="63.0" r="14" fill="url(#di-bianco-3)" stroke="#111" filter="url(#di-shadow-3)"/><circle cx="63.0" cy="105.0" r="14" fill="url(#di-bianco-3)" stroke="#111" filter="url(#di-shadow-3)"/><circle cx="147.0" cy="105.0" r="14" fill="url(#di-bianco-3)" stroke="#111" filter="url(#di-shadow-3)"/><circle cx="231.0" cy="105.0" r="14" fill="url(#di-bianco-3)" stroke="#111" filter="url(#di-shadow-3)"/><circle cx="315.0" cy="105.0" r="14" fill="url(#di-bianco-3)" stroke="#111" filter="url(#di-shadow-3)"/></svg>
       <div class="diagramma-didascalia">Disposizione iniziale: 12 pedine nere e 12 pedine bianche.</div>
     </div>
   </div>
 </section>
 
-<section class="sezione" id="regole">
-  <h2>Regole del gioco</h2>
+<section class="sezione" id="regole" aria-labelledby="titolo-regole" tabindex="-1">
+    <h2 id="titolo-regole"><span class="icona-sezione"><svg class="icona" aria-hidden="true"><use href="#i-list"></use></svg></span>Regole del gioco</h2>
   <div>
     <div class="regola"><div class="regola-numero">01</div><div class="regola-testo">Si gioca esclusivamente sulle <strong>caselle scure</strong> della damiera.</div></div>
     <div class="regola"><div class="regola-numero">02</div><div class="regola-testo">Ogni giocatore dispone inizialmente di <strong>12 pezzi</strong> dello stesso colore.</div></div>
@@ -152,12 +205,12 @@ body{margin:0;background:#fff;color:#111;font-family:Arial,Helvetica,sans-serif;
   </div>
 </section>
 
-<section class="sezione" id="movimento">
-  <h2>Movimento delle pedine e damatura</h2>
+<section class="sezione" id="movimento" aria-labelledby="titolo-movimento" tabindex="-1">
+    <h2 id="titolo-movimento"><span class="icona-sezione"><svg class="icona" aria-hidden="true"><use href="#i-move"></use></svg></span>Movimento delle pedine e damatura</h2>
   <div class="due-colonne">
     <div>
       <p>
-        La pedina si muove solamente <strong>diagonale e in avanti</strong>, di una casella alla volta,
+        La pedina si muove solamente <strong>in diagonale e in avanti</strong>, di una casella alla volta,
         e solo verso una casella scura libera. Durante una presa, la pedina effettua il salto previsto
         dalle regole di cattura.
       </p>
@@ -168,7 +221,7 @@ body{margin:0;background:#fff;color:#111;font-family:Arial,Helvetica,sans-serif;
       </p>
     </div>
     <div class="diagramma-box">
-      
+
     <svg viewBox="0 0 520 110" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Promozione di una pedina a dama">
       <defs>
         <radialGradient id="pN" cx="32%" cy="28%" r="78%">
@@ -188,19 +241,19 @@ body{margin:0;background:#fff;color:#111;font-family:Arial,Helvetica,sans-serif;
       <path d="M145 46 H295" stroke="#ffd400" stroke-width="5" stroke-linecap="round"/>
       <path d="M285 36 L303 46 L285 56" fill="none" stroke="#ffd400" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
-    
+
       <div class="diagramma-didascalia">La pedina che raggiunge l'ultima fila diventa dama.</div>
     </div>
   </div>
-  <div class="box-evidenza" style="margin-top:24px;">
+  <div class="box-evidenza">
     <strong>Attenzione alla damatura durante una presa:</strong> se una pedina arriva sulla base avversaria
     come risultato di una presa multipla, la damatura non le permette di continuare immediatamente a
     catturare come dama: deve attendere il turno successivo.
   </div>
 </section>
 
-<section class="sezione" id="presa">
-  <h2>Presa e cattura</h2>
+<section class="sezione" id="presa" aria-labelledby="titolo-presa" tabindex="-1">
+    <h2 id="titolo-presa"><span class="icona-sezione"><svg class="icona" aria-hidden="true"><use href="#i-target"></use></svg></span>Presa e cattura</h2>
   <p>
     La presa, chiamata anche <strong>mangiata</strong> o <strong>cattura</strong>, è obbligatoria.
     Una pedina può catturare una pedina avversaria posta nella casella diagonale adiacente se la
@@ -214,7 +267,7 @@ body{margin:0;background:#fff;color:#111;font-family:Arial,Helvetica,sans-serif;
     </div>
   </div>
 
-  <p style="margin-top:20px;">
+  <p>
     Una <strong>dama</strong> cattura secondo la stessa logica del salto, ma può farlo sia in avanti sia
     all'indietro e può catturare sia pedine sia dame. La pedina, invece, non può catturare una dama.
   </p>
@@ -225,8 +278,8 @@ body{margin:0;background:#fff;color:#111;font-family:Arial,Helvetica,sans-serif;
   </div>
 </section>
 
-<section class="sezione" id="priorita">
-  <h2>Priorità nelle prese</h2>
+<section class="sezione" id="priorita" aria-labelledby="titolo-priorita" tabindex="-1">
+    <h2 id="titolo-priorita"><span class="icona-sezione"><svg class="icona" aria-hidden="true"><use href="#i-list"></use></svg></span>Priorità nelle prese</h2>
   <p>
     Quando il giocatore dispone di più possibilità di presa, non può scegliere liberamente. La Dama
     Italiana utilizza una precisa <strong>gerarchia di priorità</strong>.
@@ -246,8 +299,8 @@ body{margin:0;background:#fff;color:#111;font-family:Arial,Helvetica,sans-serif;
   </p>
 </section>
 
-<section class="sezione" id="multipla">
-  <h2>Presa multipla e sequenza di cattura</h2>
+<section class="sezione" id="multipla" aria-labelledby="titolo-multipla" tabindex="-1">
+    <h2 id="titolo-multipla"><span class="icona-sezione"><svg class="icona" aria-hidden="true"><use href="#i-move"></use></svg></span>Presa multipla e sequenza di cattura</h2>
   <div class="due-colonne">
     <div>
       <p>
@@ -265,28 +318,28 @@ body{margin:0;background:#fff;color:#111;font-family:Arial,Helvetica,sans-serif;
       </p>
     </div>
     <div class="diagramma-box">
-      <svg viewBox="0 0 336 336" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Damiera della Dama Italiana"><defs><radialGradient id="di-bianco" cx="32%" cy="28%" r="78%"><stop offset="0%" stop-color="#ffffff"/><stop offset="65%" stop-color="#e6e6e6"/><stop offset="100%" stop-color="#b8b8b8"/></radialGradient><radialGradient id="di-nero" cx="32%" cy="28%" r="78%"><stop offset="0%" stop-color="#4d4d4d"/><stop offset="62%" stop-color="#1c1c1c"/><stop offset="100%" stop-color="#050505"/></radialGradient><filter id="di-shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity=".28"/></filter></defs><rect width="336" height="336" rx="8" fill="#222"/><rect x="0" y="0" width="42" height="42" fill="#f1f1f1"/><rect x="42" y="0" width="42" height="42" fill="#1d5b3a"/><text x="46" y="12" font-size="8" font-family="Arial" fill="#d9f0e4">29</text><rect x="84" y="0" width="42" height="42" fill="#f1f1f1"/><rect x="126" y="0" width="42" height="42" fill="#1d5b3a"/><text x="130" y="12" font-size="8" font-family="Arial" fill="#d9f0e4">30</text><rect x="168" y="0" width="42" height="42" fill="#f1f1f1"/><rect x="210" y="0" width="42" height="42" fill="#1d5b3a"/><text x="214" y="12" font-size="8" font-family="Arial" fill="#d9f0e4">31</text><rect x="252" y="0" width="42" height="42" fill="#f1f1f1"/><rect x="294" y="0" width="42" height="42" fill="#1d5b3a"/><text x="298" y="12" font-size="8" font-family="Arial" fill="#d9f0e4">32</text><rect x="0" y="42" width="42" height="42" fill="#1d5b3a"/><text x="4" y="54" font-size="8" font-family="Arial" fill="#d9f0e4">25</text><rect x="42" y="42" width="42" height="42" fill="#f1f1f1"/><rect x="84" y="42" width="42" height="42" fill="#1d5b3a"/><text x="88" y="54" font-size="8" font-family="Arial" fill="#d9f0e4">26</text><rect x="126" y="42" width="42" height="42" fill="#f1f1f1"/><rect x="168" y="42" width="42" height="42" fill="#1d5b3a"/><text x="172" y="54" font-size="8" font-family="Arial" fill="#d9f0e4">27</text><rect x="210" y="42" width="42" height="42" fill="#f1f1f1"/><rect x="252" y="42" width="42" height="42" fill="#1d5b3a"/><text x="256" y="54" font-size="8" font-family="Arial" fill="#d9f0e4">28</text><rect x="294" y="42" width="42" height="42" fill="#f2c94c"/><rect x="0" y="84" width="42" height="42" fill="#f1f1f1"/><rect x="42" y="84" width="42" height="42" fill="#1d5b3a"/><text x="46" y="96" font-size="8" font-family="Arial" fill="#d9f0e4">21</text><rect x="84" y="84" width="42" height="42" fill="#f1f1f1"/><rect x="126" y="84" width="42" height="42" fill="#1d5b3a"/><text x="130" y="96" font-size="8" font-family="Arial" fill="#d9f0e4">22</text><rect x="168" y="84" width="42" height="42" fill="#f1f1f1"/><rect x="210" y="84" width="42" height="42" fill="#1d5b3a"/><text x="214" y="96" font-size="8" font-family="Arial" fill="#d9f0e4">23</text><rect x="252" y="84" width="42" height="42" fill="#f1f1f1"/><rect x="294" y="84" width="42" height="42" fill="#1d5b3a"/><text x="298" y="96" font-size="8" font-family="Arial" fill="#d9f0e4">24</text><rect x="0" y="126" width="42" height="42" fill="#1d5b3a"/><text x="4" y="138" font-size="8" font-family="Arial" fill="#d9f0e4">17</text><rect x="42" y="126" width="42" height="42" fill="#f1f1f1"/><rect x="84" y="126" width="42" height="42" fill="#1d5b3a"/><text x="88" y="138" font-size="8" font-family="Arial" fill="#d9f0e4">18</text><rect x="126" y="126" width="42" height="42" fill="#f1f1f1"/><rect x="168" y="126" width="42" height="42" fill="#1d5b3a"/><text x="172" y="138" font-size="8" font-family="Arial" fill="#d9f0e4">19</text><rect x="210" y="126" width="42" height="42" fill="#f2c94c"/><rect x="252" y="126" width="42" height="42" fill="#1d5b3a"/><text x="256" y="138" font-size="8" font-family="Arial" fill="#d9f0e4">20</text><rect x="294" y="126" width="42" height="42" fill="#f1f1f1"/><rect x="0" y="168" width="42" height="42" fill="#f1f1f1"/><rect x="42" y="168" width="42" height="42" fill="#1d5b3a"/><text x="46" y="180" font-size="8" font-family="Arial" fill="#d9f0e4">13</text><rect x="84" y="168" width="42" height="42" fill="#f1f1f1"/><rect x="126" y="168" width="42" height="42" fill="#1d5b3a"/><text x="130" y="180" font-size="8" font-family="Arial" fill="#d9f0e4">14</text><rect x="168" y="168" width="42" height="42" fill="#f1f1f1"/><rect x="210" y="168" width="42" height="42" fill="#1d5b3a"/><text x="214" y="180" font-size="8" font-family="Arial" fill="#d9f0e4">15</text><rect x="252" y="168" width="42" height="42" fill="#f1f1f1"/><rect x="294" y="168" width="42" height="42" fill="#1d5b3a"/><text x="298" y="180" font-size="8" font-family="Arial" fill="#d9f0e4">16</text><rect x="0" y="210" width="42" height="42" fill="#1d5b3a"/><text x="4" y="222" font-size="8" font-family="Arial" fill="#d9f0e4">9</text><rect x="42" y="210" width="42" height="42" fill="#f1f1f1"/><rect x="84" y="210" width="42" height="42" fill="#1d5b3a"/><text x="88" y="222" font-size="8" font-family="Arial" fill="#d9f0e4">10</text><rect x="126" y="210" width="42" height="42" fill="#f2c94c"/><rect x="168" y="210" width="42" height="42" fill="#1d5b3a"/><text x="172" y="222" font-size="8" font-family="Arial" fill="#d9f0e4">11</text><rect x="210" y="210" width="42" height="42" fill="#f1f1f1"/><rect x="252" y="210" width="42" height="42" fill="#1d5b3a"/><text x="256" y="222" font-size="8" font-family="Arial" fill="#d9f0e4">12</text><rect x="294" y="210" width="42" height="42" fill="#f1f1f1"/><rect x="0" y="252" width="42" height="42" fill="#f1f1f1"/><rect x="42" y="252" width="42" height="42" fill="#1d5b3a"/><text x="46" y="264" font-size="8" font-family="Arial" fill="#d9f0e4">5</text><rect x="84" y="252" width="42" height="42" fill="#f1f1f1"/><rect x="126" y="252" width="42" height="42" fill="#1d5b3a"/><text x="130" y="264" font-size="8" font-family="Arial" fill="#d9f0e4">6</text><rect x="168" y="252" width="42" height="42" fill="#f1f1f1"/><rect x="210" y="252" width="42" height="42" fill="#1d5b3a"/><text x="214" y="264" font-size="8" font-family="Arial" fill="#d9f0e4">7</text><rect x="252" y="252" width="42" height="42" fill="#f1f1f1"/><rect x="294" y="252" width="42" height="42" fill="#1d5b3a"/><text x="298" y="264" font-size="8" font-family="Arial" fill="#d9f0e4">8</text><rect x="0" y="294" width="42" height="42" fill="#1d5b3a"/><text x="4" y="306" font-size="8" font-family="Arial" fill="#d9f0e4">1</text><rect x="42" y="294" width="42" height="42" fill="#f2c94c"/><rect x="84" y="294" width="42" height="42" fill="#1d5b3a"/><text x="88" y="306" font-size="8" font-family="Arial" fill="#d9f0e4">2</text><rect x="126" y="294" width="42" height="42" fill="#f1f1f1"/><rect x="168" y="294" width="42" height="42" fill="#1d5b3a"/><text x="172" y="306" font-size="8" font-family="Arial" fill="#d9f0e4">3</text><rect x="210" y="294" width="42" height="42" fill="#f1f1f1"/><rect x="252" y="294" width="42" height="42" fill="#1d5b3a"/><text x="256" y="306" font-size="8" font-family="Arial" fill="#d9f0e4">4</text><rect x="294" y="294" width="42" height="42" fill="#f1f1f1"/><circle cx="63.0" cy="315.0" r="5" fill="#ffd400"/><line x1="63.0" y1="315.0" x2="147.0" y2="231.0" stroke="#ffd400" stroke-width="3" stroke-linecap="round"/><circle cx="147.0" cy="231.0" r="5" fill="#ffd400"/><line x1="147.0" y1="231.0" x2="231.0" y2="147.0" stroke="#ffd400" stroke-width="3" stroke-linecap="round"/><circle cx="231.0" cy="147.0" r="5" fill="#ffd400"/><line x1="231.0" y1="147.0" x2="315.0" y2="63.0" stroke="#ffd400" stroke-width="3" stroke-linecap="round"/><circle cx="315.0" cy="63.0" r="5" fill="#ffd400"/></svg>
+      <svg viewBox="0 0 336 336" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Damiera della Dama Italiana"><defs><radialGradient id="di-bianco-10" cx="32%" cy="28%" r="78%"><stop offset="0%" stop-color="#ffffff"/><stop offset="65%" stop-color="#e6e6e6"/><stop offset="100%" stop-color="#b8b8b8"/></radialGradient><radialGradient id="di-nero-10" cx="32%" cy="28%" r="78%"><stop offset="0%" stop-color="#4d4d4d"/><stop offset="62%" stop-color="#1c1c1c"/><stop offset="100%" stop-color="#050505"/></radialGradient><filter id="di-shadow-10" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity=".28"/></filter></defs><rect width="336" height="336" rx="8" fill="#222"/><rect x="0" y="0" width="42" height="42" fill="#f1f1f1"/><rect x="42" y="0" width="42" height="42" fill="#1d5b3a"/><text x="46" y="12" font-size="8" font-family="Arial" fill="#d9f0e4">29</text><rect x="84" y="0" width="42" height="42" fill="#f1f1f1"/><rect x="126" y="0" width="42" height="42" fill="#1d5b3a"/><text x="130" y="12" font-size="8" font-family="Arial" fill="#d9f0e4">30</text><rect x="168" y="0" width="42" height="42" fill="#f1f1f1"/><rect x="210" y="0" width="42" height="42" fill="#1d5b3a"/><text x="214" y="12" font-size="8" font-family="Arial" fill="#d9f0e4">31</text><rect x="252" y="0" width="42" height="42" fill="#f1f1f1"/><rect x="294" y="0" width="42" height="42" fill="#1d5b3a"/><text x="298" y="12" font-size="8" font-family="Arial" fill="#d9f0e4">32</text><rect x="0" y="42" width="42" height="42" fill="#1d5b3a"/><text x="4" y="54" font-size="8" font-family="Arial" fill="#d9f0e4">25</text><rect x="42" y="42" width="42" height="42" fill="#f1f1f1"/><rect x="84" y="42" width="42" height="42" fill="#1d5b3a"/><text x="88" y="54" font-size="8" font-family="Arial" fill="#d9f0e4">26</text><rect x="126" y="42" width="42" height="42" fill="#f1f1f1"/><rect x="168" y="42" width="42" height="42" fill="#1d5b3a"/><text x="172" y="54" font-size="8" font-family="Arial" fill="#d9f0e4">27</text><rect x="210" y="42" width="42" height="42" fill="#f1f1f1"/><rect x="252" y="42" width="42" height="42" fill="#1d5b3a"/><text x="256" y="54" font-size="8" font-family="Arial" fill="#d9f0e4">28</text><rect x="294" y="42" width="42" height="42" fill="#f2c94c"/><rect x="0" y="84" width="42" height="42" fill="#f1f1f1"/><rect x="42" y="84" width="42" height="42" fill="#1d5b3a"/><text x="46" y="96" font-size="8" font-family="Arial" fill="#d9f0e4">21</text><rect x="84" y="84" width="42" height="42" fill="#f1f1f1"/><rect x="126" y="84" width="42" height="42" fill="#1d5b3a"/><text x="130" y="96" font-size="8" font-family="Arial" fill="#d9f0e4">22</text><rect x="168" y="84" width="42" height="42" fill="#f1f1f1"/><rect x="210" y="84" width="42" height="42" fill="#1d5b3a"/><text x="214" y="96" font-size="8" font-family="Arial" fill="#d9f0e4">23</text><rect x="252" y="84" width="42" height="42" fill="#f1f1f1"/><rect x="294" y="84" width="42" height="42" fill="#1d5b3a"/><text x="298" y="96" font-size="8" font-family="Arial" fill="#d9f0e4">24</text><rect x="0" y="126" width="42" height="42" fill="#1d5b3a"/><text x="4" y="138" font-size="8" font-family="Arial" fill="#d9f0e4">17</text><rect x="42" y="126" width="42" height="42" fill="#f1f1f1"/><rect x="84" y="126" width="42" height="42" fill="#1d5b3a"/><text x="88" y="138" font-size="8" font-family="Arial" fill="#d9f0e4">18</text><rect x="126" y="126" width="42" height="42" fill="#f1f1f1"/><rect x="168" y="126" width="42" height="42" fill="#1d5b3a"/><text x="172" y="138" font-size="8" font-family="Arial" fill="#d9f0e4">19</text><rect x="210" y="126" width="42" height="42" fill="#f2c94c"/><rect x="252" y="126" width="42" height="42" fill="#1d5b3a"/><text x="256" y="138" font-size="8" font-family="Arial" fill="#d9f0e4">20</text><rect x="294" y="126" width="42" height="42" fill="#f1f1f1"/><rect x="0" y="168" width="42" height="42" fill="#f1f1f1"/><rect x="42" y="168" width="42" height="42" fill="#1d5b3a"/><text x="46" y="180" font-size="8" font-family="Arial" fill="#d9f0e4">13</text><rect x="84" y="168" width="42" height="42" fill="#f1f1f1"/><rect x="126" y="168" width="42" height="42" fill="#1d5b3a"/><text x="130" y="180" font-size="8" font-family="Arial" fill="#d9f0e4">14</text><rect x="168" y="168" width="42" height="42" fill="#f1f1f1"/><rect x="210" y="168" width="42" height="42" fill="#1d5b3a"/><text x="214" y="180" font-size="8" font-family="Arial" fill="#d9f0e4">15</text><rect x="252" y="168" width="42" height="42" fill="#f1f1f1"/><rect x="294" y="168" width="42" height="42" fill="#1d5b3a"/><text x="298" y="180" font-size="8" font-family="Arial" fill="#d9f0e4">16</text><rect x="0" y="210" width="42" height="42" fill="#1d5b3a"/><text x="4" y="222" font-size="8" font-family="Arial" fill="#d9f0e4">9</text><rect x="42" y="210" width="42" height="42" fill="#f1f1f1"/><rect x="84" y="210" width="42" height="42" fill="#1d5b3a"/><text x="88" y="222" font-size="8" font-family="Arial" fill="#d9f0e4">10</text><rect x="126" y="210" width="42" height="42" fill="#f2c94c"/><rect x="168" y="210" width="42" height="42" fill="#1d5b3a"/><text x="172" y="222" font-size="8" font-family="Arial" fill="#d9f0e4">11</text><rect x="210" y="210" width="42" height="42" fill="#f1f1f1"/><rect x="252" y="210" width="42" height="42" fill="#1d5b3a"/><text x="256" y="222" font-size="8" font-family="Arial" fill="#d9f0e4">12</text><rect x="294" y="210" width="42" height="42" fill="#f1f1f1"/><rect x="0" y="252" width="42" height="42" fill="#f1f1f1"/><rect x="42" y="252" width="42" height="42" fill="#1d5b3a"/><text x="46" y="264" font-size="8" font-family="Arial" fill="#d9f0e4">5</text><rect x="84" y="252" width="42" height="42" fill="#f1f1f1"/><rect x="126" y="252" width="42" height="42" fill="#1d5b3a"/><text x="130" y="264" font-size="8" font-family="Arial" fill="#d9f0e4">6</text><rect x="168" y="252" width="42" height="42" fill="#f1f1f1"/><rect x="210" y="252" width="42" height="42" fill="#1d5b3a"/><text x="214" y="264" font-size="8" font-family="Arial" fill="#d9f0e4">7</text><rect x="252" y="252" width="42" height="42" fill="#f1f1f1"/><rect x="294" y="252" width="42" height="42" fill="#1d5b3a"/><text x="298" y="264" font-size="8" font-family="Arial" fill="#d9f0e4">8</text><rect x="0" y="294" width="42" height="42" fill="#1d5b3a"/><text x="4" y="306" font-size="8" font-family="Arial" fill="#d9f0e4">1</text><rect x="42" y="294" width="42" height="42" fill="#f2c94c"/><rect x="84" y="294" width="42" height="42" fill="#1d5b3a"/><text x="88" y="306" font-size="8" font-family="Arial" fill="#d9f0e4">2</text><rect x="126" y="294" width="42" height="42" fill="#f1f1f1"/><rect x="168" y="294" width="42" height="42" fill="#1d5b3a"/><text x="172" y="306" font-size="8" font-family="Arial" fill="#d9f0e4">3</text><rect x="210" y="294" width="42" height="42" fill="#f1f1f1"/><rect x="252" y="294" width="42" height="42" fill="#1d5b3a"/><text x="256" y="306" font-size="8" font-family="Arial" fill="#d9f0e4">4</text><rect x="294" y="294" width="42" height="42" fill="#f1f1f1"/><circle cx="63.0" cy="315.0" r="5" fill="#ffd400"/><line x1="63.0" y1="315.0" x2="147.0" y2="231.0" stroke="#ffd400" stroke-width="3" stroke-linecap="round"/><circle cx="147.0" cy="231.0" r="5" fill="#ffd400"/><line x1="147.0" y1="231.0" x2="231.0" y2="147.0" stroke="#ffd400" stroke-width="3" stroke-linecap="round"/><circle cx="231.0" cy="147.0" r="5" fill="#ffd400"/><line x1="231.0" y1="147.0" x2="315.0" y2="63.0" stroke="#ffd400" stroke-width="3" stroke-linecap="round"/><circle cx="315.0" cy="63.0" r="5" fill="#ffd400"/></svg>
       <div class="diagramma-didascalia">Schema visivo di una sequenza di salti; nella partita reale le caselle e i pezzi determinano la sequenza legale.</div>
     </div>
   </div>
 </section>
 
-<section class="sezione" id="fine">
-  <h2>Fine partita e risultato</h2>
+<section class="sezione" id="fine" aria-labelledby="titolo-fine" tabindex="-1">
+    <h2 id="titolo-fine"><span class="icona-sezione"><svg class="icona" aria-hidden="true"><use href="#i-trophy"></use></svg></span>Fine partita e risultato</h2>
   <div class="box-evidenza">
     <strong>Vittoria:</strong> si vince quando l'avversario rimane senza pezzi oppure non dispone più di alcuna mossa legale.
     L'obiettivo non è semplicemente avere più pezzi: conta riuscire a eliminare o immobilizzare quelli dell'avversario.
   </div>
 
-  <p style="margin-top:22px;">
+  <p>
     In ambito agonistico il risultato può essere una <strong>vittoria</strong>, una <strong>sconfitta</strong>
     oppure una <strong>parità</strong>. Nei tornei con il sistema tradizionale, alla vittoria vengono attribuiti
     2 punti, al pareggio 1 punto e alla sconfitta 0 punti.
   </p>
 </section>
 
-<section class="sezione" id="strategia">
-  <h2>Consigli strategici</h2>
+<section class="sezione" id="strategia" aria-labelledby="titolo-strategia" tabindex="-1">
+    <h2 id="titolo-strategia"><span class="icona-sezione"><svg class="icona" aria-hidden="true"><use href="#i-bulb"></use></svg></span>Consigli strategici</h2>
   <p>
     Nella Dama Italiana non conta soltanto quanto materiale possiedi: l'obbligo della presa fa sì che
     una posizione possa costringerti a una sequenza sfavorevole. Bisogna quindi ragionare sulla
@@ -331,12 +384,12 @@ body{margin:0;background:#fff;color:#111;font-family:Arial,Helvetica,sans-serif;
     le norme tecniche FID vigenti.
   </p>
 </section>
-
+    </div>
+  </div>
 </main>
-
 <footer class="footer">
-  <strong>GIOCHI SOCIETÀ</strong> · Dettagli del gioco Dama Italiana
+  <span>Giochi Società <b>·</b> Dama italiana</span>
+  <a href="#inizioPagina">Torna in alto <svg class="icona" aria-hidden="true"><use href="#i-up"></use></svg></a>
 </footer>
-
 </body>
 </html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="it" id="inizioPagina">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cluedo – Dettagli del gioco | Giochi Società</title>
+  <meta name="description" content="Raccogli gli indizi e scopri chi è stato, con quale arma e in quale stanza. Hai un solo tentativo per accusare.">
+  <link rel="stylesheet" href="dettagli.css?v=1">
+  <script defer src="dettagli.js?v=1"></script>
+</head>
+<body class="cluedo">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 3h12v5c0 5-3 8-6 8S6 13 6 8zm0 2H2c0 5 2 7 5 7m11-7h4c0 5-2 7-5 7M12 16v4m-5 1h10"/><path fill="currentColor" stroke="none" d="m12 5 1 2.2 2.4.3-1.8 1.7.5 2.5L12 10.5l-2.1 1.2.5-2.5-1.8-1.7L11 7.2Z"/></symbol>
+  <symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="9" r="7"/><path d="m7 14-2 8 7-4 7 4-2-8M9 9l2 2 4-4"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 11V6a3 3 0 0 0-3-3H5a3 3 0 0 0-3 3v9l4-3h3"/><path d="M21 21l-4-3h-5a3 3 0 0 1-3-3v-4a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v6z"/></symbol>
+  <symbol id="i-die" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-width="3" d="M8 8h.1M16 8h.1m-4 4h.1M8 16h.1m8 0h.1"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 17c0-3-4-4-4-8a7 7 0 0 1 14 0c0 4-4 5-4 8zm1 4h4m-2-4v-5l-2-2m2 2 2-2"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h.5M3 12h.5M3 18h.5"/></symbol>
+  <symbol id="i-move" viewBox="0 0 24 24"><path d="M3 6h11a3 3 0 0 1 0 6h-4a3 3 0 0 0 0 6h11m-4-4 4 4-4 4"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M18 12a6 6 0 1 1-12 0 6 6 0 1 1 12 0m-4 0a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0M16 16l5 5"/></symbol>
+  <symbol id="i-players" viewBox="0 0 24 24"><path d="M13 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0M2 21v-2q0-5 7-5t7 5v2M17 4q6 4 0 8m1 3q4 1 4 5v1"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></symbol>
+</svg>
+<header class="barra">
+  <div class="barra-interno">
+    <a class="marchio" href="https://solfriniluca1.wixstudio.com/giochisocieta/" target="_top">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <g transform="rotate(13 30 18)" fill="#152342">
+          <rect x="15" y="3" width="30" height="30" rx="8"/>
+          <circle cx="37" cy="11" r="2.8" fill="white"/>
+        </g>
+        <g transform="rotate(-13 19 28)" fill="#152342">
+          <rect x="3" y="12" width="32" height="32" rx="8" fill="#ffce49" stroke="white" stroke-width="2.5"/>
+          <circle cx="12.5" cy="21.5" r="2.7"/><circle cx="25.5" cy="34.5" r="2.7"/><circle cx="19" cy="28" r="2.7"/>
+        </g>
+      </svg>
+      <span>Giochi Società</span>
+    </a>
+    <nav class="testata-azioni" aria-label="Navigazione">
+      <details id="cambiaGioco">
+        <summary><svg class="icona" aria-hidden="true"><use href="#i-grid"></use></svg> <span>Cambia gioco</span><svg class="icona" aria-hidden="true"><use href="#i-down"></use></svg></summary>
+        <div class="giochi">
+          <a href="dettagli-gioco-oca.html"><span class="punto oca"></span>Gioco dell’Oca</a>
+          <a href="Dama/dettagli-dama.html"><span class="punto dama"></span>Dama italiana</a>
+          <a href="Othello/dettagliothello.html"><span class="punto othello"></span>Othello</a>
+          <a href="Scacchi/dettagli-scacchi.html"><span class="punto scacchi"></span>Scacchi</a>
+          <a href="Scopa/dettagli-scopa.html"><span class="punto scopa"></span>Scopa</a>
+          <a href="dettagli-cluedo.html" aria-current="page"><span class="punto cluedo"></span>Cluedo<svg class="icona" aria-hidden="true"><use href="#i-check"></use></svg></a>
+        </div>
+      </details>
+      <a class="gioca" href="Cluedo/" target="_top" aria-label="Gioca a Cluedo">Gioca <svg class="icona" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+    </nav>
+  </div>
+</header>
+<main>
+  <header class="copertina">
+    <svg class="illustrazione" viewBox="0 0 480 252" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="ar-gold" x2=".92" y2=".3"><stop offset="0%" stop-color="#d9770d"/><stop offset="20%" stop-color="#ffc03d"/><stop offset="40%" stop-color="#fff1a6"/><stop offset="60%" stop-color="#ffd456"/><stop offset="80%" stop-color="#f5ac22"/><stop offset="100%" stop-color="#b95511"/></linearGradient>
+        <radialGradient id="ar-white" cx=".28" cy=".2" r=".8"><stop offset="0%" stop-color="#ffffff"/><stop offset="33%" stop-color="#fffef5"/><stop offset="67%" stop-color="#fbf0d8"/><stop offset="100%" stop-color="#e5c8a9"/></radialGradient><linearGradient id="ar-ink" x2=".92" y2=".3"><stop offset="0%" stop-color="#0a1427"/><stop offset="33%" stop-color="#35466a"/><stop offset="67%" stop-color="#192743"/><stop offset="100%" stop-color="#070e21"/></linearGradient><radialGradient id="ar-seal" cx=".28" cy=".2" r=".8"><stop offset="0%" stop-color="#ff9c6f"/><stop offset="50%" stop-color="#e24b38"/><stop offset="100%" stop-color="#b52a39"/></radialGradient><linearGradient id="ar-paper" x2=".92" y2=".3"><stop offset="0%" stop-color="#f7e4bf"/><stop offset="50%" stop-color="#fff4cd"/><stop offset="100%" stop-color="#e6b676"/></linearGradient>
+        <path id="ar-star" d="M0-12Q1-1 10 0 1 1 0 12-1 1-10 0-1-1 0-12Z" fill="#ffdb72"/>
+      </defs>
+      <g fill="none" stroke="#fff">
+        <circle cx="266" cy="134" r="95" opacity=".11"/><circle cx="266" cy="134" r="132" opacity=".12"/>
+        <circle cx="266" cy="134" r="175" stroke-dasharray="4 10" opacity=".21"/>
+      </g>
+      <circle cx="266" cy="134" r="132" fill="#fff" opacity=".025"/>
+      <use href="#ar-star" x="85" y="106"/><use href="#ar-star" x="380" y="48"/>
+      <use href="#ar-star" transform="translate(143 45) scale(.5)"/><use href="#ar-star" transform="translate(433 143) scale(.65)"/>
+      <g transform="translate(216 135) rotate(-11)">
+        <rect x="-109" y="-62" width="225" height="148" rx="12" fill="#101535" opacity=".33"/>
+        <rect x="-112" y="-75" width="224" height="150" rx="12" fill="#efcb97"/>
+        <path d="m-108 70 106-85 109 85" fill="url(#ar-paper)" stroke="#cc9a5d" stroke-width="2"/>
+        <path d="M-110-66-12 11Q0 20 12 11L110-66" fill="#be8548" opacity=".45"/>
+        <path d="M-112-68Q-111-77-100-77H100Q111-77 112-68L11 2Q0 10-11 2Z" fill="url(#ar-white)" stroke="#f6dfb4" stroke-width="2"/>
+        <circle cy="6" r="29" fill="#932137"/><circle cy="3" r="28" fill="url(#ar-seal)"/>
+        <circle cy="3" r="22" fill="none" stroke="#ff9b7f" stroke-width="2"/>
+        <path d="M-5 17-3 5a8 8 0 1 1 6 0l2 12Z" fill="#811730"/>
+       </g>
+       <g transform="translate(315 97) rotate(-39)">
+        <rect x="-9" y="53" width="18" height="38" fill="url(#ar-gold)"/>
+        <rect x="-15" y="77" width="30" height="90" rx="14" fill="url(#ar-ink)" stroke="#625583" stroke-width="2"/>
+        <rect x="-16" y="78" width="32" height="13" rx="4" fill="url(#ar-gold)"/>
+        <circle r="61" fill="#5fafd7" fill-opacity=".72" stroke="#a2672b" stroke-width="14"/>
+        <circle cy="-3" r="61" fill="none" stroke="url(#ar-gold)" stroke-width="11"/>
+        <path d="M-43-17Q-34-49 2-48" fill="none" stroke="white" opacity=".76" stroke-linecap="round" stroke-width="6"/>
+        <text transform="rotate(39)" x="0" y="21" font-family="Georgia,serif" text-anchor="middle" font-size="76" font-weight="bold" fill="#fff">?</text>
+       </g>
+    </svg>
+    <div class="etichetta"><svg class="icona" aria-hidden="true"><use href="#i-book"></use></svg> Dettagli del gioco</div>
+    <h1>Cluedo</h1>
+    <p>Raccogli gli indizi e scopri chi è stato, con quale arma e in quale stanza. Hai un solo tentativo per accusare.</p>
+    <ul class="dati" aria-label="In breve">
+      <li><svg class="icona" aria-hidden="true"><use href="#i-players"></use></svg> 3–6 giocatori</li>
+      <li><svg class="icona" aria-hidden="true"><use href="#i-layers"></use></svg> 21 carte</li>
+      <li><svg class="icona" aria-hidden="true"><use href="#i-target"></use></svg> 1 accusa</li>
+    </ul>
+  </header>
+
+  <div class="contenuto">
+    <div class="strumenti">
+      <div class="comandi">
+        <div class="ricerca" role="search">
+          <svg class="icona" aria-hidden="true"><use href="#i-search"></use></svg>
+          <input type="search" id="cercaRegola" placeholder="Cerca nelle regole…" aria-label="Cerca nelle regole" autocomplete="off">
+          <button type="button" id="azzeraRicerca" aria-label="Cancella ricerca" hidden><svg class="icona" aria-hidden="true"><use href="#i-close"></use></svg></button>
+        </div>
+        <button type="button" id="apriIndice" aria-controls="indiceGuida" aria-expanded="false"><svg class="icona" aria-hidden="true"><use href="#i-list"></use></svg> Indice</button>
+      </div>
+      <nav class="indice" id="indiceGuida" aria-label="Indice della guida">
+        <h2>Indice</h2>
+        <a href="#indagine" aria-current="location"><span aria-hidden="true">01</span>L’indagine</a>
+        <a href="#preparazione"><span aria-hidden="true">02</span>Preparazione</a>
+        <a href="#spostamenti"><span aria-hidden="true">03</span>Turno e movimento</a>
+        <a href="#passaggi"><span aria-hidden="true">04</span>Passaggi segreti</a>
+        <a href="#ipotesi"><span aria-hidden="true">05</span>Formulare un’ipotesi</a>
+        <a href="#risposte"><span aria-hidden="true">06</span>Mostrare una carta</a>
+        <a href="#accusa"><span aria-hidden="true">07</span>Accusa e vittoria</a>
+      </nav>
+    </div>
+    <div class="guida">
+      <div id="esitoRicerca" role="status" hidden></div>
+        <section class="sezione" id="indagine" aria-labelledby="titolo-indagine" tabindex="-1">
+    <h2 id="titolo-indagine"><span class="icona-sezione"><svg class="icona" aria-hidden="true"><use href="#i-search"></use></svg></span>L’indagine</h2>
+    <p>La busta contiene tre carte, una per ogni domanda. Ogni carta che hai in mano o che un altro detective ti mostra esclude una possibilità. Segna gli indizi sul foglietto e formula un’accusa quando hai capito quali carte sono nella busta. Hai un solo tentativo.</p>
+  </section>
+
+  <section class="sezione" id="preparazione" aria-labelledby="titolo-preparazione" tabindex="-1">
+    <h2 id="titolo-preparazione"><span class="icona-sezione"><svg class="icona" aria-hidden="true"><use href="#i-grid"></use></svg></span>Preparazione del tavolo</h2>
+    <p>Si gioca da 3 a 6. Le sei pedine occupano le rispettive partenze, comprese quelle senza giocatore. Le sei armi iniziano in sei stanze diverse. Il gioco estrae a caso una carta da ciascuna categoria per la busta e distribuisce le altre 18, una alla volta, in senso orario. A 4 o 5 giocatori, alcuni ricevono una carta in più.</p>
+  </section>
+
+  <section class="sezione" id="spostamenti" aria-labelledby="titolo-spostamenti" tabindex="-1">
+    <h2 id="titolo-spostamenti"><span class="icona-sezione"><svg class="icona" aria-hidden="true"><use href="#i-die"></use></svg></span>Turno e movimento</h2>
+    <p>Inizia Scarlett, poi il turno passa a sinistra. Se manca Scarlett, il primo posto al tavolo è quello alla sua sinistra. Somma i due dadi e scegli una delle destinazioni illuminate. In corridoio percorri esattamente quel numero di caselle. Puoi svoltare, ma devi muoverti in orizzontale o in verticale. Non puoi passare su una casella occupata né ripassare sulla stessa casella.</p>
+  </section>
+
+  <section class="sezione" id="passaggi" aria-labelledby="titolo-passaggi" tabindex="-1">
+    <h2 id="titolo-passaggi"><span class="icona-sezione"><svg class="icona" aria-hidden="true"><use href="#i-move"></use></svg></span>Porte e passaggi segreti</h2>
+    <p>Entrare in una stanza conclude subito il movimento, anche se avanzano dei passi. La soglia della porta non conta come casella extra. Una pedina davanti a una porta blocca quel varco. Se inizi il turno in una stanza d’angolo, puoi usare il passaggio al posto dei dadi. Cucina e Studio comunicano tra loro, così come Serra e Veranda.</p>
+      <div class="passaggi" aria-label="Stanze collegate">
+        <span>Cucina <b>↔</b> Studio</span><span>Serra <b>↔</b> Veranda</span>
+      </div>
+  </section>
+
+  <section class="sezione" id="ipotesi" aria-labelledby="titolo-ipotesi" tabindex="-1">
+    <h2 id="titolo-ipotesi"><span class="icona-sezione"><svg class="icona" aria-hidden="true"><use href="#i-bulb"></use></svg></span>Formulare un’ipotesi</h2>
+    <p>Quando entri in una stanza puoi formulare un’ipotesi oppure terminare il turno. L’ipotesi riguarda sempre quella stanza. Scegli un sospettato e un’arma. Il gioco li porta lì e li lascia sul posto. Puoi nominare anche il tuo personaggio o uno senza giocatore. In una stanza possono trovarsi più pedine e armi.</p>
+      <div class="box-evidenza">Se un altro detective ha spostato la tua pedina in una stanza, al tuo prossimo turno puoi formulare subito un’ipotesi lì, senza tirare i dadi. Puoi anche scegliere di spostarti. Negli altri casi, per indagare di nuovo nella stessa stanza devi uscirne e rientrare in un turno successivo, anche se ci sono più porte.</div>
+  </section>
+
+  <section class="sezione" id="risposte" aria-labelledby="titolo-risposte" tabindex="-1">
+    <h2 id="titolo-risposte"><span class="icona-sezione"><svg class="icona" aria-hidden="true"><use href="#i-chat"></use></svg></span>Come si mostra una carta</h2>
+    <p>A partire dalla tua sinistra, ciascuno risponde in senso orario. Se non ha carte corrispondenti dice «Per me può essere». Il primo che ne possiede almeno una dice «Per me non può essere». Sceglie quale mostrarti e te ne fa vedere una sola, in privato. Annota l’indizio e termina il turno. Se nessuno può smentirti, puoi passare oppure formulare subito un’accusa.</p>
+  </section>
+
+  <section class="sezione" id="accusa" aria-labelledby="titolo-accusa" tabindex="-1">
+    <h2 id="titolo-accusa"><span class="icona-sezione"><svg class="icona" aria-hidden="true"><use href="#i-trophy"></use></svg></span>Accusa e vittoria</h2>
+    <p>Puoi accusare all’inizio del tuo turno, dopo il movimento o se nessuno smentisce la tua ipotesi. Indica un sospettato, un’arma e una stanza a scelta, anche diversa da quella in cui ti trovi. Se indovini tutti e tre gli elementi, vinci e la soluzione diventa pubblica.</p>
+      <div class="traguardo"><strong>Se sbagli l’accusa</strong><p>Guarda la soluzione in privato e tieni le tue carte. Non avrai altri turni, ma continuerai a rispondere alle ipotesi. Gli altri detective possono ancora spostare la tua pedina. Se blocca una porta, il gioco la sposta dentro la stanza per liberare il passaggio. Se tutti sbagliano, la partita finisce senza vincitori.</p></div>
+      <p class="nota-fonti">Cluedo classico Parker 00045, edizione 2006. Il tabellone e le carte sono in italiano. Le istruzioni francesi del 2006 consentono di scegliere i tre elementi dell’accusa. Il manuale Hasbro del 2003 integra i dettagli sul movimento, sulla pedina spostata da un altro detective e sulle porte da liberare. <a href="https://www.hasbro.com/common/documents/430e4f3f6bfd10148a8ef35124427085/D4D1829650569047F5A54B7284CE1E5E.pdf">Regole di movimento, pagine 8–11 (PDF in svedese)</a>.</p>
+  </section>
+    </div>
+  </div>
+</main>
+<footer class="footer">
+  <span>Giochi Società <b>·</b> Cluedo</span>
+  <a href="#inizioPagina">Torna in alto <svg class="icona" aria-hidden="true"><use href="#i-up"></use></svg></a>
+</footer>
+</body>
+</html>

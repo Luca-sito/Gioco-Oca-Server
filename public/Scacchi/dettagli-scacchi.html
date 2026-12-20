@@ -1,128 +1,147 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" id="inizioPagina">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Regole degli Scacchi, movimento dei pezzi, salto del cavallo e mosse speciali su Giochi Società.">
-<title>Scacchi - Dettagli del gioco | GIOCHI SOCIETÀ</title>
-<style>
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:#fff;color:#111;font-family:Arial,Helvetica,sans-serif;line-height:1.65}
-.header{background:#111;color:#fff;border-bottom:4px solid #ffd400;padding:28px 20px}
-.header-inner{width:min(1120px,calc(100% - 32px));margin:0 auto}
-.brand{display:inline-block;color:#ffd400;font-size:14px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
-.header h1{margin:0;font-size:clamp(30px,5vw,48px);line-height:1.1;font-weight:900}
-.header p{margin:10px 0 0;color:#ccc;font-size:15px}
-.container{width:min(1120px,calc(100% - 32px));margin:0 auto;padding:45px 0 70px}
-.indice{background:#111;border-radius:16px;padding:24px;margin-bottom:36px;border-left:6px solid #ffd400}
-.indice h2{margin:0 0 14px;color:#ffd400;font-size:18px}
-.indice-griglia{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 24px}
-.indice a{display:block;color:#fff;text-decoration:none;padding:7px 0;font-size:14px;transition:color .2s}
-.indice a:hover{color:#ffd400}
-.sezione{margin-bottom:46px}
-.sezione h2{position:relative;margin:0 0 18px;padding-bottom:10px;font-size:27px;line-height:1.2;font-weight:900;text-transform:uppercase}
-.sezione h2::after{content:"";display:block;width:62px;height:4px;background:#ffd400;margin-top:10px}
-.sezione p{margin:0 0 16px;font-size:16px}
-.introduzione{background:#f6f6f6;border:1px solid #ddd;border-radius:16px;padding:24px;margin-bottom:28px}
-.introduzione p:last-child{margin-bottom:0}
-.due-colonne{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:center}
-.diagramma-box{background:#fff;border:1px solid #ddd;border-radius:16px;padding:18px;text-align:center}
-.diagramma-box svg{width:100%;height:auto;max-width:336px;display:block;margin:0 auto}
-.diagramma-didascalia{margin-top:10px;color:#555;font-size:13px;font-weight:700}
-.diagramma-doppio{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
-.diagramma-doppio svg{width:100%;height:auto;display:block}
-.diagramma-freccia{color:#ffd400;font-size:30px;font-weight:900}
-.regola{display:flex;align-items:flex-start;gap:16px;padding:18px 0;border-bottom:1px solid #e4e4e4}
-.regola:last-child{border-bottom:none}
-.regola-numero{flex:0 0 42px;width:42px;height:42px;border-radius:12px;background:#ffd400;color:#111;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px}
-.regola-testo{flex:1;font-size:16px}
-.box-evidenza{background:#111;color:#fff;border-radius:16px;padding:26px;border-left:6px solid #ffd400}
-.box-evidenza strong{color:#ffd400}
-.caselle-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.casella{background:#fff;border:1px solid #ddd;border-radius:14px;padding:18px;display:flex;gap:14px;align-items:flex-start;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
-.casella:hover{transform:translateY(-2px);border-color:#ffd400;box-shadow:0 8px 24px rgba(0,0,0,.08)}
-.casella-numero{flex:0 0 48px;width:48px;height:48px;background:#111;color:#ffd400;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900}
-.casella-testo{flex:1;font-size:15px}
-.casella-testo strong{display:block;margin-bottom:3px;color:#111}
-.priorita{counter-reset:p;list-style:none;margin:0;padding:0}
-.priorita li{counter-increment:p;position:relative;padding:15px 18px 15px 60px;border:1px solid #ddd;border-radius:12px;margin-bottom:10px;background:#fafafa}
-.priorita li::before{content:counter(p);position:absolute;left:16px;top:13px;width:30px;height:30px;border-radius:9px;background:#111;color:#ffd400;display:flex;align-items:center;justify-content:center;font-weight:900}
-.notazione{display:inline-block;background:#111;color:#ffd400;padding:3px 8px;border-radius:7px;font-weight:800;font-family:Consolas,monospace}
-.footer{background:#111;color:#aaa;text-align:center;padding:28px 20px;border-top:4px solid #ffd400;font-size:13px}
-.footer strong{color:#ffd400}
-.nota-fonti{font-size:13px;color:#666;border-top:1px solid #ddd;padding-top:16px;margin-top:22px}
-@media(max-width:760px){
-.container{padding-top:30px}
-.caselle-grid,.indice-griglia{grid-template-columns:1fr}
-.due-colonne{grid-template-columns:1fr}
-.diagramma-box svg{max-width:290px}
-.regola{gap:12px}
-.regola-numero{flex-basis:38px;width:38px;height:38px;border-radius:10px}
-.sezione h2{font-size:23px}
-.sezione p,.regola-testo{font-size:15px}
-}
-@media(max-width:480px){
-.header{padding:22px 16px}
-.container{width:min(100% - 22px,1120px)}
-.indice,.introduzione,.box-evidenza{padding:18px}
-.casella{padding:14px}
-}
-:focus-visible{outline:2px solid #9a7600;outline-offset:3px}
-.indice a:focus-visible{outline-color:#ffd400}
-.diagramma-box{margin:0}
-.simbolo{font-family:"Segoe UI Symbol","Apple Symbols","DejaVu Sans",serif}
-.scacchiera-schema{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));width:100%;max-width:336px;margin:auto;border:2px solid #222;border-radius:5px;overflow:hidden}
-.scacchiera-schema span{display:grid;position:relative;place-items:center;aspect-ratio:1;font-size:clamp(17px,4vw,29px);line-height:1}
-.scacchiera-schema .chiara{background:#f1f1f1;color:#234b37}
-.scacchiera-schema .scura{background:#1d5b3a;color:#e8f2e8}
-.scacchiera-schema .bianco{color:#fff;text-shadow:0 1px 2px #111,0 0 1px #111}
-.scacchiera-schema .nero{color:#111;text-shadow:0 0 2px #fff}
-.scacchiera-schema small{position:absolute;font:700 8px Arial,Helvetica,sans-serif}
-.scacchiera-schema .traversa{top:3px;left:3px}
-.scacchiera-schema .colonna{right:3px;bottom:3px}
-.scacchiera-schema .arrivo::after{content:"";width:32%;aspect-ratio:1;border-radius:50%;background:#ffd400;border:1px solid #624800}
-.dopo-evidenza{padding-top:22px}
-@media(max-width:760px){.scacchiera-schema{max-width:290px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.indice a,.casella{transition:none}}
-</style>
-<script defer src="/natale/inverno.js?v=1"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scacchi – Dettagli del gioco | Giochi Società</title>
+  <meta name="description" content="Dai scacco matto al re avversario. Per riuscirci, attaccalo senza lasciargli una via di salvezza.">
+  <link rel="stylesheet" href="../dettagli.css?v=1">
+  <script defer src="../dettagli.js?v=1"></script>
 </head>
-<body>
-
-<header class="header">
-  <div class="header-inner">
-    <div class="brand">GIOCHI SOCIETÀ</div>
-    <h1>SCACCHI</h1>
-    <p>Dettagli, regole, movimento dei pezzi e strategie per iniziare.</p>
+<body class="scacchi">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 3h12v5c0 5-3 8-6 8S6 13 6 8zm0 2H2c0 5 2 7 5 7m11-7h4c0 5-2 7-5 7M12 16v4m-5 1h10"/><path fill="currentColor" stroke="none" d="m12 5 1 2.2 2.4.3-1.8 1.7.5 2.5L12 10.5l-2.1 1.2.5-2.5-1.8-1.7L11 7.2Z"/></symbol>
+  <symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="9" r="7"/><path d="m7 14-2 8 7-4 7 4-2-8M9 9l2 2 4-4"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 11V6a3 3 0 0 0-3-3H5a3 3 0 0 0-3 3v9l4-3h3"/><path d="M21 21l-4-3h-5a3 3 0 0 1-3-3v-4a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v6z"/></symbol>
+  <symbol id="i-die" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-width="3" d="M8 8h.1M16 8h.1m-4 4h.1M8 16h.1m8 0h.1"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 17c0-3-4-4-4-8a7 7 0 0 1 14 0c0 4-4 5-4 8zm1 4h4m-2-4v-5l-2-2m2 2 2-2"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h.5M3 12h.5M3 18h.5"/></symbol>
+  <symbol id="i-move" viewBox="0 0 24 24"><path d="M3 6h11a3 3 0 0 1 0 6h-4a3 3 0 0 0 0 6h11m-4-4 4 4-4 4"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M18 12a6 6 0 1 1-12 0 6 6 0 1 1 12 0m-4 0a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0M16 16l5 5"/></symbol>
+  <symbol id="i-players" viewBox="0 0 24 24"><path d="M13 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0M2 21v-2q0-5 7-5t7 5v2M17 4q6 4 0 8m1 3q4 1 4 5v1"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></symbol>
+</svg>
+<header class="barra">
+  <div class="barra-interno">
+    <a class="marchio" href="https://solfriniluca1.wixstudio.com/giochisocieta/" target="_top">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <g transform="rotate(13 30 18)" fill="#152342">
+          <rect x="15" y="3" width="30" height="30" rx="8"/>
+          <circle cx="37" cy="11" r="2.8" fill="white"/>
+        </g>
+        <g transform="rotate(-13 19 28)" fill="#152342">
+          <rect x="3" y="12" width="32" height="32" rx="8" fill="#ffce49" stroke="white" stroke-width="2.5"/>
+          <circle cx="12.5" cy="21.5" r="2.7"/><circle cx="25.5" cy="34.5" r="2.7"/><circle cx="19" cy="28" r="2.7"/>
+        </g>
+      </svg>
+      <span>Giochi Società</span>
+    </a>
+    <nav class="testata-azioni" aria-label="Navigazione">
+      <details id="cambiaGioco">
+        <summary><svg class="icona" aria-hidden="true"><use href="#i-grid"></use></svg> <span>Cambia gioco</span><svg class="icona" aria-hidden="true"><use href="#i-down"></use></svg></summary>
+        <div class="giochi">
+          <a href="../dettagli-gioco-oca.html"><span class="punto oca"></span>Gioco dell’Oca</a>
+          <a href="../Dama/dettagli-dama.html"><span class="punto dama"></span>Dama italiana</a>
+          <a href="../Othello/dettagliothello.html"><span class="punto othello"></span>Othello</a>
+          <a href="dettagli-scacchi.html" aria-current="page"><span class="punto scacchi"></span>Scacchi<svg class="icona" aria-hidden="true"><use href="#i-check"></use></svg></a>
+          <a href="../Scopa/dettagli-scopa.html"><span class="punto scopa"></span>Scopa</a>
+          <a href="../dettagli-cluedo.html"><span class="punto cluedo"></span>Cluedo</a>
+        </div>
+      </details>
+      <a class="gioca" href="stanzescacchi.html" target="_top" aria-label="Gioca a Scacchi">Gioca <svg class="icona" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+    </nav>
   </div>
 </header>
+<main>
+  <header class="copertina">
+    <svg class="illustrazione" viewBox="0 0 480 252" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="ar-gold" x2=".92" y2=".3"><stop offset="0%" stop-color="#d9770d"/><stop offset="20%" stop-color="#ffc03d"/><stop offset="40%" stop-color="#fff1a6"/><stop offset="60%" stop-color="#ffd456"/><stop offset="80%" stop-color="#f5ac22"/><stop offset="100%" stop-color="#b95511"/></linearGradient>
+        <linearGradient id="ar-ink" x2=".92" y2=".3"><stop offset="0%" stop-color="#0a1427"/><stop offset="33%" stop-color="#35466a"/><stop offset="67%" stop-color="#192743"/><stop offset="100%" stop-color="#070e21"/></linearGradient>
+      <linearGradient id="ar-ivory" x2=".92" y2=".3"><stop offset="0%" stop-color="#b7c8e8"/><stop offset="25%" stop-color="#fffdf9"/><stop offset="50%" stop-color="#fff8ea"/><stop offset="75%" stop-color="#f3e0c3"/><stop offset="100%" stop-color="#a4846a"/></linearGradient>
+      <radialGradient id="ar-black" cx=".28" cy=".2" r=".8"><stop offset="0%" stop-color="#8c9ec4"/><stop offset="33%" stop-color="#364764"/><stop offset="67%" stop-color="#17233c"/><stop offset="100%" stop-color="#0a1021"/></radialGradient>
+      <radialGradient id="ar-white" cx=".28" cy=".2" r=".8"><stop offset="0%" stop-color="#ffffff"/><stop offset="33%" stop-color="#fffef5"/><stop offset="67%" stop-color="#fbf0d8"/><stop offset="100%" stop-color="#e5c8a9"/></radialGradient>
+        <path id="ar-star" d="M0-12Q1-1 10 0 1 1 0 12-1 1-10 0-1-1 0-12Z" fill="#ffdb72"/>
+      </defs>
+      <g fill="none" stroke="#fff">
+        <circle cx="266" cy="134" r="95" opacity=".11"/><circle cx="266" cy="134" r="132" opacity=".12"/>
+        <circle cx="266" cy="134" r="175" stroke-dasharray="4 10" opacity=".21"/>
+      </g>
+      <circle cx="266" cy="134" r="132" fill="#fff" opacity=".025"/>
+      <use href="#ar-star" x="85" y="106"/><use href="#ar-star" x="380" y="48"/>
+      <use href="#ar-star" transform="translate(143 45) scale(.5)"/><use href="#ar-star" transform="translate(433 143) scale(.65)"/>
+      <g transform="translate(254 183) scale(1 .36) rotate(45)">
+      <rect x="-155" y="-155" width="310" height="310" rx="26" fill="#0b1331" opacity=".35"/>
+      <rect x="-168" y="-168" width="310" height="310" rx="22" fill="#0a1a33"/>
+      <rect x="-186" y="-186" width="310" height="310" rx="22" fill="#453e83" stroke="#907ed4" stroke-width="2"/>
+      <path fill="#907ed4" d="M-108-185h77v77h-77zm154 0h57q20 0 20 20v57H46zm-231 77h77v77h-77zm154 0h77v77h-77zm-77 77h77v77h-77zm154 0h77v77H46zm-231 77h77v77h-57q-20 0-20-20zm154 0h77v77h-77z"/>
+      </g><g transform="translate(336 142) scale(.8)">
+       <ellipse cx="6" cy="6" rx="59" ry="15" opacity=".38" fill="#05122e"/><path d="M-54-8V1C-54 21 54 21 54 1V-8L42-20H-42Z" fill="url(#ar-ink)"/><ellipse cy="-18" rx="43" ry="11" fill="url(#ar-black)"/>
+       <path d="M-37-22Q-23-37-27-105H27Q23-37 37-22Q0-8-37-22Z" fill="url(#ar-ink)"/>
+       <path d="M-42-104l-4-34h18l1 14h17v-14h20v14h17l1-14h18l-4 34Q0-85-42-104" fill="url(#ar-ink)" stroke="#737ba3" stroke-width="1.4"/>
+       <ellipse cy="-103" rx="42" ry="7" fill="url(#ar-ink)"/>
+       </g>
+       <g transform="translate(204 193)">
+        <ellipse cx="6" cy="6" rx="59" ry="15" opacity=".38" fill="#05122e"/><path d="M-54-8V1C-54 21 54 21 54 1V-8L42-20H-42Z" fill="url(#ar-ivory)"/><ellipse cy="-18" rx="43" ry="11" fill="url(#ar-white)"/>
+        <path d="M-40-18Q-48-50-14-79C3-93-10-118-6-127L-26-111C-55-93-70-91-72-111L-49-151Q-38-164-20-160l4-16 21 16Q57-140 55-72L42-20Q2-6-40-18Z" fill="url(#ar-ivory)" stroke="#fdf1cf" stroke-width="2.5"/>
+        <path d="M-1-151Q45-127 46-76L37-28Q32-42 26-55Q49-107-1-151Z" fill="#c6a585"/>
+        <path d="M8-142Q32-102 5-78T-25-30L22-29Q7-51 26-83Q34-116 8-142" fill="url(#ar-white)"/>
+        <path d="M-39-136l11-3-7 7z" fill="#342b3b"/><circle cx="-60" cy="-111" r="2.3" fill="#a4846a"/>
+        <path d="M-43-19Q0-6 43-19" stroke="url(#ar-gold)" stroke-width="7" fill="none" stroke-linecap="round"/>
+       </g>
+    </svg>
+    <div class="etichetta"><svg class="icona" aria-hidden="true"><use href="#i-book"></use></svg> Dettagli del gioco</div>
+    <h1>Scacchi</h1>
+    <p>Dai scacco matto al re avversario. Per riuscirci, attaccalo senza lasciargli una via di salvezza.</p>
+    <ul class="dati" aria-label="In breve">
+      <li><svg class="icona" aria-hidden="true"><use href="#i-players"></use></svg> 2 giocatori</li>
+      <li><svg class="icona" aria-hidden="true"><use href="#i-grid"></use></svg> 8 × 8 caselle</li>
+      <li><svg class="icona" aria-hidden="true"><use href="#i-layers"></use></svg> 32 pezzi</li>
+    </ul>
+  </header>
 
-<main class="container">
-  <nav class="indice" aria-label="Indice dei dettagli">
-    <h2>INDICE</h2>
-    <div class="indice-griglia">
-      <a href="#gioco">Scacchi</a>
-      <a href="#materiale">Materiale e disposizione iniziale</a>
-      <a href="#regole">Regole del gioco</a>
-      <a href="#movimento">Movimento dei pezzi</a>
-      <a href="#cavallo">Il salto del cavallo</a>
-      <a href="#speciali">Mosse speciali</a>
-      <a href="#fine">Fine partita e risultato</a>
-      <a href="#strategia">Consigli strategici</a>
+  <div class="contenuto">
+    <div class="strumenti">
+      <div class="comandi">
+        <div class="ricerca" role="search">
+          <svg class="icona" aria-hidden="true"><use href="#i-search"></use></svg>
+          <input type="search" id="cercaRegola" placeholder="Cerca nelle regole…" aria-label="Cerca nelle regole" autocomplete="off">
+          <button type="button" id="azzeraRicerca" aria-label="Cancella ricerca" hidden><svg class="icona" aria-hidden="true"><use href="#i-close"></use></svg></button>
+        </div>
+        <button type="button" id="apriIndice" aria-controls="indiceGuida" aria-expanded="false"><svg class="icona" aria-hidden="true"><use href="#i-list"></use></svg> Indice</button>
+      </div>
+      <nav class="indice" id="indiceGuida" aria-label="Indice della guida">
+        <h2>Indice</h2>
+        <a href="#gioco" aria-current="location"><span aria-hidden="true">01</span>Il gioco</a>
+        <a href="#materiale"><span aria-hidden="true">02</span>Preparazione</a>
+        <a href="#regole"><span aria-hidden="true">03</span>Regole del gioco</a>
+        <a href="#movimento"><span aria-hidden="true">04</span>Movimento dei pezzi</a>
+        <a href="#cavallo"><span aria-hidden="true">05</span>Il salto del cavallo</a>
+        <a href="#speciali"><span aria-hidden="true">06</span>Mosse speciali</a>
+        <a href="#fine"><span aria-hidden="true">07</span>Fine partita</a>
+        <a href="#strategia"><span aria-hidden="true">08</span>Strategie</a>
+      </nav>
     </div>
-  </nav>
-
-  <section class="sezione" id="gioco">
-    <h2>Scacchi</h2>
+    <div class="guida">
+      <div id="esitoRicerca" role="status" hidden></div>
+      <section class="sezione" id="gioco" aria-labelledby="titolo-gioco" tabindex="-1">
+    <h2 id="titolo-gioco"><span class="icona-sezione"><svg class="icona" aria-hidden="true"><use href="#i-book"></use></svg></span>Il gioco</h2>
     <div class="introduzione">
       <p>Due giocatori si affrontano su una <strong>scacchiera di 64 caselle</strong>, con 16 pezzi bianchi e 16 neri. Il Bianco muove per primo e poi i giocatori si alternano.</p>
       <p>L’obiettivo è dare <strong>scacco matto</strong>. Il re avversario è sotto attacco e il suo giocatore non ha più una mossa legale per metterlo al sicuro.</p>
     </div>
   </section>
 
-  <section class="sezione" id="materiale">
-    <h2>Materiale e disposizione iniziale</h2>
+  <section class="sezione" id="materiale" aria-labelledby="titolo-materiale" tabindex="-1">
+    <h2 id="titolo-materiale"><span class="icona-sezione"><svg class="icona" aria-hidden="true"><use href="#i-grid"></use></svg></span>Materiale e disposizione iniziale</h2>
     <div class="due-colonne">
       <div>
         <p>Ogni giocatore dispone di un re, una donna, due torri, due alfieri, due cavalli e otto pedoni. La casella d’angolo in basso a destra è chiara.</p>
@@ -201,15 +220,15 @@ body{margin:0;background:#fff;color:#111;font-family:Arial,Helvetica,sans-serif;
     </div>
   </section>
 
-  <section class="sezione" id="regole">
-    <h2>Regole del gioco</h2>
+  <section class="sezione" id="regole" aria-labelledby="titolo-regole" tabindex="-1">
+    <h2 id="titolo-regole"><span class="icona-sezione"><svg class="icona" aria-hidden="true"><use href="#i-list"></use></svg></span>Regole del gioco</h2>
     <div class="regola"><span class="regola-numero" aria-hidden="true">1</span><div class="regola-testo"><strong>Muovi un pezzo alla volta.</strong> Durante il tuo turno seleziona un tuo pezzo. La scacchiera evidenzia le destinazioni legali.</div></div>
     <div class="regola"><span class="regola-numero" aria-hidden="true">2</span><div class="regola-testo"><strong>Cattura occupando la casella avversaria.</strong> Il pezzo catturato esce dalla scacchiera. Il pedone avanza dritto e cattura in diagonale.</div></div>
     <div class="regola"><span class="regola-numero" aria-hidden="true">3</span><div class="regola-testo"><strong>Tieni al sicuro il tuo re.</strong> Una mossa è illegale se lascia il tuo re sotto attacco. Se sei in scacco, devi risolverlo con la mossa successiva.</div></div>
   </section>
 
-  <section class="sezione" id="movimento">
-    <h2>Movimento dei pezzi</h2>
+  <section class="sezione" id="movimento" aria-labelledby="titolo-movimento" tabindex="-1">
+    <h2 id="titolo-movimento"><span class="icona-sezione"><svg class="icona" aria-hidden="true"><use href="#i-move"></use></svg></span>Movimento dei pezzi</h2>
     <div class="caselle-grid">
       <article class="casella"><span class="casella-numero simbolo" aria-hidden="true">♚</span><div class="casella-testo"><strong>Re</strong>Una casella in qualsiasi direzione, purché la casella di arrivo sia al sicuro.</div></article>
       <article class="casella"><span class="casella-numero simbolo" aria-hidden="true">♛</span><div class="casella-testo"><strong>Donna</strong>In orizzontale, in verticale o in diagonale, finché il percorso è libero.</div></article>
@@ -220,8 +239,8 @@ body{margin:0;background:#fff;color:#111;font-family:Arial,Helvetica,sans-serif;
     </div>
   </section>
 
-  <section class="sezione" id="cavallo">
-    <h2>Il salto del cavallo</h2>
+  <section class="sezione" id="cavallo" aria-labelledby="titolo-cavallo" tabindex="-1">
+    <h2 id="titolo-cavallo"><span class="icona-sezione"><svg class="icona" aria-hidden="true"><use href="#i-move"></use></svg></span>Il salto del cavallo</h2>
     <div class="due-colonne">
       <div>
         <p>Per trovare la casella di arrivo, conta <strong>due caselle in una direzione e una di lato</strong>. Le caselle tra partenza e arrivo possono essere occupate. Puoi atterrare su una casella libera o catturare un pezzo avversario.</p>
@@ -299,8 +318,8 @@ body{margin:0;background:#fff;color:#111;font-family:Arial,Helvetica,sans-serif;
     </div>
   </section>
 
-  <section class="sezione" id="speciali">
-    <h2>Mosse speciali</h2>
+  <section class="sezione" id="speciali" aria-labelledby="titolo-speciali" tabindex="-1">
+    <h2 id="titolo-speciali"><span class="icona-sezione"><svg class="icona" aria-hidden="true"><use href="#i-grid"></use></svg></span>Mosse speciali</h2>
     <ol class="priorita">
       <li><strong>Arrocco.</strong> Il re si sposta di due caselle verso una torre e la torre gli passa accanto, dall’altro lato. Il re e quella torre devono essere alla loro prima mossa e lo spazio tra loro deve essere libero. Il re deve partire, passare e arrivare su caselle al sicuro.</li>
       <li><strong>Promozione.</strong> Arrivato all’ultima traversa, il pedone diventa una donna, una torre, un alfiere o un cavallo a tua scelta.</li>
@@ -308,8 +327,8 @@ body{margin:0;background:#fff;color:#111;font-family:Arial,Helvetica,sans-serif;
     </ol>
   </section>
 
-  <section class="sezione" id="fine">
-    <h2>Fine partita e risultato</h2>
+  <section class="sezione" id="fine" aria-labelledby="titolo-fine" tabindex="-1">
+    <h2 id="titolo-fine"><span class="icona-sezione"><svg class="icona" aria-hidden="true"><use href="#i-trophy"></use></svg></span>Fine partita e risultato</h2>
     <div class="box-evidenza">
       <strong>Scacco matto.</strong> Il re è minacciato e il giocatore di turno non ha una mossa legale per salvarlo. Vince l’avversario.
     </div>
@@ -317,8 +336,8 @@ body{margin:0;background:#fff;color:#111;font-family:Arial,Helvetica,sans-serif;
     <p>Il tempo scelto quando crei il tavolo si applica a ogni mossa. Scade il tempo, vince l’avversario.</p>
   </section>
 
-  <section class="sezione" id="strategia">
-    <h2>Consigli strategici</h2>
+  <section class="sezione" id="strategia" aria-labelledby="titolo-strategia" tabindex="-1">
+    <h2 id="titolo-strategia"><span class="icona-sezione"><svg class="icona" aria-hidden="true"><use href="#i-bulb"></use></svg></span>Consigli strategici</h2>
     <div class="caselle-grid">
       <article class="casella"><span class="casella-numero" aria-hidden="true">◆</span><div class="casella-testo"><strong>Controlla il centro</strong>All’inizio cerca di mettere i pedoni e i pezzi in condizione di controllare le caselle centrali.</div></article>
       <article class="casella"><span class="casella-numero" aria-hidden="true">⇄</span><div class="casella-testo"><strong>Sviluppa cavalli e alfieri</strong>Portali in gioco presto, dove possono difendere più caselle e aiutarsi.</div></article>
@@ -327,11 +346,12 @@ body{margin:0;background:#fff;color:#111;font-family:Arial,Helvetica,sans-serif;
     </div>
     <p class="nota-fonti">Le regole dei pezzi e le condizioni di fine partita sono spiegate in <a href="https://handbook.fide.com/chapter/E012023">Laws of Chess della FIDE</a>.</p>
   </section>
+    </div>
+  </div>
 </main>
-
 <footer class="footer">
-  <strong>GIOCHI SOCIETÀ</strong> · Dettagli del gioco Scacchi
+  <span>Giochi Società <b>·</b> Scacchi</span>
+  <a href="#inizioPagina">Torna in alto <svg class="icona" aria-hidden="true"><use href="#i-up"></use></svg></a>
 </footer>
-
 </body>
 </html>

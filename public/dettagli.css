@@ -1,0 +1,280 @@
+:root {
+  color-scheme: light;
+  --ink: #14213b;
+  --testo: #354560;
+  --secondario: #576986;
+  --linea: #dfe6f0;
+  --oro: #ffd357;
+  --chiaro: #f4f7fc;
+  --ombra: 0 4px 14px #19345605;
+  --spazio: 26px;
+}
+* {box-sizing: border-box}
+[hidden] {display: none !important}
+body {
+  margin: 0; color: var(--ink); background: #f4f6fb;
+  font: 16px/1.65 "Segoe UI", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.oca {--brand: #2252ca; --pallido: #eaf1ff; --sfondo: #214996}
+.dama {--brand: #a23832; --pallido: #fff0ec; --sfondo: #893948}
+.othello {--brand: #056b59; --pallido: #e1f7f1; --sfondo: #07695e}
+.scacchi {--brand: #5842b5; --pallido: #f0edff; --sfondo: #4a3e98}
+.scopa {--brand: #096285; --pallido: #e3f5fc; --sfondo: #126987}
+.cluedo {--brand: #86357c; --pallido: #faeaf8; --sfondo: #75366c}
+h1,h2,p,ul,ol,figure {margin: 0}
+h1,h2 {line-height: 1.18; letter-spacing: -.032em}
+a {color: inherit; text-decoration: none}
+button,input,summary {font: inherit; color: inherit; min-width: 0}
+button {border: none; background: none; padding: 0}
+button,summary {cursor: pointer}
+button:disabled {opacity: .6; cursor: default}
+:focus-visible {outline: 3px solid #3377ee; outline-offset: 3px}
+.icona {
+  display: inline-block; flex: none; width: 1.25em; height: 1.25em;
+  stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linejoin: round; stroke-linecap: round; vertical-align: middle;
+}
+.barra-interno,main,.footer {width: min(1120px,94%); margin-inline: auto}
+.barra {position: relative; z-index: 4; background: white; border-bottom: 1px solid var(--linea)}
+.barra-interno,.marchio,.testata-azioni,.gioca,summary,.giochi a,.etichetta,.dati,.dati li,
+.comandi,.ricerca,.indice a,.sezione h2,.footer,.footer a {
+  display: flex; align-items: center; gap: 9px;
+}
+.barra-interno {min-height: 74px; justify-content: space-between}
+.marchio {font-size: 22px; font-weight: 800; letter-spacing: -.045em; line-height: 1; flex: none}
+.marchio svg {width: 43px; height: 43px}
+.testata-azioni {gap: 23px; font-size: 14px; font-weight: 650}
+.gioca {
+  background: var(--oro); color: var(--ink); border-radius: 12px; padding: 10px 20px;
+  min-height: 44px; font-weight: 700; justify-content: center;
+}
+.gioca:hover {background: #ffca33}
+#cambiaGioco {position: relative}
+summary {list-style: none; min-height: 44px; color: #354763}
+summary::-webkit-details-marker {display: none}
+summary .icona:last-child {width: 16px}
+summary:hover,details[open] summary {color: var(--brand)}
+details[open] summary .icona:last-child {transform: rotate(180deg)}
+.giochi {
+  position: absolute; top: calc(100% + 8px); right: 0; padding: 7px;
+  width: 228px; background: white; border-radius: 15px; border: 1px solid var(--linea);
+  box-shadow: 0 10px 36px #0f244629;
+}
+.giochi a {gap: 12px; padding: 10px 13px; border-radius: 10px}
+.giochi a:hover {background: var(--chiaro)}
+.giochi a[aria-current] {background: var(--pallido); color: var(--brand)}
+.giochi .icona {margin-left: auto}
+.punto {width: 10px; height: 10px; border-radius: 50%; background: var(--brand)}
+.copertina {
+  position: relative; margin: 24px auto; isolation: isolate; overflow: hidden;
+  padding: 32px 42% 33px 4%; border-radius: 24px; color: white;
+  background: linear-gradient(108deg,#101d37 5%,#142544 34%,var(--sfondo));
+}
+.illustrazione {
+  position: absolute; z-index: -1; height: 100%; max-width: 48%;
+  right: 1%; top: 50%; transform: translateY(-50%);
+}
+.etichetta {font-size: 12px; font-weight: 750; color: var(--oro); text-transform: uppercase; letter-spacing: .115em}
+.etichetta .icona {width: 19px; height: 19px}
+h1 {font-size: clamp(40px,4.4vw,48px); font-weight: 760; margin: 8px 0 9px; letter-spacing: -.045em}
+.copertina p {max-width: 540px; font-size: 17px; color: #e5eeff; line-height: 1.5; text-wrap: pretty}
+.dati {flex-wrap: wrap; gap: 10px 0; list-style: none; padding: 0; margin-top: 21px; font-weight: 600; font-size: 14px}
+.dati li {gap: 8px; line-height: 1.4}
+.dati li + li {border-left: 1px solid #ffffff47; padding-left: 18px; margin-left: 18px}
+.dati .icona {width: 19px; height: 19px; color: #d6e5ff}
+.contenuto {display: grid; align-items: start; grid-template-columns: 286px minmax(0,1fr); gap: 24px; scroll-margin-top: 14px}
+.strumenti,.sezione,#esitoRicerca {
+  border-radius: 18px; background: white; box-shadow: var(--ombra); border: 1px solid var(--linea);
+}
+.strumenti {position: sticky; top: 16px; max-height: calc(100dvh - 32px); overflow: auto; padding: 17px 15px 15px}
+.comandi {display: none}
+.con-js .comandi {display: flex}
+.ricerca {background: var(--chiaro); padding-inline: 12px; border-radius: 11px; border: 1px solid var(--linea); color: var(--secondario); flex: 1; min-width: 0}
+.ricerca:focus-within {box-shadow: 0 0 0 2px var(--brand)}
+#cercaRegola {color: var(--ink); width: 100%; outline: 0; border: 0; padding: 0; font-size: 15px; background: none; height: 43px}
+#cercaRegola::-webkit-search-cancel-button {display: none}
+#cercaRegola::placeholder {color: #62728d; opacity: 1}
+#azzeraRicerca {display: grid; place-items: center; min-width: 32px; height: 32px; margin-right: -6px; border-radius: 8px}
+#azzeraRicerca:hover {color: var(--brand); background: var(--pallido)}
+#apriIndice {display: none}
+.indice h2 {margin: 19px 12px 10px; font-size: 14px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--secondario)}
+.indice a {
+  color: #354763; padding: 11px 12px; border-radius: 11px; font-size: 14px;
+  line-height: 1.35; min-height: 45px; font-weight: 600; margin-top: 3px; gap: 13px;
+}
+.indice a span {font-size: 13px; color: #667995; font-weight: 550; font-variant-numeric: tabular-nums}
+.indice a:hover {background: var(--chiaro)}
+.indice a[aria-current] {background: var(--pallido); color: var(--brand); font-weight: 700}
+.indice a[aria-current] span {color: inherit; font-weight: 700}
+.guida {display: grid; gap: 17px; grid-template-columns: minmax(0,1fr); min-width: 0; container: guida / inline-size}
+#esitoRicerca {padding: 15px var(--spazio); color: var(--secondario); font-size: 15px; font-weight: 600}
+mark {background: #ffe085; color: #232c40; border-radius: 3px}
+.sezione {
+  padding: var(--spazio); color: var(--testo); min-width: 0; scroll-margin-top: 18px;
+  outline: none; overflow-wrap: anywhere;
+}
+.sezione h2 {font-size: 23px; gap: 12px; color: var(--ink); margin-bottom: 17px}
+.icona-sezione {display: grid; place-items: center; flex: none; color: var(--brand); background: var(--pallido); border-radius: 12px; width: 41px; height: 41px}
+.icona-sezione .icona {width: 23px; height: 23px}
+.sezione strong {font-weight: 670; color: var(--ink)}
+.sezione a:not(.gioca) {font-weight: 600; color: var(--brand); text-decoration: underline; text-underline-offset: 3px}
+.sezione > :not(h2) + :not(.regola),.sezione p + p {margin-top: 16px}
+.sezione p {text-wrap: pretty}
+.sezione .nota-fonti {padding-top: 18px; border-top: 1px solid var(--linea); color: var(--secondario); font-size: 14px}
+.regola {display: flex; gap: 14px; align-items: flex-start}
+.regola + .regola {border-top: 1px solid var(--linea); margin-top: 15px; padding-top: 15px}
+.regola-numero,.casella-numero,.priorita > li::before {
+  width: 34px; min-height: 34px; display: grid; place-items: center; flex: none;
+  border-radius: 10px; color: var(--brand); background: var(--pallido); font-weight: 700;
+  font-size: 15px; line-height: 1;
+}
+.regola-testo {padding-top: 3px}
+.priorita {list-style: none; counter-reset: ordine; padding: 0}
+.priorita > li {position: relative; padding: 4px 0 0 47px; min-height: 38px; counter-increment: ordine}
+.priorita > li::before {content: counter(ordine); position: absolute; top: 0; left: 0}
+.priorita > li + li,.punti li + li {margin-top: 12px}
+.punti {padding-left: 24px}
+.punti li::marker {color: var(--brand)}
+.box-evidenza,.traguardo {
+  padding: 16px 19px; background: var(--pallido); border-left: 4px solid var(--brand); border-radius: 4px 12px 12px 4px;
+}
+.traguardo {background: #fff7df; border-color: #eba927}
+.traguardo p {margin-top: 4px}
+.caselle-grid,.passaggi {display: grid; gap: 12px; grid-template-columns: repeat(2,minmax(0,1fr))}
+.casella {display: flex; align-items: start; gap: 12px; padding: 16px; background: var(--chiaro); border-radius: 14px}
+.casella-numero {font-size: 20px; background: white; border: 1px solid var(--linea); width: 39px; min-height: 39px}
+.casella-numero.simbolo {font-size: 26px}
+.casella-testo {font-size: 15px}
+.casella-testo strong {display: block; font-size: 16px; margin-bottom: 3px}
+.oca .casella-numero {font-size: 18px; font-variant-numeric: tabular-nums}
+.oca .caselle-grid:has(.casella[hidden]) {grid-template-columns: minmax(0,1fr)}
+.passaggi span {display: flex; align-items: center; justify-content: center; padding: 13px; gap: 14px; font-size: 15px; font-weight: 650; color: var(--brand); border-radius: 12px; background: var(--pallido)}
+.passaggi b {font-size: 21px; line-height: 1}
+.notazione {border-radius: 6px; padding: 1px 5px; background: var(--pallido); color: var(--brand); font-weight: 650}
+.due-colonne {display: grid; grid-template-columns: minmax(0,1fr) 46%; gap: 22px; align-items: start}
+.diagramma-box {border-radius: 15px; background: var(--chiaro); padding: 16px; min-width: 0}
+.diagramma-box svg {width: 100%; height: auto; display: block; max-width: 520px; margin: auto}
+.diagramma-didascalia {font-size: 14px; text-align: center; color: var(--secondario); margin: 13px auto 0; line-height: 1.5; max-width: 520px}
+.diagramma-doppio {display: flex; align-items: center; gap: 12px}
+.diagramma-doppio svg {min-width: 0; flex: 1}
+.diagramma-freccia {font-size: 26px; color: var(--brand)}
+.simbolo {font-family: "Segoe UI Symbol","Apple Symbols","DejaVu Sans",serif}
+.scacchiera-schema {
+  display: grid; grid-template-columns: repeat(8,minmax(0,1fr)); max-width: 336px; margin-inline: auto;
+  width: 100%; border: 2px solid #222; border-radius: 5px; overflow: hidden; container-type: inline-size;
+}
+.scacchiera-schema span {display: grid; position: relative; place-items: center; aspect-ratio: 1; font-size: clamp(17px,8.4cqi,29px); line-height: 1}
+.scacchiera-schema .chiara {background: #f1f1f1; color: #234b37}
+.scacchiera-schema .scura {background: #1d5b3a; color: #e8f2e8}
+.scacchiera-schema .bianco {color: #fff; text-shadow: 0 1px 2px #111,0 0 1px #111}
+.scacchiera-schema .nero {color: #111; text-shadow: 0 0 2px #fff}
+.scacchiera-schema small {position: absolute; font: 700 clamp(6px,2.4cqi,8px) Arial,sans-serif}
+.scacchiera-schema .traversa {top: 2px; left: 2px}
+.scacchiera-schema .colonna {right: 2px; bottom: 2px}
+.scacchiera-schema .arrivo::after {content: ""; width: 32%; aspect-ratio: 1; border-radius: 50%; background: #ffd400; border: 1px solid #624800}
+.esempio-carte {display: flex; align-items: center; justify-content: center; gap: 3%; font-size: 22px; font-weight: 700; color: var(--brand)}
+.esempio-carte img {width: min(24%,104px); height: auto; box-shadow: 0 3px 7px #12294a26; border-radius: 5px}
+.azioni .gioca {width: fit-content; font-size: 15px}
+.footer {font-size: 14px; color: var(--secondario); justify-content: space-between; padding: 28px 0 35px; gap: 16px}
+.footer a {color: var(--brand); font-weight: 650; white-space: nowrap; gap: 5px}
+.footer b {margin-inline: 4px}
+@container guida (max-width: 700px) {
+  .due-colonne {grid-template-columns: minmax(0,1fr)}
+  .due-colonne .diagramma-box svg {max-width: 336px}
+}
+@container guida (max-width: 570px) {
+  .caselle-grid,.passaggi {grid-template-columns: minmax(0,1fr)}
+  .diagramma-doppio {flex-direction: column; gap: 5px}
+  .diagramma-doppio svg {flex: auto; max-width: 350px}
+  .diagramma-freccia {transform: rotate(90deg)}
+  .sezione h2 {font-size: 21px; margin-bottom: 14px}
+  .casella {gap: 10px; padding: 13px}
+}
+@media (max-width: 1010px) {
+  :root {--spazio: 21px}
+  .contenuto {grid-template-columns: 248px minmax(0,1fr); gap: 16px}
+  .strumenti {padding: 14px 12px}
+  .indice a {gap: 10px; padding-inline: 9px}
+  .copertina {padding-right: 40%}
+  .illustrazione {right: -3%}
+  .dati li + li {padding-left: 12px; margin-left: 12px}
+}
+@media (max-width: 800px) {
+  .barra-interno {min-height: 65px}
+  .marchio {font-size: 19px; gap: 6px}
+  .marchio svg {width: 36px; height: 36px}
+  .testata-azioni {gap: 14px}
+  .gioca {padding-inline: 15px; min-height: 40px}
+  .copertina {margin-block: 16px 10px; padding: 27px 36% 25px 4%; border-radius: 20px}
+  .copertina p {font-size: 16px}
+  .illustrazione {right: -4%}
+  .dati {font-size: 13px; margin-right: -40%; margin-top: 20px}
+  .contenuto {grid-template-columns: minmax(0,1fr); gap: 10px; scroll-margin-top: 0}
+  .strumenti {position: static; max-height: none; overflow: visible}
+  .con-js .strumenti {position: sticky; z-index: 3; top: 0; border: 0; background: #f4f6fb; border-radius: 0; box-shadow: none; padding: 7px 0}
+  .con-js .indice {position: absolute; top: calc(100% - 1px); left: 0; right: 0; max-height: min(60vh,466px); overflow: auto; display: none; padding: 10px; border-radius: 16px; background: white; border: 1px solid var(--linea); box-shadow: 0 12px 30px #1325412b}
+  .con-js .indice.aperto {display: block}
+  .con-js .indice h2 {display: none}
+  .ricerca {background: white}
+  #cercaRegola {font-size: 16px}
+  #apriIndice {display: flex; align-items: center; justify-content: center; gap: 7px; color: var(--brand); background: white; border-radius: 11px; border: 1px solid var(--linea); height: 45px; font-size: 15px; font-weight: 650; padding: 0 18px; flex: none}
+  #apriIndice[aria-expanded=true] {background: var(--brand); color: white; border-color: var(--brand)}
+  .sezione {scroll-margin-top: 68px}
+  .guida {gap: 14px}
+}
+@media (max-width: 620px) {
+  :root {--spazio: 18px}
+  .barra-interno,main,.footer {width: calc(100% - 28px)}
+  .testata-azioni {font-size: 13px}
+  .gioca {padding: 8px 13px; gap: 6px}
+  .copertina {padding: 23px 20px; margin-top: 14px; border-radius: 18px}
+  .illustrazione {top: 3px; right: -6px; transform: none; height: auto; width: 43%; max-width: 211px; mask-image: linear-gradient(to top,transparent,#000 17%)}
+  .etichetta {font-size: 11px; gap: 6px; letter-spacing: .085em}
+  .etichetta .icona {width: 17px; height: 17px}
+  h1 {font-size: clamp(29px,6.7vw,37px); width: 68%; margin-block: 9px 22px}
+  .copertina p {font-size: 15px; max-width: none}
+  .dati {margin: 16px 0 0; gap: 9px 0}
+  .dati .icona {width: 16px; height: 16px}
+  .dati li {gap: 5px}
+  .dati li + li {padding-left: 9px; margin-left: 9px}
+  .diagramma-box {padding: 12px}
+  .sezione {font-size: 15px; line-height: 1.6; border-radius: 16px}
+  .regola {gap: 11px}
+  .icona-sezione {width: 36px; height: 36px; border-radius: 11px}
+  .icona-sezione .icona {width: 20px; height: 20px}
+  .box-evidenza,.traguardo {padding: 13px 15px}
+  .footer {align-items: start; font-size: 13px}
+}
+@media (max-width: 490px) {
+  .marchio span {width: 62px; font-size: 16px; line-height: 1.03}
+  .testata-azioni {gap: 12px}
+  summary {gap: 5px}
+  summary .icona:first-child {display: none}
+  .giochi {right: -45px}
+  #apriIndice {padding-inline: 13px; font-size: 14px; gap: 6px}
+  .illustrazione {width: 41%; right: -4%; top: 7px}
+  h1 {width: 70%; font-size: clamp(26px,7vw,32px); margin-block: 8px 17px}
+  .copertina {padding: 20px 17px}
+  .dati {font-size: 12px}
+  .dati li + li {margin-left: 8px; padding-left: 8px}
+  .guida {gap: 12px}
+}
+@media (max-width: 389px) {
+  :root {--spazio: 15px}
+  .barra-interno,main,.footer {width: calc(100% - 20px)}
+  .testata-azioni {gap: 8px}
+  .gioca {padding-inline: 11px}
+  .testata-azioni .gioca .icona {display: none}
+  .giochi {right: -54px}
+  .dati li .icona {display: none}
+  .dati li:first-child .icona {display: inline-block}
+  .dati li + li {padding-left: 7px; margin-left: 7px}
+  .copertina {padding-inline: 14px}
+  .copertina h1 {font-size: 24px; width: 75%}
+  .illustrazione {width: 38%; right: -4%; top: 9px}
+  .ricerca {gap: 6px; padding-inline: 9px}
+  #apriIndice {padding-inline: 10px}
+  .sezione h2 {font-size: 19px; gap: 9px}
+  .regola-numero {width: 30px; min-height: 30px; font-size: 14px}
+  .footer span {max-width: 50%}
+}
