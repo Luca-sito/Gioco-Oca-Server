@@ -4,170 +4,214 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Profilo pubblico - Giochi Società</title>
+<link rel="stylesheet" href="social.css">
 <style>
-:root {
-  color-scheme: light;
-  --inchiostro: #172634;
-  --secondario: #51616d;
-  --linea: #dce3e8;
-  --superficie: #fff;
-  --sfondo: #eff3f5;
-  --notte: #102638;
-  --oro: #f5cb4b;
-  --verde: #186546;
-  --rosso: #962f37;
-  --raggio: 16px;
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-}
-
-* { box-sizing: border-box; }
-body { margin: 0; color: var(--inchiostro); background: var(--sfondo); font-size: 15px; }
-button, a { font: inherit; }
-button { cursor: pointer; }
-:focus-visible { outline: 3px solid #2374a8; outline-offset: 3px; }
-.hidden { display: none !important; }
-.topbar { border-bottom: 1px solid var(--linea); background: var(--superficie); }
-.topbar-inner, .page { width: min(1080px, calc(100% - 48px)); margin-inline: auto; }
-.topbar-inner { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
-.brand { min-width: 0; display: flex; align-items: center; gap: 11px; }
-.brand-logo {
-  width: 38px; height: 38px; flex: 0 0 38px; border-radius: 10px; display: grid; place-items: center;
-  background: var(--notte); color: var(--oro); font-size: 20px; font-weight: 800;
-}
-.brand-title { font-weight: 750; }
-.brand-subtitle { margin-top: 2px; color: var(--secondario); font-size: 12px; }
-.back-btn, .btn {
-  min-height: 44px; padding: 9px 14px; border: 1px solid var(--linea); border-radius: 8px;
-  color: var(--inchiostro); background: var(--superficie); font-size: 14px; font-weight: 700;
-}
-.back-btn { flex: 0 0 auto; }
-.back-btn:hover, .btn:hover { background: #edf2f5; }
-.page { padding-block: 30px 48px; }
-.loading, .error-box {
-  padding: 24px; border: 1px solid var(--linea); border-radius: var(--raggio);
-  background: var(--superficie); color: var(--secondario); text-align: center;
-}
-.error-box { border-color: #edcbd1; background: #fff7f7; color: var(--rosso); }
-
+.torna {border-left: 1px solid var(--line); padding-left: 22px}
+.loading,.error-box {padding: 40px 18px; text-align: center; color: var(--muted)}
+.error-box {color: var(--red)}
 .hero {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px;
-  padding: 28px 32px; border-radius: var(--raggio); border-top: 4px solid var(--oro);
-  color: #fff; background: linear-gradient(110deg, var(--notte), #18374c);
+  isolation: isolate; display: flex; align-items: center; gap: 30px;
+  min-height: 232px; padding: 32px 32% 32px 4%;
+  background: radial-gradient(ellipse at 75% 106%,#214589 0,transparent 58%),linear-gradient(110deg,#101d37,#1a3469);
 }
-.identita { display: flex; align-items: center; gap: 22px; min-width: 0; }
-.avatar {
-  display: grid; place-items: center; width: 92px; height: 92px; flex: 0 0 92px;
-  border: 3px solid #ffffff55; border-radius: 16px; overflow: hidden;
-  background: #35566a; color: #fff; font-size: 37px; font-weight: 750;
+.pedina {pointer-events: none; position: absolute; z-index: -1; height: 100%; max-height: 270px; right: 0; bottom: 0}
+.hero .avatar {
+  width: 124px; height: 124px; border: 5px solid white;
+  font-size: 56px; box-shadow: 0 0 0 6px #ffffff18;
 }
-.avatar img { width: 100%; height: 100%; object-fit: cover; }
-.identita-testo { min-width: 0; }
-.nickname { margin: 0; font-size: clamp(1.65rem, 4vw, 2.7rem); line-height: 1.1; overflow-wrap: anywhere; }
-.meta { display: flex; flex-wrap: wrap; gap: 10px 24px; margin: 13px 0 0; }
-.meta dt { color: #bfced9; font-size: 12px; }
-.meta dd { margin: 3px 0 0; font-size: 14px; }
-.area-azioni { min-width: 0; }
-.actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
-.hero :focus-visible { outline-color: #ffe493; }
-.btn-primary { background: var(--oro); border-color: var(--oro); color: #1c2530; }
-.btn-primary:hover { background: #ffdc75; }
-.btn-danger { color: var(--rosso); }
-.btn:disabled { background: #dfebf2; border-color: #dfebf2; color: #394d5b; cursor: default; }
-.status { margin: 8px 0 0; color: #ffebba; font-size: 13px; text-align: right; }
-.status:empty { margin: 0; }
-
-.indice { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 10px 0 18px; border-bottom: 1px solid var(--linea); }
-.indice a {
-  display: inline-flex; align-items: center; min-height: 44px; padding: 4px 2px;
-  text-decoration: none; color: var(--inchiostro); font-size: 14px; font-weight: 700;
+.identita {min-width: 0}
+.nickname {font-size: clamp(32px,4.2vw,48px); letter-spacing: -.042em; overflow-wrap: anywhere}
+.meta,.meta div,.meta dt,.actions {display: flex; align-items: center; flex-wrap: wrap}
+.meta {gap: 5px 22px; margin: 10px 0 21px; font-size: 13px}
+.meta div,.meta dt {gap: 5px}
+.meta dt {color: #c9d8f6}
+.meta dd {font-weight: 600}
+.actions {gap: 8px}
+.actions .btn:disabled {background: #e7efff; opacity: 1; cursor: default}
+.actions .btn-danger {color: var(--red)}
+.actions .btn:hover:not(.btn-primary,:disabled) {background: var(--pale)}
+#status:not(:empty) {margin-top: 10px; font-size: 14px}
+.indice {display: none}
+.griglia-profilo {display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px; margin-top: 22px}
+.card {padding: 24px 26px; scroll-margin-top: 12px}
+.titolo,h2,.scegli-gioco,.record-list dt,.punteggio dt,.badge,.match,.match-result {
+  display: flex; align-items: center; gap: 9px;
 }
-.indice a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.griglia-profilo { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); align-items: start; gap: 16px; }
-.card {
-  min-width: 0; padding: 24px; border: 1px solid var(--linea); border-radius: var(--raggio);
-  background: var(--superficie); scroll-margin-top: 16px;
+.titolo {justify-content: space-between; min-height: 38px; flex-wrap: wrap}
+h2 .icona {color: var(--blue); width: 24px; height: 24px}
+.ambito {color: var(--muted); font-size: 13px; font-weight: 600; letter-spacing: normal}
+.scegli-gioco {position: relative; color: var(--blue)}
+.scegli-gioco select {
+  appearance: none; width: 100%; padding: 9px 35px 9px 13px; border: 0;
+  background: var(--sky); cursor: pointer; border-radius: 10px; font-size: 14px; font-weight: 650;
 }
-.card:target { border-color: #957015; }
-.card-title { margin: 0; font-size: 22px; line-height: 1.2; }
-.ambito { margin: 5px 0 0; color: var(--secondario); font-size: 13px; }
-.elo-section {
-  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 20px;
-  margin-top: 17px; padding: 14px 16px; border: 1px solid #ebd98c; border-radius: 10px; background: #fffae5;
+.scegli-gioco .icona {position: absolute; right: 10px; width: 17px; pointer-events: none}
+#statoStats:not(:empty) {padding: 40px 0 20px; color: var(--muted)}
+#riprovaStats {background: var(--sky); color: var(--blue)}
+.stats {
+  display: grid; grid-template-columns: 1fr 1fr; margin-top: 17px;
+  border: 1px solid var(--line); border-radius: 15px; overflow: hidden;
+  background: linear-gradient(110deg,#eef4ff,#f7faff);
 }
-.elo-title { font-size: 14px; font-weight: 700; }
-.elo-number { font-size: 38px; line-height: 1.05; font-weight: 800; font-variant-numeric: tabular-nums; }
-.elo-label { color: #684e04; font-size: 13px; font-weight: 700; }
-.elo-info { margin-top: 13px; color: var(--secondario); font-size: 13px; }
-.elo-info summary { cursor: pointer; width: fit-content; color: var(--inchiostro); font-weight: 650; }
-.elo-info p { margin: 8px 0 0; line-height: 1.5; }
-.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 17px 0 0; padding-top: 15px; border-top: 1px solid var(--linea); }
-.stat { display: flex; flex-direction: column; gap: 5px; min-width: 0; padding-inline: 12px; border-left: 1px solid var(--linea); }
-.stat:first-child { padding-left: 0; border-left: 0; }
-.stat-label { color: var(--secondario); font-size: 13px; }
-.stat-value { order: -1; margin: 0; font-size: 24px; font-weight: 760; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.record-list { margin: 14px 0 17px; }
-.record { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-block: 1px solid var(--linea); padding: 12px 0; }
-.record dt { color: var(--secondario); font-size: 14px; }
-.record dd { margin: 0; font-weight: 700; }
-.sottotitolo { margin: 0; font-size: 15px; }
-.badges, .match-list { margin: 12px 0 0; padding: 0; list-style: none; }
-.badges { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 125px), 1fr)); gap: 8px; }
-.badge { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--linea); border-radius: 8px; background: #f7f9fa; }
-.badge-icon { font-size: 20px; line-height: 1; }
-.badge-name { font-size: 13px; font-weight: 650; overflow-wrap: anywhere; }
-.empty { grid-column: 1 / -1; padding: 12px; border: 1px dashed #c9d4dc; border-radius: 8px; color: var(--secondario); font-size: 14px; }
-.history { grid-column: 1 / -1; }
-.match { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 13px 0; border-top: 1px solid var(--linea); }
-.match:last-child { padding-bottom: 0; }
-.match-title { font-weight: 720; overflow-wrap: anywhere; }
-.match-meta { margin-top: 3px; color: var(--secondario); font-size: 13px; }
-.match-result { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 7px; text-align: right; }
-.result { padding: 4px 8px; border-radius: 6px; background: #e9eef1; color: #354954; font-size: 12px; font-weight: 730; }
-.result.win { background: #e0f3e9; color: var(--verde); }
-.result.loss { background: #f9e9ea; color: var(--rosso); }
-.elo-delta { font-size: 13px; font-weight: 720; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.elo-delta.plus { color: var(--verde); }
-.elo-delta.minus { color: var(--rosso); }
-
-@media (max-width: 780px) {
-  .hero { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .actions { justify-content: flex-start; }
-  .status { text-align: left; }
-  .griglia-profilo { grid-template-columns: minmax(0, 1fr); }
+.punteggio {align-self: center; padding: 12px 0 12px 11%}
+.punteggio dt {font-size: 15px; color: #355286; font-weight: 600; gap: 7px}
+.punteggio .icona {color: #a76b00; fill: var(--gold); width: 25px; height: 25px; stroke-width: 1.65}
+.punteggio dd {font-size: 42px; letter-spacing: -.04em; font-weight: 750; line-height: 1.2}
+.tasso {
+  display: flex; position: relative; flex-direction: column-reverse; gap: 2px; align-items: center; justify-content: center;
+  width: 104px; aspect-ratio: 1; margin: 14px auto; font-size: 12px; line-height: 1.14; color: var(--muted); font-weight: 600;
 }
-@media (max-width: 480px) {
-  .topbar-inner, .page { width: calc(100% - 28px); }
-  .topbar-inner { min-height: 62px; }
-  .brand { gap: 7px; }
-  .brand-logo { width: 32px; height: 32px; flex-basis: 32px; font-size: 16px; }
-  .brand-title { font-size: 13px; }
-  .brand-subtitle { font-size: 11px; }
-  .back-btn { padding-inline: 8px; font-size: 12px; }
-  .page { padding-block: 16px 32px; }
-  .hero, .card { padding: 17px; }
-  .identita { gap: 13px; align-items: flex-start; }
-  .avatar { width: 60px; height: 60px; flex-basis: 60px; border-radius: 12px; font-size: 25px; }
-  .meta { margin-top: 10px; gap: 7px 15px; }
-  .meta dd { font-size: 13px; }
-  .actions .btn { flex: 1 1 auto; }
-  .indice { gap: 0 12px; }
-  .indice a { font-size: 13px; }
-  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 0; }
-  .stat:nth-child(3) { padding-left: 0; border-left: 0; }
-  .match { gap: 8px; }
-  .match-result { flex-direction: column; align-items: flex-end; gap: 4px; }
+.tasso::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(#2c60e3 var(--percentuale),#dce6fa 0);
+  mask: radial-gradient(closest-side,transparent 80%,#000 82%);
+}
+.tasso dd {font-size: 23px; letter-spacing: -.04em; font-weight: 750; color: var(--ink)}
+.stat {display: flex; flex-direction: column-reverse; background: white; text-align: center; padding: 12px 2px; border-top: 1px solid var(--line)}
+.stat + .stat {border-left: 1px solid var(--line)}
+.stat dt,.record-list dt {font-size: 13px; font-weight: 550; color: var(--muted)}
+.stat dd,.record-list dd {font-size: 25px; font-weight: 750; letter-spacing: -.03em; line-height: 1.3}
+.elo-info {margin-top: 15px; color: var(--muted); font-size: 14px}
+.elo-info summary {color: var(--blue); font-weight: 600; font-size: 13px; cursor: pointer}
+.elo-info p {margin-top: 8px}
+.record-list,.badges {display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px}
+.record-list {margin: 17px 0 21px}
+.record-list div {padding: 16px; background: #fff6e8; border-radius: 14px}
+.record-list div + div {background: #ebf8f4}
+.record-list dt {gap: 6px; color: #80460f}
+.record-list div + div dt {color: #096551}
+.record-list .icona {width: 20px; height: 20px}
+.record-list dd {margin-top: 4px; font-size: 26px}
+.sottotitolo {margin-bottom: 12px; letter-spacing: -.015em; font-size: 16px}
+.badge {
+  padding: 9px 12px; border-radius: 12px; border: 1px solid var(--line);
+  overflow-wrap: anywhere; font-size: 13px; font-weight: 600; line-height: 1.26;
+}
+.badge-icon {font-size: 24px}
+.empty {grid-column: 1/-1; font-size: 14px; color: var(--muted); padding-block: 14px}
+.history {grid-column: 1/-1; padding-bottom: 10px}
+.history .ambito {border-left: 1px solid var(--line); margin-left: 6px; padding: 3px 0 3px 14px}
+.match-list {margin-top: 18px}
+.match {gap: 15px; padding: 14px 0; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums}
+.match .icona {background: var(--pale); color: #506993; padding: 9px; width: 40px; height: 40px; border-radius: 12px}
+.match-title {font-weight: 700; overflow-wrap: anywhere}
+.match-meta {color: var(--muted); font-size: 13px}
+.match-result {margin-left: auto; gap: 24px; flex: none; font-size: 13px; font-weight: 650}
+@media (min-width: 701px) {
+  .result:only-child {margin-right: 104px}
+}
+.result {background: var(--pale); border-radius: 20px; padding: 5px 13px; text-align: center; min-width: 90px}
+.win {color: var(--green); background: #e2f8ef}
+.loss {color: var(--red); background: #ffedef}
+.elo-delta {min-width: 80px; text-align: right; font-size: 14px}
+.plus {color: var(--green)}
+.minus {color: var(--red)}
+@media (max-width: 990px) {
+  .hero {gap: 24px; padding-right: 28%}
+  .hero .avatar {width: 102px; height: 102px; font-size: 43px}
+  .pedina {right: -4%; max-width: 42%}
+  .card {padding: 20px}
+  .record-list div {padding: 13px 10px}
+  .record-list dt {font-size: 12px}
+  .badge {padding: 9px; gap: 7px}
+  .griglia-profilo {gap: 14px; margin-top: 14px}
+}
+@media (max-width: 820px) {
+  .griglia-profilo {grid-template-columns: 1fr; margin-top: 0}
+  .indice {display: flex; justify-content: space-around; padding-block: 4px; font-size: 14px; font-weight: 650}
+  .indice a {padding-block: 12px; color: #405777}
+  .indice a:hover {color: var(--blue)}
+  .meta {flex-direction: column; align-items: start; gap: 4px}
+  .record-list dt {font-size: 14px}
+  .pedina {right: -5%}
+  .history .titolo {align-items: stretch; flex-direction: column; gap: 16px}
+}
+@media (max-width: 700px) {
+  .torna {padding-left: 9px}
+  .card {padding: 18px 16px}
+  .hero {padding: 25px 20px; display: grid; grid-template-columns: auto minmax(0,1fr); gap: 18px; min-height: auto}
+  .identita {display: contents}
+  .hero .avatar {width: 74px; height: 74px; font-size: 32px; border-width: 3px}
+  .pedina {width: 47%; max-width: 210px; top: 0; height: auto; right: -4%; mask-image: linear-gradient(0deg,transparent 0%,black 38%)}
+  .nickname {font-size: 30px; padding-right: 38%}
+  .actions,.meta,#status {grid-column: 1/-1}
+  #status:empty {display: none}
+  #status:not(:empty),.meta {margin: 0}
+  .actions .btn {flex: auto; padding: 10px}
+  .indice {font-size: 13px}
+  .record-list dt {font-size: 12px}
+  .stats,.record-list {margin-top: 14px}
+  .punteggio dd {font-size: 36px}
+  .punteggio dt {font-size: 13px}
+  .punteggio .icona {width: 21px}
+  .match {gap: 10px}
+  .match-result {flex-direction: column; gap: 3px}
+  .elo-delta {min-width: 0; font-size: 12px}
+  .match-meta,.result {font-size: 12px}
+  .result {min-width: 75px; max-width: 95px; padding-inline: 8px}
+  .match .icona {display: none}
+  .match-list {margin-top: 14px}
+  .history {padding-bottom: 4px}
+  .history .ambito {margin-left: auto; padding: 0; border: none}
+}
+@media (max-width: 420px) {
+  .badge {font-size: 12px; padding: 9px 7px}
+  .badge-icon {font-size: 20px}
+  .record-list dt {display: flex; flex-direction: column; align-items: start; gap: 5px}
+  .record-list dd {font-size: 23px}
+  .scegli-gioco select {font-size: 13px; padding-inline: 10px 28px}
+  .scegli-gioco .icona {right: 7px}
+  .nickname {font-size: 26px}
+}
+@media (max-width: 359px) {
+  .indice,.meta,.stat dt,.ambito {font-size: 12px}
+  .card {padding-inline: 12px}
+  .hero {padding: 20px 13px; gap: 16px 12px}
+  .hero .avatar {width: 62px; height: 62px}
+  .nickname {font-size: 23px}
+  .record-list,.badges {gap: 6px}
+  .tasso {width: 95px}
+  h2 {font-size: 17px; gap: 6px}
+  h2 .icona {width: 21px}
 }
 </style>
-<script defer src="/natale/inverno.js?v=1"></script>
 </head>
 <body>
-<header class="topbar">
-  <div class="topbar-inner">
-    <div class="brand">
-      <span class="brand-logo" aria-hidden="true">G</span>
-      <div><div class="brand-title">Giochi Società</div><div class="brand-subtitle">Profilo pubblico</div></div>
-    </div>
-    <button class="back-btn" type="button" onclick="history.back()"><span aria-hidden="true">←</span> Torna indietro</button>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m11 5-7 7 7 7m-6-7h15"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 11V6a3 3 0 0 0-3-3H5a3 3 0 0 0-3 3v9l4-3h3"/><path d="M21 21l-4-3h-5a3 3 0 0 1-3-3v-4a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v6z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 3h12v5c0 5-3 8-6 8S6 13 6 8zm0 2H2c0 5 2 7 5 7m11-7h4c0 5-2 7-5 7M12 16v4m-5 1h10"/><path fill="currentColor" stroke="none" d="m12 5 1 2.2 2.4.3-1.8 1.7.5 2.5L12 10.5l-2.1 1.2.5-2.5-1.8-1.7L11 7.2Z"/></symbol>
+  <symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="9" r="7"/><path d="m7 14-2 8 7-4 7 4-2-8M9 9l2 2 4-4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20v-6h3v6zm7 0V9h3v11zm7 0V4h3v16z"/></symbol>
+  <symbol id="i-die" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-width="3" d="M8 8h.1M16 8h.1m-4 4h.1M8 16h.1m8 0h.1"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M2 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2M20 6v6m-3-3h6"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><path d="M10 2h4m-2 0v3m6 2 2-2m-8 8 3-3"/><circle cx="12" cy="13" r="8"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M5 9c2-1 4-2 5-7 5 2 7 6 6 10l3-3c5 9-2 13-7 13S1 18 5 9z"/><path d="M9 20q-1-3 3-6 4 3 3 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h.2m4 0h.2m4 0h.2"/></symbol>
+</svg>
+<header class="barra">
+  <div class="barra-interno">
+    <a class="marchio" href="https://solfriniluca1.wixstudio.com/giochisocieta/" target="_top">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <g transform="rotate(13 30 18)" fill="#152342">
+          <rect x="15" y="3" width="30" height="30" rx="8"/>
+          <circle cx="37" cy="11" r="2.8" fill="white"/>
+        </g>
+        <g transform="rotate(-13 19 28)" fill="#152342">
+          <rect x="3" y="12" width="32" height="32" rx="8" fill="#ffce49" stroke="white" stroke-width="2.5"/>
+          <circle cx="12.5" cy="21.5" r="2.7"/><circle cx="25.5" cy="34.5" r="2.7"/><circle cx="19" cy="28" r="2.7"/>
+        </g>
+      </svg>
+      <span>Giochi Società</span>
+    </a>
+    <nav class="testata-azioni" aria-label="Navigazione">
+      <a class="nav-link" href="Community.html" aria-label="Community"><svg class="icona" aria-hidden="true"><use href="#i-chat"></use></svg><span>Community</span></a>
+      <a class="nav-link" href="messaggi-privati.html" target="_top" aria-label="Messaggi privati"><svg class="icona" aria-hidden="true"><use href="#i-mail"></use></svg><span>Messaggi</span></a>
+      <button class="nav-link torna" type="button" aria-label="Torna indietro" onclick="history.length > 1 ? history.back() : location.assign('Community.html')"><svg class="icona" aria-hidden="true"><use href="#i-back"></use></svg><span>Torna indietro</span></button>
+    </nav>
   </div>
 </header>
 
@@ -176,20 +220,69 @@ button { cursor: pointer; }
   <div id="errorBox" class="error-box hidden" role="alert"></div>
 
   <div id="content" class="hidden">
-    <header class="hero">
+    <header class="hero copertina">
+      <svg class="pedina" viewBox="0 0 430 232" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="tavola" x2="0.8" y2="1">
+            <stop stop-color="#4876d1"/><stop offset="1" stop-color="#193b79"/>
+          </linearGradient>
+          <linearGradient id="oro" x1="0" x2="1" y2=".3">
+            <stop stop-color="#f8a426"/><stop offset=".18" stop-color="#ffce46"/><stop offset=".37" stop-color="#ffe990"/>
+            <stop offset=".7" stop-color="#ffc243"/><stop offset="1" stop-color="#d77816"/>
+          </linearGradient>
+          <radialGradient id="testa" cx=".28" cy=".2" r=".8">
+            <stop stop-color="#fff5be"/><stop offset=".32" stop-color="#ffdf72"/><stop offset=".75" stop-color="#ffbd36"/><stop offset="1" stop-color="#e88a14"/>
+          </radialGradient>
+          <path id="stella" d="M0-12Q1-1 10 0 1 1 0 12-1 1-10 0-1-1 0-12Z" fill="#ffda66"/>
+        </defs>
+        <g stroke="#6492f0" stroke-opacity=".27">
+          <circle cx="248" cy="122" r="95"/><circle cx="248" cy="122" r="132"/>
+          <circle cx="248" cy="122" r="167" stroke-dasharray="4 9"/>
+        </g>
+        <path d="M0 196 186 112 442 183v55H0" fill="#152e61" opacity=".3"/>
+        <g transform="translate(249 169) scale(1 .46) rotate(45)">
+          <rect x="-78" y="-78" width="156" height="156" rx="18" fill="#0c2450"/>
+          <rect x="-88" y="-88" width="156" height="156" rx="18" fill="url(#tavola)" stroke="#6995e6" stroke-width="2"/>
+          <g fill="#5684e0" opacity=".28">
+            <rect x="-252" y="-88" width="150" height="156" rx="17"/>
+            <rect x="82" y="-88" width="150" height="156" rx="17"/>
+            <rect x="-88" y="-252" width="156" height="150" rx="17"/>
+            <rect x="-88" y="82" width="156" height="150" rx="17"/>
+          </g>
+        </g>
+        <ellipse cx="249" cy="166" rx="59" ry="15" fill="#102755" opacity=".58"/>
+        <g transform="translate(240 0)">
+          <path d="M-50 150Q-52 162-48 165C-31 182 31 182 48 165Q52 162 50 150" fill="#b55a10"/>
+          <path d="M-49 148Q-52 153-49 158C-37 177 37 177 49 158Q52 153 49 148L38 138H-38Z" fill="url(#oro)"/>
+          <ellipse cy="147" rx="44" ry="14" fill="#e6901f"/>
+          <path d="M-19 83Q-16 114-41 139C-52 156 52 156 41 139Q16 114 19 83Z" fill="url(#oro)"/>
+          <ellipse cy="86" rx="24" ry="8" fill="#d97813"/>
+          <path d="M-23 81C-27 90 27 90 23 81" stroke="url(#oro)" stroke-width="8" stroke-linecap="round"/>
+          <circle cy="55" r="32" fill="url(#testa)"/>
+          <path d="M-22 48Q-20 40-12 37" stroke="#fff4b9" stroke-width="4" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(346 117) rotate(13)">
+          <path d="m-31-10 28-14 32 10v35L1 36l-32-12z" fill="#9bbdff"/>
+          <path d="m0 1 29-15v35L0 36z" fill="#5c8de9"/>
+          <path d="m-31-10 28-14 32 10L0 2Z" fill="#e4edff"/>
+          <g fill="#133064">
+            <ellipse cx="-2" cy="-11" rx="5" ry="3"/>
+            <g transform="skewY(20)"><circle cx="-24" cy="7" r="3.5"/><circle cx="-16" cy="17" r="3.5"/><circle cx="-8" cy="27" r="3.5"/></g>
+            <g transform="skewY(-27)"><circle cx="8" cy="11" r="3.6"/><circle cx="21" cy="25" r="3.6"/></g>
+          </g>
+        </g>
+        <use href="#stella" x="146" y="92"/><use href="#stella" x="327" y="52"/>
+        <use href="#stella" transform="translate(172 50) scale(.5)"/><use href="#stella" transform="translate(391 162) scale(.6)"/>
+      </svg>
+      <div class="avatar" id="avatar"></div>
       <div class="identita">
-        <div class="avatar" id="avatar"></div>
-        <div class="identita-testo">
-          <h1 class="nickname" id="nickname"></h1>
-          <dl class="meta">
-            <div><dt>Iscritto dal</dt><dd id="memberSince">—</dd></div>
-            <div><dt>Ultimo accesso</dt><dd id="lastSeen">—</dd></div>
-          </dl>
-        </div>
-      </div>
-      <div class="area-azioni">
+        <h1 class="nickname" id="nickname"></h1>
+        <dl class="meta">
+          <div><dt><svg class="icona" aria-hidden="true"><use href="#i-calendar"></use></svg> Iscritto dal</dt><dd id="memberSince">—</dd></div>
+          <div><dt><svg class="icona" aria-hidden="true"><use href="#i-clock"></use></svg> Ultimo accesso</dt><dd id="lastSeen">—</dd></div>
+        </dl>
         <div class="actions" id="actions" role="group" aria-label="Azioni del profilo"></div>
-        <p class="status" id="status" role="status"></p>
+        <p id="status" role="status"></p>
       </div>
     </header>
 
@@ -201,36 +294,59 @@ button { cursor: pointer; }
 
     <div class="griglia-profilo">
       <section class="card" id="panoramica" aria-labelledby="titolo-panoramica" tabindex="-1">
-        <h2 class="card-title" id="titolo-panoramica">Panoramica</h2>
-        <p class="ambito">Gioco dell’Oca</p>
-        <div class="elo-section">
-          <span class="elo-title">Rating competitivo</span>
-          <div><strong class="elo-number" id="elo">1500</strong> <span class="elo-label">ELO</span></div>
+        <div class="titolo">
+          <h2 id="titolo-panoramica"><svg class="icona" aria-hidden="true"><use href="#i-chart"></use></svg> Statistiche</h2>
+          <label class="scegli-gioco">
+            <span class="visually-hidden">Gioco per le statistiche</span>
+            <select id="giocoStats">
+              <option value="oca">Gioco dell’Oca</option>
+              <option value="dama">Dama</option>
+              <option value="othello">Othello</option>
+              <option value="scacchi">Scacchi</option>
+              <option value="scopa">Scopa</option>
+            </select>
+            <svg class="icona" aria-hidden="true"><use href="#i-down"></use></svg>
+          </label>
         </div>
-        <dl class="stats">
-          <div class="stat"><dt class="stat-label">Partite</dt><dd class="stat-value" id="games">0</dd></div>
-          <div class="stat"><dt class="stat-label">Vittorie</dt><dd class="stat-value" id="wins">0</dd></div>
-          <div class="stat"><dt class="stat-label">% di vittorie</dt><dd class="stat-value" id="winRate">0%</dd></div>
-          <div class="stat"><dt class="stat-label">Serie migliore</dt><dd class="stat-value" id="streak">0</dd></div>
+        <div role="status" id="statoStats"></div>
+        <button id="riprovaStats" class="btn" type="button" hidden>Riprova</button>
+        <dl class="stats" id="statistiche" aria-live="polite" aria-atomic="true">
+          <div class="punteggio">
+            <dt><svg class="icona" aria-hidden="true"><use href="#i-trophy"></use></svg> Rating ELO</dt>
+            <dd id="elo">—</dd>
+          </div>
+          <div class="tasso"><dt>Vittorie</dt><dd id="winRate">—</dd></div>
+          <div class="stat"><dt>Partite giocate</dt><dd id="games">—</dd></div>
+          <div class="stat"><dt>Partite vinte</dt><dd id="wins">—</dd></div>
         </dl>
         <details class="elo-info">
-          <summary>Come funziona l’ELO</summary>
-          <p>Il punteggio iniziale è 1500. Una vittoria contro un avversario con un rating più alto vale più punti. Una vittoria da favorito ne vale meno.</p>
+          <summary>Come funziona l’ELO?</summary>
+          <p>Il rating parte da 1500 punti. Vincere contro un avversario con un punteggio più alto fa guadagnare più punti.</p>
         </details>
       </section>
 
       <section class="card" id="traguardi" aria-labelledby="titolo-traguardi" tabindex="-1">
-        <h2 class="card-title" id="titolo-traguardi">Traguardi</h2>
+        <div class="titolo">
+          <h2 id="titolo-traguardi"><svg class="icona" aria-hidden="true"><use href="#i-medal"></use></svg> Traguardi</h2>
+          <span class="ambito">Gioco dell’Oca</span>
+        </div>
         <dl class="record-list">
-          <div class="record"><dt>Vittoria più veloce</dt><dd id="fastest">—</dd></div>
+          <div><dt><svg class="icona" aria-hidden="true"><use href="#i-flame"></use></svg> Serie migliore</dt><dd id="streak">—</dd></div>
+          <div><dt><svg class="icona" aria-hidden="true"><use href="#i-timer"></use></svg> Vittoria più veloce</dt><dd id="fastest">—</dd></div>
         </dl>
-        <h3 class="sottotitolo">Obiettivi</h3>
+        <h3 class="sottotitolo">Obiettivi raggiunti</h3>
         <ul class="badges" id="badges" role="list"></ul>
       </section>
 
       <section class="card history" id="partite-recenti" aria-labelledby="titolo-partite" tabindex="-1">
-        <h2 class="card-title" id="titolo-partite">Partite recenti</h2>
-        <p class="ambito">Gioco dell’Oca</p>
+        <div class="titolo">
+          <h2 id="titolo-partite"><svg class="icona" aria-hidden="true"><use href="#i-clock"></use></svg> Partite recenti <span class="ambito">Gioco dell’Oca</span></h2>
+          <div class="segmenti" id="filtroPartite" role="group" aria-label="Tipo di partita" hidden>
+            <button type="button" data-tipo="tutte" aria-pressed="true">Tutte</button>
+            <button type="button" data-tipo="classificate" aria-pressed="false">Classificate</button>
+            <button type="button" data-tipo="divertimento" aria-pressed="false">Divertimento</button>
+          </div>
+        </div>
         <ul class="match-list" id="matches" role="list" aria-live="polite">
           <li class="empty">Caricamento delle partite…</li>
         </ul>
@@ -292,6 +408,7 @@ function mostraAvatar(dati) {
   box.replaceChildren();
   if (dati.avatar) {
     const img = document.createElement("img");
+    img.onerror = () => mostraAvatar({ nickname: dati.nickname });
     img.src = dati.avatar;
     img.alt = "Avatar di " + dati.nickname;
     box.appendChild(img);
@@ -306,6 +423,9 @@ function creaBottone(testo, classe, handler, disabilitato = false) {
   btn.type = "button";
   btn.className = "btn " + (classe || "");
   btn.textContent = testo;
+  if (testo === "Invia richiesta di amicizia") {
+    btn.insertAdjacentHTML("afterbegin", '<svg class="icona" aria-hidden="true"><use href="#i-user"></use></svg>');
+  }
   btn.disabled = disabilitato;
   if (handler) btn.addEventListener("click", handler);
   return btn;
@@ -314,9 +434,9 @@ function creaBottone(testo, classe, handler, disabilitato = false) {
 function renderAzioni() {
   const box = document.getElementById("actions");
   box.replaceChildren();
-  if (!profiloCorrente) return;
+  if (!profiloCorrente || !mioProfilo?.uid) return;
 
-  if (mioProfilo && mioProfilo.uid === profiloCorrente.uid) {
+  if (mioProfilo.uid === profiloCorrente.uid) {
     box.appendChild(creaBottone("Apri il mio profilo", "btn-primary", () => location.href = "profilo.html"));
     return;
   }
@@ -346,7 +466,10 @@ async function azioneAmicizia(tipo, body) {
     rifiuta: "/api/amici/rifiuta",
     rimuovi: "/api/amici/rimuovi"
   }[tipo];
-  if (!endpoint) return;
+  const azioni = document.getElementById("actions");
+  if (!endpoint || azioni.hasAttribute("aria-busy")) return;
+  azioni.setAttribute("aria-busy", "true");
+  for (const btn of azioni.children) btn.disabled = true;
 
   const status = document.getElementById("status");
   status.textContent = "Aggiornamento...";
@@ -363,6 +486,9 @@ async function azioneAmicizia(tipo, body) {
     await caricaProfilo(false);
   } catch (errore) {
     status.textContent = errore.message || "Errore di connessione.";
+    renderAzioni();
+  } finally {
+    azioni.removeAttribute("aria-busy");
   }
 }
 
@@ -395,14 +521,57 @@ function renderBadge(lista) {
   }
 }
 
+const giocoStats = document.getElementById("giocoStats");
+const datiGiochi = new Map();
+let richiestaStats;
+
+async function aggiornaStatistiche() {
+  const gioco = giocoStats.value;
+  const stats = document.getElementById("statistiche");
+  const stato = document.getElementById("statoStats");
+  const riprova = document.getElementById("riprovaStats");
+  richiestaStats?.abort();
+  riprova.hidden = true;
+  if (!datiGiochi.has(gioco)) {
+    const controller = new AbortController();
+    richiestaStats = controller;
+    stats.hidden = true;
+    stato.textContent = "Caricamento statistiche…";
+    try {
+      const url = SERVER + "/api/giochi/" + gioco + "/profilo-pubblico/" + encodeURIComponent(nicknameRichiesto);
+      const risposta = await fetch(url, { credentials: "include", signal: controller.signal });
+      if (!risposta.ok) throw new Error();
+      const dati = await risposta.json();
+      if (controller.signal.aborted) return;
+      datiGiochi.set(gioco, dati);
+    } catch (errore) {
+      if (controller.signal.aborted) return;
+      stato.textContent = "Statistiche non disponibili per questo gioco.";
+      riprova.hidden = false;
+      return;
+    }
+  }
+
+  const dati = datiGiochi.get(gioco);
+  const percentuale = Math.min(100, Math.max(0, Number(dati.winRate) || 0));
+  document.getElementById("elo").textContent = Number.isFinite(Number(dati.elo)) ? Math.round(Number(dati.elo)) : 1500;
+  document.getElementById("wins").textContent = dati.partiteVinte || 0;
+  document.getElementById("games").textContent = dati.partiteGiocate || 0;
+  document.getElementById("winRate").textContent = percentuale + "%";
+  stats.style.setProperty("--percentuale", percentuale + "%");
+  stato.textContent = "";
+  stats.hidden = false;
+}
+
+giocoStats.addEventListener("change", aggiornaStatistiche);
+document.getElementById("riprovaStats").addEventListener("click", aggiornaStatistiche);
+
 function renderProfilo(dati) {
   profiloCorrente = dati;
   document.title = (dati.nickname || "Giocatore") + " - Profilo | Giochi Società";
   document.getElementById("nickname").textContent = dati.nickname || "Giocatore";
-  document.getElementById("elo").textContent = Number.isFinite(Number(dati.elo)) ? Math.round(Number(dati.elo)) : 1500;
-  document.getElementById("wins").textContent = dati.partiteVinte || 0;
-  document.getElementById("games").textContent = dati.partiteGiocate || 0;
-  document.getElementById("winRate").textContent = (dati.winRate || 0) + "%";
+  datiGiochi.set("oca", dati);
+  aggiornaStatistiche();
   document.getElementById("streak").textContent = dati.streakVittorieMassima || 0;
   document.getElementById("fastest").textContent = dati.vittoriaPiuVeloceSecondi != null ? dati.vittoriaPiuVeloceSecondi + " s" : "—";
 
@@ -462,17 +631,39 @@ function renderStorico(partite, messaggioVuoto = "Nessuna partita recente dispon
       el.textContent = (delta > 0 ? "+" : "") + delta + " ELO";
       right.appendChild(el);
     }
+    row.insertAdjacentHTML("afterbegin", '<svg class="icona" aria-hidden="true"><use href="#i-die"></use></svg>');
     row.append(left, right);
     box.appendChild(row);
   }
 }
 
+let storico = [];
+const filtri = document.getElementById("filtroPartite");
+function filtraStorico() {
+  const tipo = filtri.querySelector('[aria-pressed="true"]').dataset.tipo;
+  if (tipo === "tutte") return renderStorico(storico);
+  const classificate = tipo === "classificate";
+  renderStorico(storico.filter(p => p.classificata === classificate), "Nessuna partita recente di questo tipo.");
+}
+
+filtri.addEventListener("click", evento => {
+  const selezionato = evento.target.closest("button");
+  if (!selezionato) return;
+  for (const pulsante of filtri.children) {
+    pulsante.setAttribute("aria-pressed", String(pulsante === selezionato));
+  }
+  filtraStorico();
+});
+
 async function caricaStorico() {
+  filtri.hidden = true;
   try {
     const risposta = await fetch(SERVER + "/api/storico?nickname=" + encodeURIComponent(profiloCorrente.nickname), { credentials: "include" });
     if (!risposta.ok) return renderStorico([], "Impossibile caricare le partite recenti.");
     const dati = await risposta.json();
-    renderStorico(dati.partite || []);
+    storico = Array.isArray(dati.partite) ? dati.partite : [];
+    filtri.hidden = !storico.some(p => typeof p.classificata === "boolean");
+    filtraStorico();
   } catch (errore) {
     renderStorico([], "Impossibile caricare le partite recenti.");
   }
@@ -488,7 +679,7 @@ async function caricaProfilo(mostraCaricamento = true) {
   try {
     const [rispostaProfilo, rispostaMe] = await Promise.all([
       fetch(SERVER + "/api/profilo-pubblico/" + encodeURIComponent(nicknameRichiesto), { credentials: "include" }),
-      fetch(SERVER + "/api/me", { credentials: "include" })
+      fetch(SERVER + "/api/me", { credentials: "include" }).catch(() => null)
     ]);
 
     if (rispostaProfilo.status === 401) {
@@ -498,7 +689,7 @@ async function caricaProfilo(mostraCaricamento = true) {
     const datiProfilo = await rispostaProfilo.json().catch(() => ({}));
     if (!rispostaProfilo.ok) throw new Error(datiProfilo.errore || "Profilo non trovato.");
 
-    mioProfilo = rispostaMe.ok ? await rispostaMe.json() : null;
+    mioProfilo = rispostaMe?.ok ? await rispostaMe.json().catch(() => null) : null;
     renderProfilo(datiProfilo);
     document.getElementById("loading").classList.add("hidden");
     document.getElementById("errorBox").classList.add("hidden");

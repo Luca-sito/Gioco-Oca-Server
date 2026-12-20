@@ -4,211 +4,243 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Community - Giochi Società</title>
+<link rel="stylesheet" href="social.css">
 <style>
-:root {
-    color-scheme: light;
-    --notte: #112438;
-    --testo: #182a3b;
-    --testo-2: #465b6c;
-    --secondario: #586e7e;
-    --sfondo: #edf2f5;
-    --superficie: #fff;
-    --tenue: #f4f7f9;
-    --bordo: #dae3eb;
-    --giallo: #f6ce55;
-    --giallo-vivo: #ffdb73;
-    --avorio: #fff5d7;
-    --verde: #19604d;
-    --rosso: #982737;
-    --raggio: 16px;
-    --contenitore: min(1200px, calc(100% - 48px));
-    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-}
-
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--sfondo); color: var(--testo); font-size: 15px; line-height: 1.5; }
-button, input, textarea, select { font: inherit; }
-button { cursor: pointer; }
-button:disabled { cursor: wait; }
-a { color: inherit; text-decoration: none; }
-:focus-visible { outline: 3px solid #2374a8; outline-offset: 3px; }
-.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.icona { width: 19px; height: 19px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-
-.community-header { position: sticky; top: 0; z-index: 5; background: var(--superficie); border-bottom: 1px solid var(--bordo); }
-.community-header-interno {
-    width: var(--contenitore); min-height: 68px; margin: 0 auto;
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-}
-.community-brand, .testata-azioni, .account-link { display: flex; align-items: center; gap: 10px; }
-.community-brand { min-width: 0; font-weight: 750; }
-.community-logo {
-    display: grid; place-items: center; width: 39px; height: 39px; flex: 0 0 39px;
-    border-radius: 10px; background: var(--notte); color: var(--giallo); font-size: 14px; font-weight: 850;
-}
-.account-link { min-height: 44px; padding: 4px 8px; border-radius: 8px; color: var(--testo-2); font-size: 14px; font-weight: 650; }
-.account-link:hover { background: var(--tenue); }
-.btn-crea-post, .btn-pubblica, .btn-invia-commento, .btn-secondario {
-    display: inline-flex; min-height: 42px; align-items: center; justify-content: center; gap: 8px;
-    padding: 8px 14px; border: 1px solid transparent; border-radius: 8px;
-    background: var(--giallo); color: #202c35; font-size: 14px; font-weight: 750;
-}
-.btn-crea-post { white-space: nowrap; }
-.btn-crea-post:hover, .btn-pubblica:hover, .btn-invia-commento:hover { background: var(--giallo-vivo); }
-.btn-secondario { background: var(--superficie); border-color: var(--bordo); color: var(--testo); }
-.btn-secondario:hover { background: var(--tenue); }
-
-.community-layout { width: var(--contenitore); margin: 24px auto 52px; }
+html {scroll-padding-top: 85px}
+.barra {position: sticky; top: 0; z-index: 3}
+#avatarComposer {width: 34px; height: 34px; font-size: 15px}
 .community-hero {
-    display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); min-height: 204px; overflow: hidden;
-    border-radius: 20px; border-top: 4px solid var(--giallo);
-    background: linear-gradient(115deg, var(--notte) 38%, #203e54); color: #fff;
+  padding: 31px 4%;
+  background: linear-gradient(90deg, #121f3a 18%, #121f3aee 31%, #0c193111 61%, transparent 85%),
+              url("community-tavolo.webp") right 55% / 73% auto no-repeat, #121f3a;
 }
-.community-hero-interno { align-self: center; position: relative; padding: 25px clamp(20px, 4vw, 48px); }
-.community-hero h1 { margin: 0; font-size: clamp(2.25rem, 5vw, 4rem); letter-spacing: -.045em; line-height: 1.08; }
-.community-hero p { max-width: 380px; margin: 10px 0 0; color: #d2e0ea; font-size: 15px; }
-.community-copertina { position: relative; min-width: 0; background: url("community-tavolo.webp") 66% 55% / cover no-repeat; }
-.community-copertina::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #152c40 0%, transparent 42%); }
-
-.community-colonne { display: grid; grid-template-columns: minmax(0, 2.25fr) minmax(245px, 1fr); align-items: start; gap: 18px; margin-top: 22px; }
-.feed-community, .sidebar-destra { min-width: 0; }
-.card { background: var(--superficie); border: 1px solid var(--bordo); border-radius: var(--raggio); }
-.strumenti-feed { padding: 20px; margin-bottom: 13px; }
-.titolo-feed { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; margin-bottom: 12px; }
-.titolo-feed h2 { margin: 0; font-size: 24px; letter-spacing: -.02em; line-height: 1.2; }
-.conteggio-feed { margin: 0; color: var(--secondario); font-size: 13px; }
-.ricerca-community { position: relative; }
-.ricerca-community .icona { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--secondario); }
-#ricercaCommunity { width: 100%; min-height: 44px; padding: 8px 12px 8px 38px; border: 1px solid var(--bordo); border-radius: 9px; background: var(--tenue); color: var(--testo); font-size: 16px; }
-#ricercaCommunity::placeholder { color: var(--secondario); opacity: 1; }
-.categorie-community, .feed-filtri { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
-.categorie-community { margin-top: 12px; }
-.btn-categoria, .feed-filtro {
-    min-height: 40px; padding: 5px 10px; border: 1px solid transparent; border-radius: 8px;
-    background: transparent; color: var(--testo-2); font-size: 13px; font-weight: 700;
+.community-hero h1 {font-size: clamp(36px,4vw,48px); letter-spacing: -.042em}
+.community-hero p {color: #e2eafe; font-size: 16px; margin: 5px 0 20px; max-width: 53%}
+.ricerca-community {
+  display: flex; align-items: center; gap: 12px; width: min(460px,50%);
+  padding: 0 16px; border-radius: 14px; background: white; color: var(--muted);
 }
-.btn-categoria { border-color: var(--bordo); }
-.btn-categoria:hover, .feed-filtro:hover { background: var(--tenue); color: var(--testo); }
-.btn-categoria.attiva { border-color: var(--notte); background: var(--notte); color: #fff; }
-.feed-filtri { border-top: 1px solid var(--bordo); margin-top: 12px; padding-top: 7px; }
-.feed-filtro.attivo { color: var(--testo); background: var(--avorio); }
-
-.post-community { margin-bottom: 12px; scroll-margin-top: 82px; }
-.post-interno { padding: 19px 20px 16px; }
-.post-header, .post-autore-riga { display: flex; align-items: center; gap: 10px; }
-.post-autore-riga { flex-wrap: wrap; gap: 5px; }
-.post-autore-info { min-width: 0; flex: 1; }
-.post-autore { font-size: 14px; font-weight: 760; overflow-wrap: anywhere; }
-.avatar, .avatar-piccolo, .commento-avatar {
-    display: grid; place-items: center; flex-shrink: 0; width: 42px; height: 42px;
-    overflow: hidden; border-radius: 50%; background: #36536a; color: #fff; font-size: 15px; font-weight: 800;
+.ricerca-community:focus-within {box-shadow: 0 0 0 3px #8fb5ff}
+.ricerca-community .icona {width: 22px; height: 22px}
+#ricercaCommunity {background: none; outline: none; border: 0; width: 100%; color: var(--ink); padding: 0; height: 48px; font-size: 16px}
+#ricercaCommunity::placeholder,.commento-input::placeholder {color: #64748e; opacity: 1}
+.argomenti {display: flex; gap: 10px; align-items: center; margin: 21px 0 24px}
+.argomenti button {
+  display: flex; justify-content: center; align-items: center; gap: 7px;
+  min-height: 43px; padding: 9px 18px; font-size: 14px;
+  color: #384967; border: 1px solid #d9e1ef; border-radius: 13px; background: white;
 }
-.avatar-piccolo, .commento-avatar { width: 34px; height: 34px; font-size: 12px; }
-.account-link .avatar { width: 30px; height: 30px; font-size: 12px; }
-.avatar img, .avatar-piccolo img, .commento-avatar img { width: 100%; height: 100%; object-fit: cover; }
-.post-meta { color: var(--secondario); font-size: 12px; }
-.post-menu, .modal-chiudi { flex: 0 0 44px; width: 44px; min-height: 44px; border: 1px solid transparent; border-radius: 8px; background: var(--tenue); color: var(--testo-2); font-size: 21px; }
-.post-menu:hover, .modal-chiudi:hover { border-color: var(--bordo); }
-.post-categoria, .badge-autore { display: inline-block; padding: 4px 8px; border-radius: 6px; background: var(--avorio); color: #634a0a; font-size: 12px; font-weight: 750; }
-.post-categoria { margin-top: 13px; }
-.badge-autore { font-size: 10px; padding: 2px 5px; }
-.post-titolo { margin: 7px 0 6px; font-size: 21px; line-height: 1.24; overflow-wrap: anywhere; }
-.post-testo { margin: 0; color: var(--testo-2); line-height: 1.65; overflow-wrap: anywhere; }
-.post-azioni { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; padding: 3px 12px; border-top: 1px solid var(--bordo); }
-.post-azione { display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 5px 9px; border: 0; border-radius: 7px; background: transparent; color: var(--testo-2); font-size: 13px; font-weight: 700; }
-.post-azione:hover { background: var(--tenue); }
-.post-azione.attiva { background: var(--avorio); color: #634a0a; }
-.post-azione.attiva .icona { fill: #eabc4c; }
-.post-azione.caricamento { opacity: .55; }
-.post-azione-salva { margin-left: auto; min-width: 42px; justify-content: center; }
-.riga-badge { display: inline-flex; gap: 3px; }
-.badge-chip { font-size: 12px; }
-
-.sidebar-destra { display: grid; gap: 14px; }
-.card-titolo { padding: 16px 17px 12px; border-bottom: 1px solid var(--bordo); }
-.card-titolo h2 { margin: 0; font-size: 17px; line-height: 1.25; }
-.card-titolo p { margin: 3px 0 0; color: var(--secondario); font-size: 13px; }
-#classificaCommunity { padding: 2px 11px 7px; }
-.classifica-riga { display: flex; min-height: 53px; align-items: center; gap: 7px; padding: 6px 4px; border-bottom: 1px solid var(--bordo); }
-.classifica-riga:last-child { border-bottom: 0; }
-.classifica-riga:hover { background: var(--tenue); }
-.classifica-posizione { display: grid; place-items: center; width: 20px; flex: 0 0 20px; color: var(--secondario); font-size: 12px; font-weight: 750; }
-.classifica-posizione.podio { color: #6e5100; }
-.classifica-info { min-width: 0; flex: 1; }
-.classifica-nome { font-size: 13px; font-weight: 750; overflow-wrap: anywhere; }
-.classifica-stat { color: var(--secondario); font-size: 12px; }
-.classifica-freccia { color: var(--secondario); }
-.sidebar-link { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 44px; padding: 8px 17px; color: #28516b; font-size: 14px; font-weight: 720; }
-.sidebar-link:hover { text-decoration: underline; }
-.classifica-link { border-top: 1px solid var(--bordo); }
-.regole-lista { margin: 11px 15px 5px; padding-left: 20px; color: var(--testo-2); font-size: 14px; }
-.regole-lista li + li { margin-top: 4px; }
-
-.modal-post { max-width: min(550px, calc(100% - 28px)); width: 100%; max-height: calc(100dvh - 28px); padding: 0; border: 1px solid var(--bordo); border-radius: var(--raggio); background: var(--superficie); color: var(--testo); box-shadow: 0 20px 65px #111b2f55; }
-.modal-post::backdrop { background: #0e2534a8; }
-.modal-header, .modal-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 19px; }
-.modal-header { border-bottom: 1px solid var(--bordo); }
-.modal-header h2 { margin: 0; font-size: 20px; }
-.modal-body { display: grid; gap: 6px; padding: 16px 19px; }
-.form-label { margin-top: 6px; font-size: 14px; font-weight: 700; }
-.campo, .commento-input { min-width: 0; width: 100%; min-height: 43px; padding: 8px 10px; border: 1px solid #bccbd6; border-radius: 8px; background: var(--tenue); color: var(--testo); font-size: 16px; }
-textarea.campo { min-height: 110px; resize: vertical; }
-.modal-footer { justify-content: flex-end; border-top: 1px solid var(--bordo); }
-.stato-post { margin: 4px 0 0; color: var(--rosso); font-size: 14px; }
-.stato-post:empty { display: none; }
-#toastCommunity { position: fixed; right: 14px; bottom: 14px; z-index: 15; max-width: min(390px, calc(100% - 28px)); padding: 11px 15px; border-radius: 8px; background: var(--notte); color: #fff; font-size: 14px; box-shadow: 0 6px 20px #17273335; }
-#toastCommunity:not(.visibile) { visibility: hidden; }
-
-.feed-vuoto, .community-caricamento { padding: 24px 18px; color: var(--testo-2); text-align: center; }
-.feed-vuoto { display: none; }
-.feed-vuoto strong, .feed-vuoto span { display: block; }
-.feed-vuoto strong { color: var(--testo); margin-bottom: 4px; }
-.community-caricamento .btn-secondario { margin-top: 10px; }
-.pannello-quieto { padding: 13px 6px; color: var(--secondario); font-size: 14px; }
-.sezione-commenti { display: none; border-top: 1px solid var(--bordo); background: var(--tenue); border-radius: 0 0 var(--raggio) var(--raggio); }
-.sezione-commenti.aperta { display: block; }
-.commenti-interno { padding: 12px 16px 14px; }
-.commenti-vuoti, .commenti-caricamento, .commenti-login { color: var(--secondario); font-size: 14px; }
-.commento-riga { display: flex; gap: 9px; padding: 9px 0; border-bottom: 1px solid var(--bordo); }
-.commento-corpo { flex: 1; min-width: 0; }
-.commento-testata { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 7px; }
-.commento-autore { font-size: 13px; font-weight: 750; overflow-wrap: anywhere; }
-.commento-data { color: var(--secondario); font-size: 12px; }
-.commento-testo { margin-top: 2px; color: var(--testo-2); font-size: 14px; overflow-wrap: anywhere; white-space: pre-wrap; }
-.btn-elimina-commento { margin-left: auto; border: 0; background: transparent; color: var(--rosso); font-size: 13px; }
-.scrivi-commento { display: flex; align-items: flex-end; gap: 6px; margin-top: 12px; }
-.commento-input { flex: 1; resize: vertical; background: var(--superficie); }
-.commenti-login { margin-top: 8px; }
-
-@media (max-width: 820px) {
-    .community-colonne { grid-template-columns: minmax(0, 1fr); }
-    .sidebar-destra { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.argomenti .icona {width: 19px; height: 19px}
+#soloSalvati {margin-left: auto}
+.argomenti button:hover {color: var(--blue); border-color: #b6c8ef}
+.argomenti button[aria-pressed=true] {background: var(--blue); color: white; border-color: transparent}
+#soloSalvati[aria-pressed=true] .icona {fill: currentColor}
+.community-colonne {display: grid; grid-template-columns: minmax(0,1fr) 324px; align-items: start; gap: 24px}
+.strumenti-feed,.titolo-feed,.post-header,.post-autore-riga,.post-azioni,.post-azione,
+.card-titolo,.card-titolo h2,.classifica-riga,.sidebar-link,.modal-header,.modal-footer,.riga-messaggio {
+  display: flex; align-items: center; gap: 10px;
 }
-@media (max-width: 520px) {
-    :root { --contenitore: calc(100% - 24px); }
-    .community-header-interno { min-height: 59px; }
-    .community-brand, .testata-azioni { gap: 6px; }
-    .community-logo { width: 32px; height: 32px; flex-basis: 32px; font-size: 12px; }
-    .community-brand { font-size: 13px; }
-    .account-link { padding: 4px; }
-    .testo-account { display: none; }
-    .btn-crea-post { padding-inline: 7px; font-size: 13px; }
-    .btn-crea-post .icona { width: 16px; height: 16px; }
-    .community-layout { margin-top: 12px; }
-    .community-hero { position: relative; grid-template-columns: minmax(0, 1fr); min-height: 155px; }
-    .community-hero-interno { z-index: 1; padding: 18px; }
-    .community-hero p { max-width: 255px; font-size: 14px; }
-    .community-copertina { position: absolute; inset: 0 0 0 38%; background-position: 77% 55%; opacity: .32; }
-    .community-colonne { margin-top: 15px; }
-    .strumenti-feed, .post-interno { padding: 13px; }
-    .btn-categoria, .feed-filtro { padding-inline: 7px; font-size: 12px; }
-    .post-azioni { padding-inline: 5px; }
-    .post-azione { padding-inline: 7px; }
-    .post-titolo { font-size: 18px; }
-    .sidebar-destra { grid-template-columns: minmax(0, 1fr); }
+.strumenti-feed {justify-content: space-between; margin: 0 0 14px; flex-wrap: wrap}
+.titolo-feed h2 {font-size: 24px}
+#conteggioFeed {color: var(--muted); font-size: 14px; font-weight: 550; white-space: nowrap}
+#conteggioFeed:not(:empty)::before {content: "·"; padding-right: 9px}
+#listaPostCommunity,.sidebar-destra {display: grid; gap: 16px; grid-template-columns: minmax(0,1fr)}
+.feed-vuoto,.community-caricamento,.pannello-quieto {text-align: center; color: var(--muted); padding: 32px 18px}
+.feed-vuoto {display: none}
+.feed-vuoto .icona {height: 32px; width: 32px}
+.feed-vuoto h3 {color: var(--ink); margin: 14px 0 5px}
+.feed-vuoto button,.community-caricamento button {margin-top: 16px}
+.post-community {--pad: 24px; overflow-wrap: anywhere}
+.post-interno {padding: 20px var(--pad) 18px}
+.post-header {gap: 12px}
+.post-autore-info {flex: 1; min-width: 0}
+.post-autore-riga {flex-wrap: wrap; gap: 4px 8px; line-height: 1.3}
+.post-autore,.commento-autore {font-weight: 700}
+.post-autore:hover,.commento-autore:hover {color: var(--blue); text-decoration: underline}
+.post-meta,.commento-data {color: var(--muted); font-size: 13px; margin-top: 2px}
+.riga-badge {display: inline-flex; gap: 2px; vertical-align: middle; font-size: 15px}
+.badge-autore {font-size: 10px; font-weight: 750; color: var(--blue); letter-spacing: .05em}
+.post-categoria {
+  padding: 5px 12px; border-radius: 20px; background: #e7f0ff; color: #214abb;
+  font-size: 12px; font-weight: 700; flex: none;
+}
+[data-categoria="strategie"] .post-categoria {background: #e3f7ef; color: #046545}
+[data-categoria="eventi"] .post-categoria {background: #f0ebff; color: #6634b6}
+[data-categoria="supporto"] .post-categoria {background: #fff3da; color: #824400}
+.post-menu {
+  font-size: 23px; letter-spacing: .03em; flex: none; width: 34px; height: 34px; margin-right: -6px;
+  color: var(--muted); line-height: 1; border-radius: 10px;
+}
+.post-titolo {font-size: 21px; margin: 16px 0 7px; line-height: 1.27; letter-spacing: -.021em}
+.post-testo {color: #36435b; font-size: 16px; line-height: 1.56}
+.post-azioni {position: relative; gap: 15px; padding: 7px 0 6px; margin: 0 calc(var(--pad) - 10px)}
+.post-azioni::before {content: ""; position: absolute; inset: 0 10px auto; border-top: 1px solid var(--line)}
+.post-azione {color: var(--muted); font-size: 14px; padding: 0 10px; height: 40px; gap: 7px; border-radius: 10px}
+.post-azione .icona {width: 20px; height: 20px}
+.post-azione-salva {margin-left: auto}
+.post-menu:hover,.post-azione:hover,.post-azione[aria-expanded=true] {color: var(--blue); background: var(--sky)}
+.post-azione.attiva {color: #ce2851}
+.post-azione-salva.attiva {color: var(--blue)}
+.post-azione.attiva .icona {fill: currentColor}
+.sezione-commenti {display: none; border-top: 1px solid var(--line); margin-inline: var(--pad)}
+.sezione-commenti.aperta {display: block}
+.commenti-interno {display: grid; gap: 14px; padding-block: 18px; font-size: 14px}
+.commento-riga,.scrivi-commento {display: flex; align-items: start; gap: 10px}
+.commento-avatar {width: 34px; height: 34px; font-size: 14px}
+.commento-corpo {min-width: 0; background: var(--pale); padding: 9px 14px; border-radius: 4px 15px 15px}
+.commento-testata {display: flex; gap: 3px 8px; align-items: center; flex-wrap: wrap; margin-bottom: 4px}
+.commento-data {margin: 0; font-size: 12px}
+.commento-testo {white-space: pre-wrap; color: #324462}
+.btn-elimina-commento {font-size: 12px; color: var(--red)}
+.scrivi-commento {padding-top: 4px}
+.scrivi-commento .commento-avatar {margin-top: 5px}
+.campo,.commento-input {width: 100%; border: 1px solid #cbd6e5; border-radius: 11px; background: white; padding: 10px 12px; font-size: 16px}
+.commento-input {flex: 1; resize: vertical; min-height: 44px}
+.btn-invia-commento {border-radius: 11px; background: var(--blue); color: white; padding: 0 16px; height: 44px}
+.sidebar-destra .card {overflow: hidden}
+.card-titolo {padding: 17px 19px; justify-content: space-between; flex-wrap: wrap}
+.card-titolo h2 {font-size: 18px; letter-spacing: -.022em; gap: 8px}
+.card-titolo .icona {color: var(--blue); height: 23px; width: 23px}
+.sidebar-destra section:first-child .card-titolo {background: #152341; color: white}
+#titolo-classifica .icona {color: var(--gold)}
+.card-titolo p {font-size: 12px; color: #d7e3fd}
+.classifica-riga {padding: 11px 17px; gap: 13px; border-bottom: 1px solid var(--line)}
+.classifica-riga:first-child {background: linear-gradient(100deg,#fff8e9,white 60%)}
+.classifica-riga:nth-child(2) {background: linear-gradient(100deg,#f3f6fa,white 60%)}
+.classifica-riga:nth-child(3) {background: linear-gradient(100deg,#fff3ed,white 60%)}
+.classifica-riga:hover,.sidebar-link:hover {background: var(--sky)}
+.classifica-posizione {
+  width: 30px; height: 30px; font-size: 15px; font-weight: 750; color: var(--muted);
+  display: grid; place-items: center; position: relative; flex: none;
+}
+.podio {
+  --nastro: #2a5bce; --bordo: #ec9f16; --medaglia: #ffda61;
+  isolation: isolate; margin-bottom: 6px; color: #824000; font-size: 17px; font-weight: 800;
+}
+.classifica-riga:nth-child(2) .podio {--nastro: #506791; --bordo: #94a8c0; --medaglia: #d7e2ee; color: #304568}
+.classifica-riga:nth-child(3) .podio {--nastro: #b35134; --bordo: #d87538; --medaglia: #ffb579; color: #803401}
+.podio::before,.podio::after {content: ""; position: absolute; inset: 0; z-index: -1}
+.podio::before {
+  top: 65%; bottom: -7px; background: var(--nastro);
+  clip-path: polygon(20% 0,80% 0,100% 80%,76% 74%,64% 100%,50% 50%,36% 100%,24% 74%,0 80%);
+}
+.podio::after {
+  border-radius: 50%; border: 2px solid var(--bordo);
+  background: linear-gradient(140deg,#ffffff47 49%,transparent 50%),var(--medaglia);
+  box-shadow: inset 0 0 0 2px #ffffff5c;
+}
+.classifica-info {min-width: 0; flex: 1}
+.classifica-nome {overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-weight: 700}
+.classifica-stat,.classifica-vittorie {font-size: 12px; color: var(--muted)}
+.classifica-vittorie {text-align: right}
+.classifica-vittorie strong {display: block; font-size: 18px; color: var(--blue); line-height: 1.18}
+.classifica-freccia {font-size: 23px; line-height: 1; color: #7d8fac}
+.sidebar-link {justify-content: center; padding: 13px; font-size: 14px; font-weight: 650; color: var(--blue); background: #f7faff}
+.regole-lista {padding: 0 17px 18px 37px; font-size: 14px; color: var(--muted); list-style: disc; border-bottom: 1px solid var(--line)}
+.regole-lista li::marker {color: var(--blue)}
+.regole-lista li+li {margin-top: 7px}
+.modal-post {
+  background: white; color: var(--ink); width: min(94vw,540px); max-width: 96vw;
+  border: none; border-radius: 20px; padding: 0; box-shadow: 0 20px 60px #0617333d;
+}
+.modal-post::backdrop {background: #0c19389e}
+.modal-header,.modal-footer {padding: 17px 24px; justify-content: space-between; border-bottom: 1px solid var(--line)}
+.modal-chiudi {height: 38px; width: 38px; border-radius: 12px; background: var(--pale); color: var(--muted); font-size: 23px}
+.modal-body {padding: 20px 24px}
+.form-label {display: block; font-weight: 650; font-size: 14px}
+.campo {margin-top: 6px; display: block}
+.campo + .form-label,.riga-messaggio {margin-top: 16px}
+.riga-messaggio {justify-content: space-between}
+#lunghezzaPost {color: var(--muted); font-size: 13px}
+#nuovoPostTesto {resize: vertical; min-height: 120px}
+.stato-post:not(:empty) {margin-top: 12px; color: var(--red); font-size: 14px}
+.modal-footer {justify-content: end; border-bottom: none; border-top: 1px solid var(--line)}
+.btn-secondario {background: var(--pale); font-size: 14px; border-radius: 12px; padding: 10px 16px}
+.btn-secondario:hover,.modal-chiudi:hover {background: var(--sky); color: var(--blue)}
+#toastCommunity {
+  pointer-events: none; position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+  padding: 13px 20px; max-width: 94%; width: max-content; border-radius: 14px;
+  box-shadow: var(--shadow); font-size: 14px; color: white; background: var(--ink); opacity: 0;
+}
+#toastCommunity.visibile {opacity: 1}
+@media (max-width: 980px) {
+  .community-colonne {grid-template-columns: minmax(0,1fr) 285px; gap: 16px}
+  .argomenti {gap: 7px}
+  .argomenti button {padding-inline: 12px}
+  .post-community {--pad: 19px}
+  .post-azioni {gap: 6px}
+  .card-titolo {padding-inline: 14px; gap: 6px}
+  .card-titolo h2 {font-size: 16px}
+  .titolo-feed h2 {font-size: 22px}
+  .segmenti button {padding-inline: 9px}
+  .community-hero {background-size: 100% 100%, 83% auto}
+}
+@media (max-width: 850px) {
+  .community-colonne {grid-template-columns: minmax(0,1fr)}
+  .sidebar-destra {grid-template-columns: 1fr 1fr; align-items: start}
+  .argomenti {display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin-block: 14px 20px}
+  #soloSalvati {width: 100%}
+  .community-hero p {max-width: 50%; font-size: 15px}
+  .community-hero {background-size: 100% 100%, 95% auto}
+  .community-hero {background-image: linear-gradient(90deg,#121f3a 5%,#121f3ade 38%, transparent 73%),url("community-tavolo.webp")}
+}
+@media (max-width: 700px) {
+  .sidebar-destra {grid-template-columns: minmax(0,1fr)}
+  .community-hero {
+    padding: 22px;
+    background-size: 100% 100%, auto 125%;
+    background-position: left, right -16px top -38px;
+    background-image: linear-gradient(90deg,#121f3a 10%,#121f3aeb 32%, transparent 80%),url("community-tavolo.webp");
+  }
+  .community-hero h1 {font-size: 34px}
+  .community-hero p {max-width: 57%; margin: 5px 0 17px; font-size: 14px}
+  .ricerca-community {width: 100%; gap: 9px; border-radius: 12px; padding-inline: 13px}
+  #ricercaCommunity {height: 43px}
+  .argomenti button {gap: 5px; font-size: 13px; border-radius: 11px; padding-inline: 6px}
+  .argomenti .icona {height: 17px; width: 17px}
+  .post-azione {font-size: 13px; padding-inline: 8px}
+  .post-titolo {font-size: 19px}
+  .post-testo {font-size: 15px}
+  .modal-header,.modal-footer,.modal-body {padding: 15px 17px}
+}
+@media (max-width: 535px) {
+  .community-hero {padding: 20px 16px; background-size: 100% 100%,auto 117%; background-position: left, right -60px top -40px}
+  .community-hero h1 {font-size: 30px}
+  .community-hero p {font-size: 13px; max-width: 65%}
+  .strumenti-feed {display: block; margin-bottom: 12px}
+  .titolo-feed {justify-content: space-between; margin-bottom: 10px}
+  #conteggioFeed:not(:empty)::before {display: none}
+  #listaPostCommunity {gap: 12px}
+  .post-community {--pad: 15px}
+  .post-interno {padding-block: 16px}
+  .post-header {gap: 9px}
+  .post-header .avatar {width: 38px; height: 38px; font-size: 16px}
+  .post-meta {font-size: 12px}
+  .post-autore {font-size: 14px}
+  .post-categoria {padding: 4px 9px; font-size: 11px}
+  .post-menu {width: 28px}
+  .post-azione-condividi span,.scrivi-commento .commento-avatar {display: none}
+  .post-azioni {justify-content: space-between; gap: 0; padding-block: 4px}
+  .post-azione-salva {margin-left: 0}
+  .scrivi-commento {gap: 7px}
+  .commento-input {padding-inline: 8px}
+  .btn-invia-commento {padding-inline: 12px}
+  .post-titolo {margin-top: 14px}
+  .modal-header h2 {font-size: 18px}
+}
+@media (max-width: 359px) {
+  .argomenti {gap: 5px}
+  .argomenti button {font-size: 12px; gap: 3px; padding-inline: 2px}
+  .argomenti .icona {width: 15px}
+  .community-hero {background-position: left, right -83px top -40px}
+  .community-hero p {max-width: 78%}
+  .post-community {--pad: 12px}
+  .post-azione {font-size: 12px; gap: 5px}
+  .modal-header,.modal-footer,.modal-body {padding: 13px}
+  .post-header {gap: 7px}
+  .post-categoria {padding-inline: 6px}
 }
 </style>
-<script defer src="/natale/inverno.js?v=1"></script>
 </head>
 
 <body>
@@ -223,51 +255,70 @@ textarea.campo { min-height: 110px; resize: vertical; }
     <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"></path></symbol>
 </svg>
 
-<header class="community-header">
-    <div class="community-header-interno">
-        <a class="community-brand" href="https://solfriniluca1.wixstudio.com/giochisocieta/" target="_top">
-            <span class="community-logo" aria-hidden="true">GS</span><span>Giochi Società</span>
-        </a>
-        <div class="testata-azioni">
-            <a class="account-link" href="https://api.giochisocieta.com/profilo.html" target="_top" aria-label="Il mio profilo">
-                <span class="avatar" id="avatarComposer" aria-hidden="true">?</span><span class="testo-account">Profilo</span>
-            </a>
-            <button class="btn-crea-post" type="button" onclick="apriModalPost()">
-                <svg class="icona" aria-hidden="true"><use href="#i-plus"></use></svg><span>Crea post</span>
-            </button>
-        </div>
-    </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 3h12v5c0 5-3 8-6 8S6 13 6 8zm0 2H2c0 5 2 7 5 7m11-7h4c0 5-2 7-5 7M12 16v4m-5 1h10"/><path fill="currentColor" stroke="none" d="m12 5 1 2.2 2.4.3-1.8 1.7.5 2.5L12 10.5l-2.1 1.2.5-2.5-1.8-1.7L11 7.2Z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 11V6a3 3 0 0 0-3-3H5a3 3 0 0 0-3 3v9l4-3h3"/><path d="M21 21l-4-3h-5a3 3 0 0 1-3-3v-4a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v6z"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 17c0-3-4-4-4-8a7 7 0 0 1 14 0c0 4-4 5-4 8zm1 4h4m-2-4v-5l-2-2m2 2 2-2"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h.2m4 0h.2m4 0h.2"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2c-1 1-2 1-2 3m0 3h.01"/></symbol>
+  <symbol id="i-rules" viewBox="0 0 24 24"><path d="m12 2 8 3v6c0 6-5 9-8 11-3-2-8-5-8-11V5zM8 11l3 3 5-5"/></symbol>
+</svg>
+<header class="barra">
+  <div class="barra-interno">
+    <a class="marchio" href="https://solfriniluca1.wixstudio.com/giochisocieta/" target="_top">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <g transform="rotate(13 30 18)" fill="#152342">
+          <rect x="15" y="3" width="30" height="30" rx="8"/>
+          <circle cx="37" cy="11" r="2.8" fill="white"/>
+        </g>
+        <g transform="rotate(-13 19 28)" fill="#152342">
+          <rect x="3" y="12" width="32" height="32" rx="8" fill="#ffce49" stroke="white" stroke-width="2.5"/>
+          <circle cx="12.5" cy="21.5" r="2.7"/><circle cx="25.5" cy="34.5" r="2.7"/><circle cx="19" cy="28" r="2.7"/>
+        </g>
+      </svg>
+      <span>Giochi Società</span>
+    </a>
+    <nav class="testata-azioni" aria-label="Navigazione">
+      <a class="nav-link" href="messaggi-privati.html" target="_top" aria-label="Messaggi privati"><svg class="icona" aria-hidden="true"><use href="#i-mail"></use></svg><span>Messaggi</span></a>
+      <a class="nav-link" href="profilo.html" target="_top" aria-label="Il mio profilo">
+        <span class="avatar" id="avatarComposer" aria-hidden="true">?</span><span>Profilo</span>
+      </a>
+      <button class="btn-crea-post pulsante" type="button" onclick="apriModalPost()" aria-label="Crea post">
+        <svg class="icona" aria-hidden="true"><use href="#i-plus"></use></svg><span>Crea post</span>
+      </button>
+    </nav>
+  </div>
 </header>
 
-<main class="community-layout">
-    <section class="community-hero" aria-labelledby="titolo-community">
-        <div class="community-hero-interno">
-            <h1 id="titolo-community">Community</h1>
-            <p>Condividi strategie, trova altri giocatori e organizza la prossima partita.</p>
+<main>
+    <section class="community-hero copertina" aria-labelledby="titolo-community">
+        <h1 id="titolo-community">Community</h1>
+        <p>Scambia strategie e organizza la prossima partita.</p>
+        <div class="ricerca-community" role="search" aria-label="Discussioni della Community">
+            <label class="visually-hidden" for="ricercaCommunity">Cerca post o giocatori</label>
+            <svg class="icona" aria-hidden="true"><use href="#i-search"></use></svg>
+            <input id="ricercaCommunity" type="search" placeholder="Cerca post o giocatori…" autocomplete="off">
         </div>
-        <div class="community-copertina" aria-hidden="true"></div>
     </section>
+    <div class="argomenti" role="group" aria-label="Filtra le discussioni">
+        <button class="btn-categoria attiva" type="button" data-categoria="tutto" aria-pressed="true" onclick="selezionaCategoria(this)"><svg class="icona" aria-hidden="true"><use href="#i-grid"></use></svg> Tutti</button>
+        <button class="btn-categoria" type="button" data-categoria="discussioni" aria-pressed="false" onclick="selezionaCategoria(this)"><svg class="icona" aria-hidden="true"><use href="#i-chat"></use></svg> Discussioni</button>
+        <button class="btn-categoria" type="button" data-categoria="strategie" aria-pressed="false" onclick="selezionaCategoria(this)"><svg class="icona" aria-hidden="true"><use href="#i-bulb"></use></svg> Strategie</button>
+        <button class="btn-categoria" type="button" data-categoria="eventi" aria-pressed="false" onclick="selezionaCategoria(this)"><svg class="icona" aria-hidden="true"><use href="#i-calendar"></use></svg> Eventi</button>
+        <button class="btn-categoria" type="button" data-categoria="supporto" aria-pressed="false" onclick="selezionaCategoria(this)"><svg class="icona" aria-hidden="true"><use href="#i-help"></use></svg> Supporto</button>
+        <button id="soloSalvati" type="button" aria-pressed="false"><svg class="icona" aria-hidden="true"><use href="#i-bookmark"></use></svg> Salvati</button>
+    </div>
 
     <div class="community-colonne">
         <section class="feed-community" aria-labelledby="titolo-discussioni">
-            <div class="strumenti-feed card">
+            <div class="strumenti-feed">
                 <div class="titolo-feed">
                     <h2 id="titolo-discussioni">Discussioni</h2>
-                    <p class="conteggio-feed" id="conteggioFeed" role="status"></p>
+                    <p id="conteggioFeed" role="status"></p>
                 </div>
-                <div class="ricerca-community" role="search" aria-label="Discussioni della Community">
-                    <label class="visually-hidden" for="ricercaCommunity">Cerca discussioni</label>
-                    <svg class="icona" aria-hidden="true"><use href="#i-search"></use></svg>
-                    <input id="ricercaCommunity" type="search" placeholder="Cerca titolo o giocatore" autocomplete="off">
-                </div>
-                <div class="categorie-community" role="group" aria-label="Categorie">
-                    <button class="btn-categoria attiva" type="button" data-categoria="tutto" aria-pressed="true" onclick="selezionaCategoria(this)">Tutti</button>
-                    <button class="btn-categoria" type="button" data-categoria="discussioni" aria-pressed="false" onclick="selezionaCategoria(this)">Discussioni</button>
-                    <button class="btn-categoria" type="button" data-categoria="strategie" aria-pressed="false" onclick="selezionaCategoria(this)">Strategie</button>
-                    <button class="btn-categoria" type="button" data-categoria="eventi" aria-pressed="false" onclick="selezionaCategoria(this)">Eventi</button>
-                    <button class="btn-categoria" type="button" data-categoria="supporto" aria-pressed="false" onclick="selezionaCategoria(this)">Supporto</button>
-                </div>
-                <div class="feed-filtri" role="group" aria-label="Ordina i post">
+                <div class="segmenti" role="group" aria-label="Ordina i post">
                     <button class="feed-filtro attivo" type="button" data-ordine="rilevanti" aria-pressed="true" onclick="selezionaFiltroFeed(this)">Più rilevanti</button>
                     <button class="feed-filtro" type="button" data-ordine="recenti" aria-pressed="false" onclick="selezionaFiltroFeed(this)">Recenti</button>
                     <button class="feed-filtro" type="button" data-ordine="discussi" aria-pressed="false" onclick="selezionaFiltroFeed(this)">Più discussi</button>
@@ -275,18 +326,21 @@ textarea.campo { min-height: 110px; resize: vertical; }
             </div>
             <div id="listaPostCommunity"><div class="community-caricamento card" role="status">Caricamento discussioni…</div></div>
             <div id="feedVuoto" class="feed-vuoto card">
-                <strong>Nessun post da mostrare</strong><span>Prova a cambiare ricerca o categoria.</span>
+                <svg class="icona" aria-hidden="true"><use href="#i-search"></use></svg>
+                <h3>Nessun post da mostrare</h3>
+                <p id="motivoVuoto"></p>
+                <button class="btn-secondario" id="azzeraFiltri" type="button">Azzera filtri</button>
             </div>
         </section>
 
         <aside class="sidebar-destra" aria-label="Classifica e risorse della community">
             <section class="card" aria-labelledby="titolo-classifica">
-                <div class="card-titolo"><h2 id="titolo-classifica">Top giocatori</h2><p>Gioco dell’Oca</p></div>
+                <div class="card-titolo"><h2 id="titolo-classifica"><svg class="icona" aria-hidden="true"><use href="#i-trophy"></use></svg> Top giocatori</h2><p>Gioco dell’Oca</p></div>
                 <div id="classificaCommunity"><div class="pannello-quieto">Caricamento classifica…</div></div>
                 <a class="sidebar-link classifica-link" href="https://api.giochisocieta.com/classificagenerale.html" target="_top">Classifica completa <span aria-hidden="true">→</span></a>
             </section>
             <section class="card" aria-labelledby="titolo-risorse">
-                <div class="card-titolo"><h2 id="titolo-risorse">Regole della Community</h2></div>
+                <div class="card-titolo"><h2 id="titolo-risorse"><svg class="icona" aria-hidden="true"><use href="#i-rules"></use></svg> Regole della Community</h2></div>
                 <ul class="regole-lista">
                     <li>Rispetta gli altri giocatori.</li>
                     <li>Evita spam e contenuti offensivi.</li>
@@ -294,7 +348,6 @@ textarea.campo { min-height: 110px; resize: vertical; }
                 </ul>
                 <a class="sidebar-link" href="https://api.giochisocieta.com/regole-community.html" target="_top">Leggi le regole <span aria-hidden="true">→</span></a>
             </section>
-            <a class="sidebar-link card" href="https://api.giochisocieta.com/messaggi-privati.html" target="_top">Messaggi privati <span aria-hidden="true">→</span></a>
         </aside>
     </div>
 </main>
@@ -313,13 +366,16 @@ textarea.campo { min-height: 110px; resize: vertical; }
             </select>
             <label class="form-label" for="nuovoPostTitolo">Titolo</label>
             <input id="nuovoPostTitolo" class="campo" maxlength="100" autofocus>
-            <label class="form-label" for="nuovoPostTesto">Messaggio</label>
+            <div class="riga-messaggio">
+                <label class="form-label" for="nuovoPostTesto">Messaggio</label>
+                <span id="lunghezzaPost">0 / 1200</span>
+            </div>
             <textarea id="nuovoPostTesto" class="campo" maxlength="1200"></textarea>
             <p class="stato-post" id="statoNuovoPost" role="status"></p>
         </div>
         <div class="modal-footer">
             <button class="btn-secondario" type="button" onclick="chiudiModalPost()">Annulla</button>
-            <button class="btn-pubblica" type="submit">Pubblica</button>
+            <button class="btn-pubblica pulsante" type="submit">Pubblica</button>
         </div>
     </form>
 </dialog>
@@ -338,6 +394,9 @@ const INTERVALLO_AGGIORNAMENTO = 8000;
 
 let utenteCorrente = null;
 let categoriaCorrente = "tutto";
+const pulsanteSalvati = document.getElementById("soloSalvati");
+const campoRicerca = document.getElementById("ricercaCommunity");
+const bozze = new Map();
 let ordinamentoCorrente = "rilevanti";
 let postCommunity = [];
 let postCommentiAperti = new Set();
@@ -391,7 +450,7 @@ function tempoRelativo(timestamp){
     if(!data) return "";
     const diff = Math.max(0, Date.now() - data);
     const secondi = Math.floor(diff/1000);
-    if(secondi < 45) return "Adesso";
+    if(secondi < 60) return "Adesso";
     const minuti = Math.floor(secondi/60);
     if(minuti < 60) return `${minuti} min fa`;
     const ore = Math.floor(minuti/60);
@@ -500,7 +559,7 @@ async function caricaPost(silenzioso = false){
         postCommunity = Array.isArray(dati.posts) ? dati.posts.map(post =>
             post.categoria === "giocatori" ? {...post, categoria: "discussioni"} : post
         ) : [];
-        renderFeed();
+        renderFeed(silenzioso);
     }catch(errore){
         if(lista && (!silenzioso || !lista.querySelector(".post-community"))){
             document.getElementById("feedVuoto").style.display = "none";
@@ -517,17 +576,39 @@ async function caricaPost(silenzioso = false){
    ORDINAMENTO / FILTRO
 ========================================================= */
 
-function ottieniPostVisibili(){
-    const ricerca = document.getElementById("ricercaCommunity").value.trim().toLowerCase();
+function soloSalvati(){
+    return pulsanteSalvati.getAttribute("aria-pressed") === "true";
+}
 
-    let lista = postCommunity.filter(post => {
+pulsanteSalvati.addEventListener("click", () => {
+    pulsanteSalvati.setAttribute("aria-pressed", String(!soloSalvati()));
+    renderFeed();
+});
+
+function azzeraFiltri(){
+    categoriaCorrente = "tutto";
+    impostaCategoriaAttiva("tutto");
+    campoRicerca.value = "";
+    pulsanteSalvati.setAttribute("aria-pressed", "false");
+}
+
+document.getElementById("azzeraFiltri").addEventListener("click", () => {
+    azzeraFiltri();
+    campoRicerca.focus();
+    renderFeed();
+});
+
+function ottieniPostVisibili(){
+    const ricerca = campoRicerca.value.trim().toLowerCase();
+    const salvati = soloSalvati();
+
+    const lista = postCommunity.filter(post => {
+        if(salvati && !post.salvato) return false;
         const categoriaOk = categoriaCorrente === "tutto" || post.categoria === categoriaCorrente;
         const testoRicerca = [post.titolo, post.testo, post.nicknameAutore, etichettaCategoria(post.categoria)].join(" ").toLowerCase();
         const ricercaOk = !ricerca || testoRicerca.includes(ricerca);
         return categoriaOk && ricercaOk;
     });
-
-    lista = [...lista];
 
     if(ordinamentoCorrente === "recenti"){
         lista.sort((a,b) => Number(b.creatoIl||0) - Number(a.creatoIl||0));
@@ -545,32 +626,59 @@ function ottieniPostVisibili(){
     return lista;
 }
 
-function renderFeed(){
+function renderFeed(aggiornaCommenti = false){
     const contenitore = document.getElementById("listaPostCommunity");
     const vuoto = document.getElementById("feedVuoto");
     if(!contenitore) return;
 
     const lista = ottieniPostVisibili();
+    document.getElementById("titolo-discussioni").textContent = soloSalvati() ? "Post salvati" : "Discussioni";
     const contatore = document.getElementById("conteggioFeed");
     const conteggio = lista.length === 1 ? "1 post" : `${lista.length} post`;
     if(contatore.textContent !== conteggio) contatore.textContent = conteggio;
 
     if(!lista.length){
         contenitore.innerHTML = "";
-        if(vuoto) vuoto.style.display = "block";
+        const senzaFiltri = categoriaCorrente === "tutto" && !campoRicerca.value.trim();
+        document.getElementById("motivoVuoto").textContent = !senzaFiltri
+            ? "Prova a cambiare ricerca o categoria."
+            : soloSalvati() ? "Usa il segnalibro sui post per ritrovarli qui." : "Non ci sono ancora discussioni.";
+        document.getElementById("azzeraFiltri").hidden = senzaFiltri && !soloSalvati();
+        vuoto.style.display = "block";
         return;
     }
     if(vuoto) vuoto.style.display = "none";
 
-    contenitore.innerHTML = lista.map(creaHtmlPost).join("");
-    for(const postId of postCommentiAperti){
-        if(document.getElementById(`commenti-${postId}`)) caricaCommenti(postId, true);
+    // Conserva i post invariati e i commenti aperti anche durante gli aggiornamenti automatici.
+    const presenti = new Map(Array.from(contenitore.children, el => [el.dataset.postId, el]));
+    for(const [indice, post] of lista.entries()){
+        const html = creaHtmlPost(post).trim();
+        let articolo = presenti.get(post.id);
+        presenti.delete(post.id);
+        const cambiato = articolo?.htmlPost !== html;
+        if(cambiato){
+            const modello = document.createElement("template");
+            modello.innerHTML = html;
+            const nuovo = modello.content.firstElementChild;
+            nuovo.htmlPost = html;
+            if(articolo) articolo.replaceWith(nuovo);
+            articolo = nuovo;
+        }
+        if(contenitore.children[indice] !== articolo){
+            contenitore.insertBefore(articolo, contenitore.children[indice] || null);
+        }
+        if(postCommentiAperti.has(post.id) && (cambiato || aggiornaCommenti)) caricaCommenti(post.id, true);
     }
+    for(const el of presenti.values()) el.remove();
 }
 
 /* =========================================================
    HTML POST
 ========================================================= */
+
+function urlProfilo(nickname){
+    return "profilo-pubblico.html?nickname=" + encodeURIComponent(nickname);
+}
 
 function creaHtmlPost(post){
     const postId = escapeAttr(post.id);
@@ -594,16 +702,16 @@ function creaHtmlPost(post){
                     ${renderAvatar(nickname, post.avatarAutore, "avatar")}
                     <div class="post-autore-info">
                         <div class="post-autore-riga">
-                            <span class="post-autore">${escapeHtml(nickname)}</span>
+                            <a class="post-autore" href="${urlProfilo(nickname)}">${escapeHtml(nickname)}</a>
                             ${badgeGiocatore}
                             ${badgeUfficiale}
                         </div>
                         <div class="post-meta">${escapeHtml(tempoRelativo(post.creatoIl))} · Pubblico</div>
                     </div>
+                    <div class="post-categoria">${escapeHtml(categoria)}</div>
                     <button class="post-menu" title="${menuTitolo}" aria-label="${menuTitolo}" onclick="${azioneMenu}">⋯</button>
                 </div>
 
-                <div class="post-categoria">${escapeHtml(categoria)}</div>
                 <h3 class="post-titolo">${titolo}</h3>
                 <p class="post-testo">${testo}</p>
             </div>
@@ -617,7 +725,7 @@ function creaHtmlPost(post){
                     <svg class="icona"><use href="#i-comment"></use></svg>
                     <span data-commenti-post="${postId}">${formattaNumeroCommenti(post.conteggioCommenti||0)}</span>
                 </button>
-                <button class="post-azione post-azione-condividi" onclick="condividiPost('${postId}')" title="Condividi">
+                <button class="post-azione post-azione-condividi" onclick="condividiPost('${postId}')" title="Condividi" aria-label="Condividi">
                     <svg class="icona"><use href="#i-share"></use></svg>
                     <span>Condividi${Number(post.conteggioCondivisioni||0) > 0 ? ` · ${Number(post.conteggioCondivisioni)}` : ""}</span>
                 </button>
@@ -681,11 +789,10 @@ async function pubblicaPost(){
         document.getElementById("nuovoPostTesto").value = "";
         chiudiModalPost();
 
-        categoriaCorrente = "tutto";
-        impostaCategoriaAttiva("tutto");
+        azzeraFiltri();
+        aggiornaLunghezza();
         ordinamentoCorrente = "recenti";
         impostaFiltroFeedAttivo("recenti");
-        document.getElementById("ricercaCommunity").value = "";
 
         await caricaPost();
         mostraToast("Post pubblicato nella Community.");
@@ -707,6 +814,7 @@ async function eliminaPost(postId){
     try{
         await apiCommunity(`/api/community/posts/${encodeURIComponent(postId)}`, {method:"DELETE"});
         postCommentiAperti.delete(postId);
+        bozze.delete(postId);
         await caricaPost();
         mostraToast("Post eliminato.");
     }catch(errore){
@@ -771,6 +879,7 @@ async function toggleSalvato(postId, bottone){
 
         const post = postCommunity.find(p => p.id === postId);
         if(post) post.salvato = dati.salvato === true;
+        if(soloSalvati() && !dati.salvato) renderFeed();
 
         mostraToast(dati.salvato ? "Post salvato." : "Post rimosso dai salvati.");
     }catch(errore){
@@ -783,6 +892,13 @@ async function toggleSalvato(postId, bottone){
 /* =========================================================
    COMMENTI
 ========================================================= */
+
+document.getElementById("listaPostCommunity").addEventListener("input", evento => {
+    if(!evento.target.matches(".commento-input")) return;
+    const id = evento.target.closest("[data-post-id]").dataset.postId;
+    if(evento.target.value) bozze.set(id, evento.target.value);
+    else bozze.delete(id);
+});
 
 async function toggleCommenti(postId, bottone){
     const sezione = document.getElementById(`commenti-${postId}`);
@@ -807,14 +923,16 @@ async function caricaCommenti(postId, silenzioso = false){
     if(!contenitore) return;
 
     if(!silenzioso){
+        contenitore.htmlCommenti = null;
         contenitore.innerHTML = `<div class="commenti-caricamento">Caricamento commenti...</div>`;
     }
 
     try{
         const dati = await apiCommunity(`/api/community/posts/${encodeURIComponent(postId)}/commenti`);
         const commenti = Array.isArray(dati.commenti) ? dati.commenti : [];
-        renderCommenti(postId, commenti);
+        if(sezione.isConnected && (!silenzioso || !contenitore.contains(document.activeElement))) renderCommenti(postId, commenti);
     }catch(errore){
+        if(silenzioso && contenitore.querySelector(".commento-input")) return;
         contenitore.innerHTML = `<div class="commenti-vuoti">Impossibile caricare i commenti.</div>`;
     }
 }
@@ -831,12 +949,18 @@ function renderCommenti(postId, commenti){
     const areaScrittura = utenteCorrente ? `
         <div class="scrivi-commento">
             ${renderAvatar(utenteCorrente.nickname, utenteCorrente.avatar, "commento-avatar")}
-            <textarea id="input-commento-${escapeAttr(postId)}" class="commento-input" maxlength="600" rows="1" placeholder="Scrivi un commento..." onkeydown="gestisciTastoCommento(event, '${escapeAttr(postId)}')"></textarea>
+            <textarea id="input-commento-${escapeAttr(postId)}" class="commento-input" aria-label="Scrivi un commento" maxlength="600" rows="1" placeholder="Scrivi un commento..." onkeydown="gestisciTastoCommento(event, '${escapeAttr(postId)}')"></textarea>
             <button id="btn-commento-${escapeAttr(postId)}" class="btn-invia-commento" onclick="inviaCommento('${escapeAttr(postId)}')">Invia</button>
         </div>` : `
         <div class="commenti-login">Accedi al tuo account per partecipare alla discussione.</div>`;
 
-    contenitore.innerHTML = htmlCommenti + areaScrittura;
+    const html = htmlCommenti + areaScrittura;
+    if(contenitore.htmlCommenti !== html){
+        contenitore.innerHTML = html;
+        contenitore.htmlCommenti = html;
+        const campo = contenitore.querySelector(".commento-input");
+        if(campo) campo.value = bozze.get(postId) || "";
+    }
 }
 
 function creaHtmlCommento(postId, commento){
@@ -850,7 +974,7 @@ function creaHtmlCommento(postId, commento){
             ${renderAvatar(nickname, commento.avatarAutore, "commento-avatar")}
             <div class="commento-corpo">
                 <div class="commento-testata">
-                    <span class="commento-autore">${escapeHtml(nickname)} ${badgeGiocatore}</span>
+                    <a class="commento-autore" href="${urlProfilo(nickname)}">${escapeHtml(nickname)}</a> ${badgeGiocatore}
                     <span class="commento-data">${escapeHtml(tempoRelativo(commento.creatoIl))}</span>
                     ${elimina}
                 </div>
@@ -860,7 +984,7 @@ function creaHtmlCommento(postId, commento){
 }
 
 function gestisciTastoCommento(evento, postId){
-    if(evento.key === "Enter" && !evento.shiftKey){
+    if(evento.key === "Enter" && !evento.shiftKey && !evento.isComposing){
         evento.preventDefault();
         inviaCommento(postId);
     }
@@ -883,6 +1007,7 @@ async function inviaCommento(postId){
         const dati = await apiCommunity(`/api/community/posts/${encodeURIComponent(postId)}/commenti`, {method:"POST", body:JSON.stringify({testo})});
 
         input.value = "";
+        bozze.delete(postId);
         aggiornaConteggioCommentiDom(postId, dati.conteggio);
 
         const post = postCommunity.find(p => p.id === postId);
@@ -1013,7 +1138,7 @@ function impostaFiltroFeedAttivo(filtro){
     });
 }
 
-document.getElementById("ricercaCommunity").addEventListener("input", renderFeed);
+campoRicerca.addEventListener("input", () => renderFeed());
 
 /* =========================================================
    TOP GIOCATORI
@@ -1036,17 +1161,17 @@ async function caricaClassifica(){
 
         contenitore.innerHTML = giocatori.slice(0,7).map((giocatore, indice) => {
             const nome = giocatore.nickname || "Giocatore";
-            const linkProfilo = SERVER + "/profilo-pubblico.html?nickname=" + encodeURIComponent(nome);
+            const linkProfilo = escapeAttr(urlProfilo(nome));
             const badge = renderBadge(giocatore.badge);
 
             return `
                 <a class="classifica-riga" href="${linkProfilo}" target="_top" title="Apri il profilo di ${escapeHtml(nome)}" aria-label="Apri il profilo di ${escapeHtml(nome)}">
                     <div class="classifica-posizione ${indice < 3 ? "podio" : ""}">${indice + 1}</div>
-                    <div class="avatar-piccolo" style="background:${coloreDaNome(nome)}">${escapeHtml(iniziale(nome))}</div>
                     <div class="classifica-info">
                         <div class="classifica-nome">${escapeHtml(nome)} ${badge}</div>
-                        <div class="classifica-stat">${Number(giocatore.vinte||0)} vittorie · ${Number(giocatore.giocate||0)} partite</div>
+                        <div class="classifica-stat">${Number(giocatore.giocate||0)} ${giocatore.giocate === 1 ? "partita" : "partite"}</div>
                     </div>
+                    <div class="classifica-vittorie"><strong>${Number(giocatore.vinte||0)}</strong> ${giocatore.vinte === 1 ? "vittoria" : "vittorie"}</div>
                     <div class="classifica-freccia" aria-hidden="true">›</div>
                 </a>`;
         }).join("");
@@ -1077,6 +1202,12 @@ function provaApriPostCondiviso(){
 /* =========================================================
    MODULO NUOVO POST
 ========================================================= */
+
+const testoPost = document.getElementById("nuovoPostTesto");
+function aggiornaLunghezza(){
+    document.getElementById("lunghezzaPost").textContent = testoPost.value.length + " / " + testoPost.maxLength;
+}
+testoPost.addEventListener("input", aggiornaLunghezza);
 
 document.getElementById("formNuovoPost").addEventListener("submit", evento => {
     evento.preventDefault();
