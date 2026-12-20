@@ -339,1323 +339,6 @@ body {
     letter-spacing: .05em;
     word-break: break-all;
 }
-
-/* =========================================================
-   MAIN
-   ========================================================= */
-
-.main {
-    min-width: 0;
-}
-
-.breadcrumb {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    margin: 2px 0 14px;
-    color: #8a939b;
-    font-size: 11px;
-}
-
-.breadcrumb strong {
-    color: #4e5964;
-}
-
-.page-header {
-    margin-bottom: 18px;
-}
-
-.page-header h1 {
-    margin: 0;
-    color: #19232d;
-    font-size: 30px;
-    font-weight: 900;
-    line-height: 1.15;
-}
-
-.page-header p {
-    margin: 8px 0 0;
-    color: #7d8790;
-    font-size: 13px;
-}
-
-/* =========================================================
-   PANELLO
-   ========================================================= */
-
-.panel {
-    display: none;
-}
-
-.panel.active {
-    display: block;
-    animation: panelIn .18s ease;
-}
-
-@keyframes panelIn {
-    from {
-        opacity: 0;
-        transform: translateY(4px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.card {
-    background: #fff;
-    border: 1px solid #e1e6ea;
-    border-radius: 18px;
-    padding: 26px;
-    margin-bottom: 18px;
-    box-shadow: 0 8px 24px rgba(18, 28, 38, .045);
-}
-
-.card-title {
-    margin: 0 0 7px;
-    color: #1b2530;
-    font-size: 18px;
-    font-weight: 900;
-}
-
-.card-subtitle {
-    margin: 0 0 20px;
-    color: #7d8790;
-    font-size: 13px;
-    line-height: 1.5;
-}
-
-/* =========================================================
-   DASHBOARD PROFILO
-   ========================================================= */
-
-.hero-profile {
-    display: grid;
-    grid-template-columns: 160px minmax(0, 1fr);
-    gap: 24px;
-    align-items: center;
-}
-
-.hero-avatar {
-    width: 146px;
-    height: 146px;
-    border-radius: 50%;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 6px solid #fff;
-    box-shadow:
-        0 8px 25px rgba(20, 30, 40, .13),
-        0 0 0 1px #e7eaed;
-    color: #fff;
-    font-size: 52px;
-    font-weight: 900;
-    background: #5d6f82;
-}
-
-.hero-avatar img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.hero-name {
-    margin: 0;
-    color: #18222c;
-    font-size: 29px;
-    font-weight: 900;
-}
-
-.hero-email {
-    margin-top: 7px;
-    color: #7b858e;
-    font-size: 13px;
-}
-
-.status-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 14px;
-}
-
-.status-dot {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: #31a35f;
-    box-shadow: 0 0 0 4px rgba(49, 163, 95, .1);
-}
-
-.status-text {
-    color: #2f8655;
-    font-size: 12px;
-    font-weight: 800;
-}
-
-.plan-pill {
-    display: inline-flex;
-    align-items: center;
-    min-height: 28px;
-    margin-left: 8px;
-    padding: 0 10px;
-    border-radius: 999px;
-    background: #f2f4f6;
-    color: #68737c;
-    font-size: 11px;
-    font-weight: 800;
-}
-
-.hero-bio {
-    margin-top: 14px;
-    color: #56626d;
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-.inline-actions {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-top: 18px;
-}
-
-.btn {
-    min-height: 42px;
-    padding: 0 16px;
-    border-radius: 10px;
-    border: 1px solid transparent;
-    font-size: 13px;
-    font-weight: 800;
-    cursor: pointer;
-}
-
-.btn-primary {
-    background: #ffd700;
-    color: #171717;
-}
-
-.btn-primary:hover {
-    background: #f2cc00;
-}
-
-.btn-secondary {
-    background: #fff;
-    border-color: #dfe4e8;
-    color: #42505b;
-}
-
-.btn-secondary:hover {
-    background: #f7f9fa;
-}
-
-.btn-danger {
-    background: #d94a4a;
-    color: #fff;
-}
-
-.btn-danger:hover {
-    background: #c83e3e;
-}
-
-/* =========================================================
-   RATING ELO
-   ========================================================= */
-
-.elo-card {
-    position: relative;
-    overflow: hidden;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 22px;
-    background: linear-gradient(135deg, #ffffff 0%, #fffdf2 100%);
-}
-
-.elo-card::before {
-    content: "";
-    position: absolute;
-    inset: 0 auto 0 0;
-    width: 5px;
-    background: #ffd700;
-}
-
-.elo-eyebrow {
-    color: #8a7210;
-    font-size: 11px;
-    font-weight: 900;
-    letter-spacing: .09em;
-    text-transform: uppercase;
-}
-
-.elo-title {
-    margin-top: 5px;
-    color: #17212a;
-    font-size: 18px;
-    font-weight: 900;
-}
-
-.elo-description {
-    margin-top: 5px;
-    max-width: 620px;
-    color: #7b858d;
-    font-size: 12px;
-    line-height: 1.55;
-}
-
-.elo-value-wrap {
-    min-width: 155px;
-    padding: 15px 18px;
-    border: 1px solid #eadb8a;
-    border-radius: 14px;
-    background: #fff9d9;
-    text-align: center;
-}
-
-.elo-value {
-    color: #171717;
-    font-size: 30px;
-    font-weight: 950;
-    line-height: 1;
-}
-
-.elo-unit {
-    margin-top: 5px;
-    color: #796600;
-    font-size: 11px;
-    font-weight: 900;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-}
-
-/* =========================================================
-   STATISTICHE
-   ========================================================= */
-
-.stats-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
-}
-
-.stat-box {
-    padding: 19px 12px;
-    text-align: center;
-    background: #fafbfc;
-    border: 1px solid #e5e9ec;
-    border-radius: 13px;
-}
-
-.stat-number {
-    color: #1b2530;
-    font-size: 27px;
-    font-weight: 900;
-}
-
-.stat-label {
-    margin-top: 6px;
-    color: #818b94;
-    font-size: 11px;
-    font-weight: 700;
-}
-
-/* =========================================================
-   FORM
-   ========================================================= */
-
-.form-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 15px;
-}
-
-.field {
-    min-width: 0;
-}
-
-.field.full {
-    grid-column: 1 / -1;
-}
-
-.field label {
-    display: block;
-    margin-bottom: 7px;
-    color: #4b5762;
-    font-size: 12px;
-    font-weight: 800;
-}
-
-.field input,
-.field select {
-    width: 100%;
-    min-height: 44px;
-    padding: 0 13px;
-    border: 1px solid #d9dfe4;
-    border-radius: 10px;
-    outline: none;
-    background: #fbfcfd;
-    color: #1c2730;
-    font-size: 13px;
-}
-
-.field input:focus,
-.field select:focus {
-    border-color: #ffd700;
-    background: #fff;
-    box-shadow: 0 0 0 3px rgba(255, 215, 0, .15);
-}
-
-#apriEccezioniSpettatori {
-    margin-top: 9px;
-}
-
-.eccezioni-spettatori {
-    width: min(460px, calc(100% - 28px));
-    max-height: min(640px, calc(100% - 28px));
-    padding: 22px;
-    border: 1px solid #dfe4e8;
-    border-radius: 16px;
-    background: #fff;
-    color: #1b2530;
-    box-shadow: 0 18px 60px rgba(18, 28, 38, .24);
-}
-
-.eccezioni-spettatori::backdrop {
-    background: rgba(18, 28, 38, .48);
-}
-
-.eccezioni-spettatori header,
-.ricerca-spettatori,
-.scelta-spettatore {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-}
-
-.eccezioni-spettatori h2 {
-    margin: 0;
-    font-size: 20px;
-}
-
-.eccezioni-spettatori p {
-    margin: 12px 0;
-    font-size: 14px;
-    line-height: 1.45;
-}
-
-.ricerca-spettatori input {
-    flex: 1;
-    min-width: 0;
-}
-
-#chiudiEccezioniSpettatori {
-    flex: 0 0 36px;
-    min-height: 36px;
-    padding: 0;
-    font-size: 24px;
-    line-height: 1;
-}
-
-#listaEccezioniSpettatori {
-    margin: 12px 0 0;
-    padding: 0;
-    list-style: none;
-}
-
-#listaEccezioniSpettatori li + li {
-    margin-top: 6px;
-}
-
-.scelta-spettatore {
-    min-height: 42px;
-    padding: 8px 12px;
-    border: 1px solid #dfe4e8;
-    border-radius: 10px;
-    cursor: pointer;
-    overflow-wrap: anywhere;
-}
-
-.scelta-spettatore input {
-    appearance: none;
-    flex: 0 0 20px;
-    width: 20px;
-    height: 20px;
-    margin: 0;
-    border: 2px solid #78838c;
-    border-radius: 50%;
-    cursor: pointer;
-}
-
-.scelta-spettatore input:checked {
-    border-color: #182c41;
-    background: radial-gradient(circle, #182c41 48%, transparent 52%);
-}
-
-.scelta-spettatore input:focus-visible {
-    outline: 2px solid #2265a7;
-    outline-offset: 3px;
-}
-
-/* =========================================================
-   AVATAR UPLOAD
-   ========================================================= */
-
-.avatar-upload-card {
-    background: #fff;
-    border: 1px solid #e1e6ea;
-    border-radius: 18px;
-    padding: 26px;
-    box-shadow: 0 8px 24px rgba(18, 28, 38, .045);
-}
-
-.avatar-upload-head {
-    display: flex;
-    gap: 14px;
-    align-items: flex-start;
-    margin-bottom: 22px;
-}
-
-.avatar-upload-icon {
-    width: 42px;
-    height: 42px;
-    flex: 0 0 42px;
-    border-radius: 12px;
-    background: #fff8d6;
-    color: #a98a00;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 900;
-}
-
-.avatar-upload-head h2 {
-    margin: 0;
-    color: #19232d;
-    font-size: 18px;
-}
-
-.avatar-upload-head p {
-    margin: 5px 0 0;
-    color: #7f8992;
-    font-size: 12px;
-    line-height: 1.5;
-}
-
-.avatar-dropzone {
-    min-height: 300px;
-    padding: 26px;
-    border: 2px dashed #d8dfe4;
-    border-radius: 17px;
-    background: #fafbfc;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    transition: .2s ease;
-}
-
-.avatar-dropzone.dragover {
-    border-color: #ffd700;
-    background: #fffdf0;
-    transform: translateY(-1px);
-}
-
-.avatar-preview {
-    width: 122px;
-    height: 122px;
-    border-radius: 50%;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #edf1f4;
-    border: 4px solid #fff;
-    box-shadow: 0 9px 24px rgba(20, 30, 40, .12);
-}
-
-.avatar-preview img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.avatar-preview-wrap {
-    width: 122px;
-    height: 122px;
-    flex: 0 0 122px;
-}
-
-.avatar-preview-wrap .avatar-preview {
-    width: 100%;
-    height: 100%;
-}
-
-.avatar-delete-action {
-    min-height: 42px;
-    margin-top: 10px;
-    padding: 0 16px;
-    border: 1px solid #e7bcbc;
-    border-radius: 10px;
-    background: #fff;
-    color: #b63838;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    font-size: 13px;
-    font-weight: 800;
-    cursor: pointer;
-    transition: background .18s ease, border-color .18s ease, color .18s ease;
-}
-
-.avatar-delete-action[hidden] {
-    display: none !important;
-}
-
-.avatar-delete-action:hover {
-    background: #fff5f5;
-    border-color: #d78383;
-    color: #9f2f2f;
-}
-
-.avatar-delete-action:disabled {
-    opacity: .55;
-    cursor: not-allowed;
-}
-
-.avatar-delete-action img {
-    width: 18px;
-    height: 18px;
-    display: block;
-    object-fit: contain;
-    flex: 0 0 18px;
-}
-
-.avatar-preview-placeholder {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #8e99a2;
-    font-size: 34px;
-    font-weight: 300;
-}
-
-.avatar-select-area {
-    margin-top: 18px;
-    text-align: center;
-}
-
-.avatar-select-area strong {
-    display: block;
-    color: #27323c;
-    font-size: 14px;
-}
-
-.avatar-select-area span {
-    display: block;
-    margin-top: 6px;
-    color: #99a2aa;
-    font-size: 12px;
-}
-
-.avatar-select-btn {
-    min-height: 42px;
-    margin-top: 13px;
-    padding: 0 19px;
-    border: 1px solid #d7dde2;
-    border-radius: 10px;
-    background: #fff;
-    color: #27323c;
-    font-size: 13px;
-    font-weight: 800;
-    cursor: pointer;
-}
-
-.avatar-select-btn:hover {
-    border-color: #ffd700;
-    background: #fffdf2;
-}
-
-.avatar-help {
-    margin-top: 14px;
-    color: #9aa3aa;
-    font-size: 11px;
-    text-align: center;
-}
-
-.avatar-file-info {
-    margin-top: 12px;
-    padding: 12px;
-    border: 1px solid #e2e7ea;
-    border-radius: 10px;
-    background: #fafbfc;
-    display: none;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-}
-
-.avatar-file-info.show {
-    display: flex;
-}
-
-.avatar-file-main {
-    min-width: 0;
-}
-
-.avatar-file-name {
-    color: #27323c;
-    font-size: 12px;
-    font-weight: 800;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.avatar-file-size {
-    margin-top: 3px;
-    color: #8c969e;
-    font-size: 10px;
-}
-
-.avatar-change-btn {
-    min-height: 34px;
-    padding: 0 12px;
-    border: 1px solid #d8dee3;
-    border-radius: 8px;
-    background: #fff;
-    color: #6e7983;
-    font-size: 11px;
-    font-weight: 800;
-    cursor: pointer;
-}
-
-.avatar-save {
-    width: 100%;
-    min-height: 46px;
-    margin-top: 14px;
-    border: 0;
-    border-radius: 10px;
-    background: #ffd700;
-    color: #171717;
-    font-size: 13px;
-    font-weight: 900;
-    cursor: pointer;
-}
-
-.avatar-save:disabled {
-    opacity: .45;
-    cursor: not-allowed;
-}
-
-.avatar-status {
-    min-height: 18px;
-    margin-top: 10px;
-    text-align: center;
-    color: #7a858e;
-    font-size: 11px;
-}
-
-.avatar-status.success {
-    color: #2f8c58;
-}
-
-.avatar-status.error {
-    color: #c44242;
-}
-
-/* =========================================================
-   ALBUM FOTO
-   ========================================================= */
-
-.album-card {
-    background: #fff;
-    border: 1px solid #e1e6ea;
-    border-radius: 18px;
-    padding: 26px;
-    margin-bottom: 18px;
-    box-shadow: 0 8px 24px rgba(18, 28, 38, .045);
-}
-
-.album-intro {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 18px;
-    margin-bottom: 24px;
-}
-
-.album-intro h2 {
-    margin: 0;
-    color: #1b2530;
-    font-size: 22px;
-    font-weight: 900;
-}
-
-.album-intro p {
-    margin: 7px 0 0;
-    color: #7d8790;
-    font-size: 13px;
-    line-height: 1.55;
-}
-
-.album-section {
-    padding-top: 22px;
-    border-top: 1px solid #edf0f2;
-}
-
-.album-section + .album-section {
-    margin-top: 28px;
-}
-
-.album-section-head {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 14px;
-    margin-bottom: 14px;
-}
-
-.album-section-title-wrap {
-    min-width: 0;
-}
-
-.album-section-title {
-    margin: 0;
-    color: #27323c;
-    font-size: 16px;
-    font-weight: 900;
-}
-
-.album-section-description {
-    margin: 5px 0 0;
-    color: #818b94;
-    font-size: 12px;
-    line-height: 1.45;
-}
-
-.album-counter {
-    flex: 0 0 auto;
-    min-width: 62px;
-    padding: 7px 10px;
-    border-radius: 999px;
-    background: #f5f7f8;
-    border: 1px solid #e5e9ec;
-    color: #68737c;
-    font-size: 11px;
-    font-weight: 900;
-    text-align: center;
-}
-
-.album-grid {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 12px;
-}
-
-.album-photo-card,
-.album-add-card {
-    position: relative;
-    aspect-ratio: 1 / 1;
-    min-width: 0;
-    overflow: hidden;
-    border-radius: 14px;
-}
-
-.album-photo-card {
-    background: #edf1f4;
-    border: 1px solid #e0e5e9;
-}
-
-.album-photo-card img.album-photo-image {
-    width: 100%;
-    height: 100%;
-    display: block;
-    object-fit: cover;
-}
-
-.album-photo-overlay {
-    position: absolute;
-    inset: auto 0 0 0;
-    padding: 22px 8px 8px;
-    display: flex;
-    justify-content: flex-end;
-    background: linear-gradient(to top, rgba(15, 22, 28, .62), rgba(15, 22, 28, 0));
-    opacity: 0;
-    transition: opacity .18s ease;
-}
-
-.album-photo-card:hover .album-photo-overlay,
-.album-photo-card:focus-within .album-photo-overlay {
-    opacity: 1;
-}
-
-.album-delete-photo {
-    width: 34px;
-    height: 34px;
-    padding: 0;
-    border: 0;
-    border-radius: 10px;
-    background: rgba(255,255,255,.95);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    box-shadow: 0 4px 12px rgba(0,0,0,.16);
-}
-
-.album-delete-photo:hover {
-    background: #fff1f1;
-}
-
-.album-delete-photo img {
-    width: 18px;
-    height: 18px;
-    object-fit: contain;
-}
-
-.album-add-card {
-    border: 2px dashed #d7dde2;
-    background: #fafbfc;
-    color: #68737c;
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 12px;
-    text-align: center;
-    transition: .18s ease;
-}
-
-.album-add-card:hover {
-    border-color: #ffd700;
-    background: #fffdf2;
-    transform: translateY(-1px);
-}
-
-.album-add-card[hidden] {
-    display: none !important;
-}
-
-.album-add-icon {
-    width: 30px;
-    height: 30px;
-    object-fit: contain;
-}
-
-.album-add-fallback {
-    font-size: 27px;
-    font-weight: 300;
-    line-height: 1;
-}
-
-.album-add-text {
-    font-size: 11px;
-    font-weight: 900;
-}
-
-.album-empty {
-    grid-column: 1 / -1;
-    min-height: 88px;
-    border: 1px dashed #dfe4e8;
-    border-radius: 13px;
-    background: #fafbfc;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 15px;
-    color: #929ba3;
-    font-size: 12px;
-    text-align: center;
-}
-
-.album-status {
-    min-height: 18px;
-    margin-top: 13px;
-    color: #7a858e;
-    font-size: 11px;
-}
-
-.album-status.success {
-    color: #2f8c58;
-}
-
-.album-status.error {
-    color: #c44242;
-}
-
-@media (max-width: 920px) {
-    .album-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 650px) {
-    .album-card {
-        padding: 18px;
-        border-radius: 14px;
-    }
-
-    .album-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 9px;
-    }
-
-    .album-photo-overlay {
-        opacity: 1;
-    }
-}
-
-@media (max-width: 390px) {
-    .album-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-/* =========================================================
-   BADGE
-   ========================================================= */
-
-.badges-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-}
-
-.badge-card {
-    min-height: 108px;
-    border: 1px solid #e4e8eb;
-    border-radius: 14px;
-    background: #fafbfc;
-    padding: 17px 13px;
-    text-align: center;
-}
-
-.badge-icon {
-    font-size: 29px;
-    line-height: 1;
-}
-
-.badge-name {
-    margin-top: 9px;
-    color: #3f4b55;
-    font-size: 11px;
-    font-weight: 800;
-}
-
-.empty-state {
-    padding: 30px 20px;
-    border: 1px dashed #dce2e6;
-    border-radius: 13px;
-    background: #fafbfc;
-    color: #949da5;
-    font-size: 12px;
-    text-align: center;
-}
-
-/* =========================================================
-   RIMOZIONE ACCOUNT
-   ========================================================= */
-
-.danger-box {
-    border-color: #efcaca;
-    background: #fffafa;
-}
-
-.danger-box .card-title {
-    color: #b63737;
-}
-
-.warning {
-    padding: 13px 14px;
-    border: 1px solid #f1d2d2;
-    border-radius: 10px;
-    background: #fff5f5;
-    color: #8e5e5e;
-    font-size: 12px;
-    line-height: 1.5;
-}
-
-/* =========================================================
-   INFO PAGE
-   ========================================================= */
-
-.info-list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.info-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    padding: 13px 0;
-    border-bottom: 1px solid #eef1f3;
-}
-
-.info-row:last-child {
-    border-bottom: 0;
-}
-
-.info-label {
-    color: #7f8992;
-    font-size: 12px;
-}
-
-.info-value {
-    color: #27323c;
-    font-size: 12px;
-    font-weight: 800;
-    text-align: right;
-}
-
-/* =========================================================
-   MODALI DI CONFERMA
-   ========================================================= */
-
-.custom-modal-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 5000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: clamp(14px, 3vw, 28px);
-    background: rgba(10, 16, 23, .66);
-    -webkit-backdrop-filter: blur(7px);
-    backdrop-filter: blur(7px);
-}
-
-.custom-modal-overlay[hidden] {
-    display: none !important;
-}
-
-.custom-modal-card {
-    position: relative;
-    width: min(460px, 100%);
-    max-height: min(88vh, 760px);
-    overflow-y: auto;
-    padding: 28px;
-    border: 1px solid #e7ebef;
-    border-radius: 22px;
-    background: #fff;
-    color: #1b2530;
-    box-shadow: 0 26px 90px rgba(0, 0, 0, .30);
-    animation: customModalIn .2s cubic-bezier(.2,.8,.2,1);
-    overscroll-behavior: contain;
-}
-
-.custom-modal-card.danger {
-    border-color: #f0cccc;
-}
-
-.custom-modal-card.danger::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 5px;
-    background: linear-gradient(90deg, #b91c1c, #ef4444);
-}
-
-@keyframes customModalIn {
-    from {
-        opacity: 0;
-        transform: translateY(12px) scale(.975);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
-
-.custom-modal-icon {
-    width: 58px;
-    height: 58px;
-    flex: 0 0 58px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 0 18px;
-    border: 1px solid #f5e4ad;
-    border-radius: 17px;
-    background: #fff8dc;
-    color: #8a6500;
-    font-size: 27px;
-}
-
-.custom-modal-card.danger .custom-modal-icon {
-    border-color: #f6d1d1;
-    background: #fff0f0;
-    color: #b91c1c;
-}
-
-.custom-modal-icon img {
-    width: 31px;
-    height: 31px;
-    display: block;
-    object-fit: contain;
-}
-
-.custom-modal-title {
-    margin: 0;
-    color: #17212b;
-    font-size: clamp(20px, 2.4vw, 23px);
-    font-weight: 900;
-    line-height: 1.25;
-    letter-spacing: -.025em;
-    overflow-wrap: anywhere;
-}
-
-.custom-modal-card.danger .custom-modal-title {
-    color: #a92626;
-}
-
-.custom-modal-message {
-    margin-top: 11px;
-    color: #596671;
-    font-size: 14px;
-    line-height: 1.65;
-    overflow-wrap: anywhere;
-}
-
-.custom-modal-actions {
-    display: flex;
-    justify-content: flex-end;
-    align-items: stretch;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 26px;
-}
-
-.custom-modal-btn {
-    min-height: 46px;
-    padding: 0 18px;
-    border: 1px solid #d7dfe5;
-    border-radius: 11px;
-    background: #fff;
-    color: #35414c;
-    font: inherit;
-    font-size: 13px;
-    font-weight: 800;
-    cursor: pointer;
-    transition:
-        background .16s ease,
-        border-color .16s ease,
-        color .16s ease,
-        transform .16s ease,
-        box-shadow .16s ease;
-}
-
-.custom-modal-btn:hover {
-    background: #f5f7f9;
-    border-color: #c5cfd7;
-    transform: translateY(-1px);
-}
-
-.custom-modal-btn:active {
-    transform: translateY(0) scale(.985);
-}
-
-.custom-modal-btn:focus-visible {
-    outline: 3px solid rgba(37, 99, 235, .35);
-    outline-offset: 3px;
-}
-
-.custom-modal-btn.primary {
-    border-color: #e3c000;
-    background: #ffd700;
-    color: #171717;
-    box-shadow: 0 3px 0 #d5b500;
-}
-
-.custom-modal-btn.primary:hover {
-    border-color: #d4b200;
-    background: #ffdf33;
-    box-shadow: 0 3px 0 #c7a700;
-}
-
-.custom-modal-btn.danger {
-    border-color: #bd3030;
-    background: #c83f3f;
-    color: #fff;
-    box-shadow: 0 3px 0 #9f2929;
-}
-
-.custom-modal-btn.danger:hover {
-    border-color: #a92626;
-    background: #b83232;
-    box-shadow: 0 3px 0 #8f2222;
-}
-
-.custom-modal-btn.danger:active,
-.custom-modal-btn.primary:active {
-    box-shadow: none;
-}
-
-@media (max-width: 500px) {
-    .custom-modal-overlay {
-        align-items: center;
-        padding: 14px;
-    }
-
-    .custom-modal-card {
-        width: 100%;
-        max-height: 90dvh;
-        padding: 22px 19px;
-        border-radius: 18px;
-    }
-
-    .custom-modal-icon {
-        width: 52px;
-        height: 52px;
-        flex-basis: 52px;
-        margin-bottom: 15px;
-        border-radius: 15px;
-    }
-
-    .custom-modal-icon img {
-        width: 28px;
-        height: 28px;
-    }
-
-    .custom-modal-message {
-        font-size: 13px;
-    }
-
-    .custom-modal-actions {
-        display: flex;
-        flex-direction: column;
-        gap: 9px;
-        margin-top: 22px;
-    }
-
-    .custom-modal-btn {
-        width: 100%;
-        min-height: 46px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .custom-modal-card {
-        animation: none;
-    }
-
-    .custom-modal-btn {
-        transition: none;
-    }
-}
-
 /* =========================================================
    MOBILE
    ========================================================= */
@@ -1670,16 +353,7 @@ body {
         grid-template-columns: 230px minmax(0, 1fr);
         gap: 16px;
     }
-
-    .stats-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .badges-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
 }
-
 @media (max-width: 740px) {
 
     .topbar {
@@ -1739,89 +413,9 @@ body {
         display: block;
     }
 
-    .hero-profile {
-        grid-template-columns: 1fr;
-        text-align: center;
-        justify-items: center;
-    }
-
-    .hero-avatar {
-        width: 124px;
-        height: 124px;
-    }
-
-    .status-row {
-        justify-content: center;
-    }
-
-    .inline-actions {
-        justify-content: center;
-    }
-
-    .form-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .field.full {
-        grid-column: auto;
-    }
-}
-
-@media (max-width: 500px) {
-
-    .card,
-    .avatar-upload-card {
-        padding: 18px;
-        border-radius: 14px;
-    }
-
-    .page-header h1 {
-        font-size: 25px;
-    }
-
-    .stats-grid {
-        gap: 9px;
-    }
-
-    .stat-box {
-        padding: 16px 9px;
-    }
-
-    .badges-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .elo-card {
-        grid-template-columns: 1fr;
-    }
-
-    .elo-value-wrap {
-        width: 100%;
-    }
-
-    .avatar-dropzone {
-        min-height: 250px;
-        padding: 20px 14px;
-    }
-
-    .avatar-preview,
-    .avatar-preview-wrap {
-        width: 102px;
-        height: 102px;
-        flex-basis: 102px;
-    }
-
-    .avatar-file-info {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .avatar-change-btn {
-        width: 100%;
-    }
 }
 </style>
-<script defer src="/natale/inverno.js?v=1"></script>
+<link rel="stylesheet" href="profilo-opzioni.css">
 </head>
 
 <body>
@@ -2155,623 +749,347 @@ body {
              CONTENUTO
              ================================================= -->
 
-        <main class="main">
-
-            <div class="breadcrumb">
-                <span>Home</span>
-                <span>/</span>
-                <strong id="breadcrumbCurrent">
-                    Profilo
-                </strong>
-            </div>
-
-
-            <div class="page-header">
-                <h1 id="pageTitle">
-                    Profilo
-                </h1>
-
-                <p id="pageSubtitle">
-                    Gestisci il tuo account e le tue informazioni personali.
-                </p>
-            </div>
-
-
-            <!-- =============================================
-                 PROFILO
-                 ============================================= -->
-
-            <section
-                class="panel"
-                id="panel-profilo"
-            >
-
-                <div class="card">
-
-                    <div class="hero-profile">
-
-                        <div
-                            class="hero-avatar"
-                            id="heroAvatar"
-                        >
-                            ?
-                        </div>
-
-                        <div>
-
-                            <h2
-                                class="hero-name"
-                                id="heroNickname"
-                            >
-                                Caricamento...
-                            </h2>
-
-                            <div
-                                class="hero-email"
-                                id="heroEmail"
-                            >
-                                ...
-                            </div>
-
-                            <div class="status-row">
-
-                                <span class="status-dot"></span>
-
-                                <span class="status-text">
-                                    Online ora
-                                </span>
-
-                                <span class="plan-pill">
-                                    Free
-                                </span>
-
-                            </div>
-
-                            <div
-                                class="hero-bio"
-                                id="heroBio"
-                            >
-                                Benvenuto nella tua area personale.
-                            </div>
-
-                            <div class="inline-actions">
-
-                                <button
-                                    class="btn btn-primary"
-                                    type="button"
-                                    onclick="apriSezione('dati-personali')"
-                                >
-                                    Modifica profilo
-                                </button>
-
-                                <button
-                                    class="btn btn-secondary"
-                                    type="button"
-                                    onclick="apriSezione('avatar')"
-                                >
-                                    Modifica avatar
-                                </button>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-                <div class="card elo-card">
-
-                    <div>
-                        <div class="elo-eyebrow">Rating competitivo</div>
-                        <div class="elo-title">Punteggio ELO</div>
-                        <div class="elo-description">
-                            Il rating parte da 1500 e cambia in base al risultato della partita e alla forza ELO degli avversari.
-                        </div>
-                    </div>
-
-                    <div class="elo-value-wrap" aria-label="Rating ELO">
-                        <div class="elo-value" id="eloValue">1500</div>
-                        <div class="elo-unit">ELO</div>
-                    </div>
-
-                </div>
-
-
-                <div class="card">
-
-                    <h2 class="card-title">
-                        Statistiche
-                    </h2>
-
-                    <p class="card-subtitle">
-                        I principali dati della tua attività sulla piattaforma.
-                    </p>
-
-                    <div class="stats-grid">
-
-                        <div class="stat-box">
-                            <div
-                                class="stat-number"
-                                id="statVinte"
-                            >
-                                0
-                            </div>
-
-                            <div class="stat-label">
-                                Vittorie
-                            </div>
-                        </div>
-
-                        <div class="stat-box">
-                            <div
-                                class="stat-number"
-                                id="statGiocate"
-                            >
-                                0
-                            </div>
-
-                            <div class="stat-label">
-                                Partite
-                            </div>
-                        </div>
-
-                        <div class="stat-box">
-                            <div
-                                class="stat-number"
-                                id="statWinrate"
-                            >
-                                0%
-                            </div>
-
-                            <div class="stat-label">
-                                Win rate
-                            </div>
-                        </div>
-
-                        <div class="stat-box">
-                            <div
-                                class="stat-number"
-                                id="statStreak"
-                            >
-                                0
-                            </div>
-
-                            <div class="stat-label">
-                                Streak massima
-                            </div>
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-                <div class="card">
-
-                    <h2 class="card-title">
-                        Badge
-                    </h2>
-
-                    <p class="card-subtitle">
-                        I riconoscimenti che hai ottenuto giocando.
-                    </p>
-
-                    <div
-                        class="badges-grid"
-                        id="profileBadges"
-                    ></div>
-
-                </div>
-
-            </section>
-
-
-            <!-- =============================================
-                 RESOCONTO
-                 ============================================= -->
-
-            <section
-                class="panel"
-                id="panel-resoconto"
-            >
-
-                <div class="card">
-
-                    <h2 class="card-title">
-                        Resoconto
-                    </h2>
-
-                    <p class="card-subtitle">
-                        Una panoramica del tuo account e del tuo rating competitivo.
-                    </p>
-
-                    <div class="info-list">
-
-                        <div class="info-row">
-                            <span class="info-label">Nickname</span>
-                            <span
-                                class="info-value"
-                                id="summaryNickname"
-                            >
-                                -
-                            </span>
-                        </div>
-
-                        <div class="info-row">
-                            <span class="info-label">Rating ELO</span>
-                            <span
-                                class="info-value"
-                                id="summaryElo"
-                            >
-                                1500 ELO
-                            </span>
-                        </div>
-
-                        <div class="info-row">
-                            <span class="info-label">Partite giocate</span>
-                            <span
-                                class="info-value"
-                                id="summaryGames"
-                            >
-                                -
-                            </span>
-                        </div>
-
-                        <div class="info-row">
-                            <span class="info-label">Vittorie</span>
-                            <span
-                                class="info-value"
-                                id="summaryWins"
-                            >
-                                -
-                            </span>
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </section>
-
-
-            <!-- =============================================
-                 MESSAGGI
-                 ============================================= -->
-
-            <section
-                class="panel"
-                id="panel-messaggi"
-            >
-
-                <div class="card">
-
-                    <h2 class="card-title">
-                        Messaggi privati
-                    </h2>
-
-                    <p class="card-subtitle">
-                        Accedi alla tua area messaggi privata.
-                    </p>
-
-                    <button
-                        class="btn btn-primary"
-                        type="button"
-                        onclick="apriMessaggi()"
-                    >
-                        Apri messaggi privati
-                    </button>
-
-                </div>
-
-            </section>
-
-
-            <!-- =============================================
-                 DATI PERSONALI
-                 ============================================= -->
-
-            <section
-                class="panel"
-                id="panel-dati-personali"
-            >
-
-                <div class="card">
-
-                    <h2 class="card-title">
-                        Dati personali
-                    </h2>
-
-                    <p class="card-subtitle">
-                        Gestisci le informazioni personali associate al tuo account.
-                    </p>
-
-                    <div class="form-grid">
-
-                        <div class="field">
-                            <label for="nome">
-                                Nome
-                            </label>
-
-                            <input
-                                id="nome"
-                                type="text"
-                            >
-                        </div>
-
-                        <div class="field">
-                            <label for="cognome">
-                                Cognome
-                            </label>
-
-                            <input
-                                id="cognome"
-                                type="text"
-                            >
-                        </div>
-
-                        <div class="field">
-                            <label for="dataNascita">
-                                Data di nascita
-                            </label>
-
-                            <input
-                                id="dataNascita"
-                                type="date"
-                            >
-                        </div>
-
-                        <div class="field">
-                            <label for="sesso">
-                                Sesso
-                            </label>
-
-                            <select id="sesso">
-                                <option value="">Seleziona</option>
-                                <option value="M">Maschio</option>
-                                <option value="F">Femmina</option>
-                                <option value="Altro">Altro</option>
-                            </select>
-                        </div>
-
-                        <div class="field">
-                            <label for="citta">
-                                Città
-                            </label>
-
-                            <input
-                                id="citta"
-                                type="text"
-                            >
-                        </div>
-
-                        <div class="field">
-                            <label for="provincia">
-                                Provincia
-                            </label>
-
-                            <input
-                                id="provincia"
-                                type="text"
-                            >
-                        </div>
-
-                    </div>
-
-                    <div class="inline-actions">
-
-                        <button
-                            class="btn btn-primary"
-                            type="button"
-                            onclick="salvaProfilo()"
-                        >
-                            Salva modifiche
-                        </button>
-
-                    </div>
-
-                    <div
-                        class="avatar-status"
-                        id="profiloStatus"
-                    ></div>
-
-                </div>
-
-            </section>
-
-
-            <!-- =============================================
-                 PASSWORD
-                 ============================================= -->
-
-            <section
-                class="panel"
-                id="panel-password"
-            >
-
-                <div class="card">
-
-                    <h2 class="card-title">
-                        Modifica password
-                    </h2>
-
-                    <p class="card-subtitle">
-                        Aggiorna la password del tuo account.
-                    </p>
-
-                    <div class="form-grid">
-
-                        <div class="field full">
-                            <label for="vecchiaPassword">
-                                Password attuale
-                            </label>
-
-                            <input
-                                id="vecchiaPassword"
-                                type="password"
-                                autocomplete="current-password"
-                            >
-                        </div>
-
-                        <div class="field">
-                            <label for="nuovaPassword">
-                                Nuova password
-                            </label>
-
-                            <input
-                                id="nuovaPassword"
-                                type="password"
-                                autocomplete="new-password"
-                            >
-                        </div>
-
-                        <div class="field">
-                            <label for="confermaPassword">
-                                Conferma nuova password
-                            </label>
-
-                            <input
-                                id="confermaPassword"
-                                type="password"
-                                autocomplete="new-password"
-                            >
-                        </div>
-
-                    </div>
-
-                    <div class="inline-actions">
-
-                        <button
-                            class="btn btn-primary"
-                            type="button"
-                            onclick="cambiaPassword()"
-                        >
-                            Cambia password
-                        </button>
-
-                    </div>
-
-                    <div
-                        class="avatar-status"
-                        id="passwordStatus"
-                    ></div>
-
-                </div>
-
-            </section>
-
-
-            <!-- =============================================
-                 NICKNAME
-                 ============================================= -->
-
-            <section
-                class="panel"
-                id="panel-nickname"
-            >
-
-                <div class="card">
-
-                    <h2 class="card-title">
-                        Modifica nickname
-                    </h2>
-
-                    <p class="card-subtitle">
-                        Il nickname viene mostrato agli altri giocatori.
-                    </p>
-
-                    <div class="field">
-
-                        <label for="nuovoNickname">
-                            Nuovo nickname
-                        </label>
-
-                        <input
-                            id="nuovoNickname"
-                            maxlength="15"
-                            type="text"
-                        >
-
-                    </div>
-
-                    <div class="inline-actions">
-
-                        <button
-                            class="btn btn-primary"
-                            type="button"
-                            onclick="cambiaNickname()"
-                        >
-                            Cambia nickname
-                        </button>
-
-                    </div>
-
-                    <div
-                        class="avatar-status"
-                        id="nicknameStatus"
-                    ></div>
-
-                </div>
-
-            </section>
-
-
-            <!-- =============================================
-                 EMAIL
-                 ============================================= -->
-
-            <section
-                class="panel"
-                id="panel-email"
-            >
-
-                <div class="card">
-
-                    <h2 class="card-title">
-                        E-mail
-                    </h2>
-
-                    <p class="card-subtitle">
-                        L'indirizzo e-mail associato al tuo account.
-                    </p>
-
-                    <div class="info-list">
-
-                        <div class="info-row">
-                            <span class="info-label">
-                                E-mail attuale
-                            </span>
-
-                            <span
-                                class="info-value"
-                                id="currentEmail"
-                            >
-                                -
-                            </span>
-                        </div>
-
-                    </div>
-
-                    <div id="gestioneEmailGoogle" hidden>
-                        <p class="card-subtitle">
-                            Dopo aver cambiato l’indirizzo nelle impostazioni Google,
-                            seleziona lo stesso account per aggiornare l’e-mail su Giochi Società.
-                        </p>
-                        <div class="inline-actions">
-                            <a class="btn btn-secondary" href="https://myaccount.google.com/google-account-email" target="_blank" rel="noopener">Modifica e-mail su Google ↗</a>
-                            <a class="btn btn-primary" href="/auth/google/aggiorna-email">Sincronizza da Google</a>
-                        </div>
-                        <p class="avatar-status" id="esitoEmailGoogle" role="status"></p>
-                    </div>
-                    <p class="card-subtitle" id="emailSenzaGoogle" hidden>
-                        Per aggiornare questo indirizzo, contatta l’assistenza di Giochi Società.
-                    </p>
-
-                </div>
-
-            </section>
-
+<main class="main">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 3h12v5c0 5-3 8-6 8S6 13 6 8zm0 2H2c0 5 2 7 5 7m11-7h4c0 5-2 7-5 7M12 16v4m-5 1h10"/><path fill="currentColor" stroke="none" d="m12 5 1 2.2 2.4.3-1.8 1.7.5 2.5L12 10.5l-2.1 1.2.5-2.5-1.8-1.7L11 7.2Z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20v-6h3v6zm7 0V9h3v11zm7 0V4h3v16z"/></symbol>
+  <symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="9" r="7"/><path d="m7 14-2 8 7-4 7 4-2-8M9 9l2 2 4-4"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M5 9c2-1 4-2 5-7 5 2 7 6 6 10l3-3c5 9-2 13-7 13S1 18 5 9z"/><path d="M9 20q-1-3 3-6 4 3 3 6"/></symbol>
+  <symbol id="i-die" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-width="3" d="M8 8h.1M16 8h.1m-4 4h.1M8 16h.1m8 0h.1"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><path d="M10 2h4m-2 0v3m6 2 2-2m-8 8 3-3"/><circle cx="12" cy="13" r="8"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m11 5-7 7 7 7m-6-7h15"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 11V6a3 3 0 0 0-3-3H5a3 3 0 0 0-3 3v9l4-3h3"/><path d="M21 21l-4-3h-5a3 3 0 0 1-3-3v-4a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v6z"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h.2m4 0h.2m4 0h.2"/></symbol>
+  <symbol id="i-rules" viewBox="0 0 24 24"><path d="m12 2 8 3v6c0 6-5 9-8 11-3-2-8-5-8-11V5zM8 11l3 3 5-5"/></symbol>
+  <symbol id="i-personal" viewBox="0 0 24 24"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a7 7 0 0 1 7-6h2a7 7 0 0 1 7 6"/></symbol>
+  <symbol id="i-password" viewBox="0 0 24 24"><path d="M5 10h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zm2 0V7a5 5 0 0 1 10 0v3m-5 5v2"/></symbol>
+  <symbol id="i-nick" viewBox="0 0 24 24"><path d="M16 8v6a2 2 0 0 0 4 1 9 9 0 1 0-3 5M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M8 6l1-3h6l1 3h3a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3zM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></symbol>
+  <symbol id="i-photos" viewBox="0 0 24 24"><path d="M6 3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3m-3 14 5-5 4 4 4-5 5 6M16 8h.1"/></symbol>
+  <symbol id="i-audio" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zm13 0q3 3 0 6m3-9q6 6 0 12"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 17V6l11-3v12M9 18c0 3-6 4-6 1s6-4 6-1m11-3c0 3-6 4-6 1s6-4 6-1"/></symbol>
+  <symbol id="i-prefs" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3M11 7a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0m7 10a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="m15 6 3 3m-15 12 1-5L17 3q2-2 4 1 1 1-1 3L8 20z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12Q12-4 22 12 12 28 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18m-15 0 1 14h10l1-14m-9 0 1-3h4l1 3m-5 4v6m4-6v6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="i-public" viewBox="0 0 24 24"><path d="M11 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6M14 3h7v7m0-7L10 14"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10q0 5-7 12-7-7-7-12a7 7 0 1 1 14 0m-4 0a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></symbol>
+  <symbol id="i-percent" viewBox="0 0 24 24"><path d="M5 19 19 5M10 7a3 3 0 1 1-6 0 3 3 0 1 1 6 0m10 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M2 12h20M12 2q-8 10 0 20 8-10 0-20"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+</svg>
+  <header class="page-header">
+    <div>
+      <a class="ritorno" href="#profilo" hidden><svg class="icona" aria-hidden="true"><use href="#i-back"></use></svg> Il mio profilo</a>
+      <h1 id="pageTitle" tabindex="-1">Il mio profilo</h1>
+      <p id="pageSubtitle" hidden></p>
+    </div>
+    <a class="btn btn-secondary" id="vediPubblico" hidden><svg class="icona" aria-hidden="true"><use href="#i-public"></use></svg> Profilo pubblico</a>
+  </header>
+
+  <section class="panel" id="panel-profilo" aria-label="Il mio profilo">
+    <div class="hero-profile">
+      <svg class="pedina" viewBox="0 0 430 232" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="tavola" x2="0.8" y2="1">
+            <stop stop-color="#4876d1"/><stop offset="1" stop-color="#193b79"/>
+          </linearGradient>
+          <linearGradient id="oro" x1="0" x2="1" y2=".3">
+            <stop stop-color="#f8a426"/><stop offset=".18" stop-color="#ffce46"/><stop offset=".37" stop-color="#ffe990"/>
+            <stop offset=".7" stop-color="#ffc243"/><stop offset="1" stop-color="#d77816"/>
+          </linearGradient>
+          <radialGradient id="testa" cx=".28" cy=".2" r=".8">
+            <stop stop-color="#fff5be"/><stop offset=".32" stop-color="#ffdf72"/><stop offset=".75" stop-color="#ffbd36"/><stop offset="1" stop-color="#e88a14"/>
+          </radialGradient>
+          <path id="stella" d="M0-12Q1-1 10 0 1 1 0 12-1 1-10 0-1-1 0-12Z" fill="#ffda66"/>
+        </defs>
+        <g stroke="#6492f0" stroke-opacity=".27">
+          <circle cx="248" cy="122" r="95"/><circle cx="248" cy="122" r="132"/>
+          <circle cx="248" cy="122" r="167" stroke-dasharray="4 9"/>
+        </g>
+        <path d="M0 196 186 112 442 183v55H0" fill="#152e61" opacity=".3"/>
+        <g transform="translate(249 169) scale(1 .46) rotate(45)">
+          <rect x="-78" y="-78" width="156" height="156" rx="18" fill="#0c2450"/>
+          <rect x="-88" y="-88" width="156" height="156" rx="18" fill="url(#tavola)" stroke="#6995e6" stroke-width="2"/>
+          <g fill="#5684e0" opacity=".28">
+            <rect x="-252" y="-88" width="150" height="156" rx="17"/>
+            <rect x="82" y="-88" width="150" height="156" rx="17"/>
+            <rect x="-88" y="-252" width="156" height="150" rx="17"/>
+            <rect x="-88" y="82" width="156" height="150" rx="17"/>
+          </g>
+        </g>
+        <ellipse cx="249" cy="166" rx="59" ry="15" fill="#102755" opacity=".58"/>
+        <g transform="translate(240 0)">
+          <path d="M-50 150Q-52 162-48 165C-31 182 31 182 48 165Q52 162 50 150" fill="#b55a10"/>
+          <path d="M-49 148Q-52 153-49 158C-37 177 37 177 49 158Q52 153 49 148L38 138H-38Z" fill="url(#oro)"/>
+          <ellipse cy="147" rx="44" ry="14" fill="#e6901f"/>
+          <path d="M-19 83Q-16 114-41 139C-52 156 52 156 41 139Q16 114 19 83Z" fill="url(#oro)"/>
+          <ellipse cy="86" rx="24" ry="8" fill="#d97813"/>
+          <path d="M-23 81C-27 90 27 90 23 81" stroke="url(#oro)" stroke-width="8" stroke-linecap="round"/>
+          <circle cy="55" r="32" fill="url(#testa)"/>
+          <path d="M-22 48Q-20 40-12 37" stroke="#fff4b9" stroke-width="4" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(346 117) rotate(13)">
+          <path d="m-31-10 28-14 32 10v35L1 36l-32-12z" fill="#9bbdff"/>
+          <path d="m0 1 29-15v35L0 36z" fill="#5c8de9"/>
+          <path d="m-31-10 28-14 32 10L0 2Z" fill="#e4edff"/>
+          <g fill="#133064">
+            <ellipse cx="-2" cy="-11" rx="5" ry="3"/>
+            <g transform="skewY(20)"><circle cx="-24" cy="7" r="3.5"/><circle cx="-16" cy="17" r="3.5"/><circle cx="-8" cy="27" r="3.5"/></g>
+            <g transform="skewY(-27)"><circle cx="8" cy="11" r="3.6"/><circle cx="21" cy="25" r="3.6"/></g>
+          </g>
+        </g>
+        <use href="#stella" x="146" y="92"/><use href="#stella" x="327" y="52"/>
+        <use href="#stella" transform="translate(172 50) scale(.5)"/><use href="#stella" transform="translate(391 162) scale(.6)"/>
+      </svg>
+      <div class="ritratto">
+        <div class="hero-avatar" id="heroAvatar">?</div>
+        <a class="cambia-avatar" href="#avatar" aria-label="Modifica avatar" title="Modifica avatar"><svg class="icona" aria-hidden="true"><use href="#i-camera"></use></svg></a>
+      </div>
+      <div class="identita">
+        <div class="nome-stato">
+          <h2 class="hero-name" id="heroNickname">Caricamento…</h2>
+          <span class="plan-pill">Free</span>
+        </div>
+        <div class="hero-email" id="heroEmail"></div>
+        <div class="status-row"><span class="status-dot"></span> Online ora <span id="heroBio"></span></div>
+      </div>
+      <div class="azioni-hero">
+        <button class="btn btn-gold" type="button" onclick="apriSezione('dati-personali')"><svg class="icona" aria-hidden="true"><use href="#i-pencil"></use></svg> Modifica profilo</button>
+      </div>
+    </div>
+
+    <div class="card sintesi">
+      <div class="riga-titolo">
+        <h2>Gioco dell’Oca</h2>
+        <a href="#resoconto" class="link-blu">Resoconto <svg class="icona" aria-hidden="true"><use href="#i-right"></use></svg></a>
+      </div>
+      <dl class="stats-grid">
+        <div class="stat-box"><dt><span class="icona-box amber"><svg class="icona" aria-hidden="true"><use href="#i-trophy"></use></svg></span> Rating ELO</dt><dd id="eloValue">—</dd></div>
+        <div class="stat-box"><dt><span class="icona-box blue"><svg class="icona" aria-hidden="true"><use href="#i-die"></use></svg></span> Partite</dt><dd id="statGiocate">—</dd></div>
+        <div class="stat-box"><dt><span class="icona-box teal"><svg class="icona" aria-hidden="true"><use href="#i-medal"></use></svg></span> Vittorie</dt><dd id="statVinte">—</dd></div>
+        <div class="stat-box"><dt><span class="icona-box lilac"><svg class="icona" aria-hidden="true"><use href="#i-percent"></use></svg></span> Vittorie (%)</dt><dd id="statWinrate">—</dd></div>
+        <div class="stat-box"><dt><span class="icona-box orange"><svg class="icona" aria-hidden="true"><use href="#i-flame"></use></svg></span> Serie migliore</dt><dd id="statStreak">—</dd></div>
+      </dl>
+    </div>
+
+    <section class="opzioni" aria-labelledby="titoloOpzioni">
+      <h2 id="titoloOpzioni">Le tue opzioni</h2>
+      <div class="opzioni-grid">
+        <a href="#dati-personali" class="opzione">
+          <span class="icona-box blue"><svg class="icona" aria-hidden="true"><use href="#i-personal"></use></svg></span>
+          <span><strong>Dati personali</strong><small>Nome, data di nascita e località</small></span>
+          <svg class="icona" aria-hidden="true"><use href="#i-right"></use></svg>
+        </a>
+        <a href="#avatar" class="opzione">
+          <span class="icona-box lilac"><svg class="icona" aria-hidden="true"><use href="#i-camera"></use></svg></span>
+          <span><strong>Avatar</strong><small>Scegli la tua immagine</small></span>
+          <svg class="icona" aria-hidden="true"><use href="#i-right"></use></svg>
+        </a>
+        <a href="#nickname" class="opzione">
+          <span class="icona-box teal"><svg class="icona" aria-hidden="true"><use href="#i-nick"></use></svg></span>
+          <span><strong>Nickname</strong><small>Cambia il nome di gioco</small></span>
+          <svg class="icona" aria-hidden="true"><use href="#i-right"></use></svg>
+        </a>
+        <a href="#foto" class="opzione">
+          <span class="icona-box amber"><svg class="icona" aria-hidden="true"><use href="#i-photos"></use></svg></span>
+          <span><strong>Album foto</strong><small>Foto pubbliche e per gli amici</small></span>
+          <svg class="icona" aria-hidden="true"><use href="#i-right"></use></svg>
+        </a>
+        <a href="#email" class="opzione">
+          <span class="icona-box blue"><svg class="icona" aria-hidden="true"><use href="#i-mail"></use></svg></span>
+          <span><strong>E-mail</strong><small>Indirizzo associato al profilo</small></span>
+          <svg class="icona" aria-hidden="true"><use href="#i-right"></use></svg>
+        </a>
+        <a href="#preferenze" class="opzione">
+          <span class="icona-box teal"><svg class="icona" aria-hidden="true"><use href="#i-prefs"></use></svg></span>
+          <span><strong>Preferenze</strong><small>Musica, chiamate e spettatori</small></span>
+          <svg class="icona" aria-hidden="true"><use href="#i-right"></use></svg>
+        </a>
+        <a href="#password" class="opzione">
+          <span class="icona-box lilac"><svg class="icona" aria-hidden="true"><use href="#i-password"></use></svg></span>
+          <span><strong>Password</strong><small>Aggiorna la password</small></span>
+          <svg class="icona" aria-hidden="true"><use href="#i-right"></use></svg>
+        </a>
+        <a href="#messaggi" class="opzione">
+          <span class="icona-box blue"><svg class="icona" aria-hidden="true"><use href="#i-chat"></use></svg></span>
+          <span><strong>Messaggi privati</strong><small>Apri le conversazioni</small></span>
+          <svg class="icona" aria-hidden="true"><use href="#i-right"></use></svg>
+        </a>
+      </div>
+      <a href="#rimozione-account" class="link-rimozione"><svg class="icona" aria-hidden="true"><use href="#i-trash"></use></svg> Rimozione account</a>
+    </section>
+
+    <section class="card" aria-labelledby="titoloBadge">
+      <div class="riga-titolo">
+        <h2 id="titoloBadge"><svg class="icona" aria-hidden="true"><use href="#i-medal"></use></svg> Badge ottenuti</h2>
+        <span class="ambito">Gioco dell’Oca</span>
+      </div>
+      <div class="badges-grid" id="profileBadges"></div>
+    </section>
+  </section>
+
+  <section class="panel" id="panel-resoconto" aria-label="Resoconto">
+    <div class="card">
+      <div class="riga-titolo">
+        <h2><svg class="icona" aria-hidden="true"><use href="#i-chart"></use></svg> Statistiche di <span id="summaryNickname"></span></h2>
+        <select id="giocoResoconto" aria-label="Gioco del resoconto" disabled>
+          <option value="oca">Gioco dell’Oca</option>
+          <option value="dama">Dama</option>
+          <option value="othello">Othello</option>
+          <option value="scacchi">Scacchi</option>
+          <option value="scopa">Scopa</option>
+        </select>
+      </div>
+      <p id="statoResoconto" role="status" hidden></p>
+      <button id="riprovaResoconto" type="button" class="btn btn-secondary" hidden>Riprova</button>
+      <div id="datiResoconto" aria-live="polite">
+        <div class="rating">
+          <div>
+            <span><svg class="icona" aria-hidden="true"><use href="#i-trophy"></use></svg> Rating competitivo</span>
+            <strong id="summaryElo">—</strong>
+          </div>
+          <div class="anello"><strong id="summaryRate">—</strong>Vittorie</div>
+        </div>
+        <dl class="cifre">
+          <div><dt>Partite giocate</dt><dd id="summaryGames">—</dd></div>
+          <div><dt>Partite vinte</dt><dd id="summaryWins">—</dd></div>
+        </dl>
+      </div>
+      <details>
+        <summary>Come funziona l’ELO?</summary>
+        <p>Il rating parte da 1500 punti. Vincere contro un avversario con un punteggio più alto fa guadagnare più punti.</p>
+      </details>
+    </div>
+    <div class="card">
+      <div class="riga-titolo"><h2><svg class="icona" aria-hidden="true"><use href="#i-medal"></use></svg> Record personali</h2><span class="ambito">Gioco dell’Oca</span></div>
+      <dl class="cifre record">
+        <div><dt><svg class="icona" aria-hidden="true"><use href="#i-flame"></use></svg> Serie migliore</dt><dd id="serieRecord">—</dd></div>
+        <div><dt><svg class="icona" aria-hidden="true"><use href="#i-timer"></use></svg> Vittoria più veloce</dt><dd id="tempoRecord">—</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-messaggi" aria-label="Messaggi privati">
+    <div class="card">
+      <div class="riga-titolo">
+        <h2><svg class="icona" aria-hidden="true"><use href="#i-chat"></use></svg> Conversazioni recenti</h2>
+        <button class="btn btn-primary" type="button" onclick="apriMessaggi()">Apri messaggi privati <svg class="icona" aria-hidden="true"><use href="#i-right"></use></svg></button>
+      </div>
+      <div id="ultimeChat" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-dati-personali" aria-label="Dati personali">
+    <div class="card">
+      <h2><svg class="icona" aria-hidden="true"><use href="#i-personal"></use></svg> Informazioni personali</h2>
+      <div class="form-grid">
+        <div class="field">
+          <label for="nome">Nome</label>
+          <input id="nome" type="text" autocomplete="given-name">
+        </div>
+        <div class="field">
+          <label for="cognome">Cognome</label>
+          <input id="cognome" type="text" autocomplete="family-name">
+        </div>
+        <div class="field">
+          <label for="dataNascita">Data di nascita</label>
+          <input id="dataNascita" type="date" autocomplete="bday">
+        </div>
+        <div class="field">
+          <label for="sesso">Sesso</label>
+          <select id="sesso">
+            <option value="">Seleziona</option>
+            <option value="M">Maschio</option>
+            <option value="F">Femmina</option>
+            <option value="Altro">Altro</option>
+          </select>
+        </div>
+      </div>
+      <h2 class="gruppo"><svg class="icona" aria-hidden="true"><use href="#i-pin"></use></svg> Località</h2>
+      <div class="form-grid">
+        <div class="field">
+          <label for="citta">Città</label>
+          <input id="citta" type="text" autocomplete="address-level2">
+        </div>
+        <div class="field">
+          <label for="provincia">Provincia</label>
+          <input id="provincia" type="text" autocomplete="address-level1">
+        </div>
+      </div>
+      <div class="inline-actions">
+        <button type="button" class="btn btn-primary" onclick="salvaProfilo()"><svg class="icona" aria-hidden="true"><use href="#i-save"></use></svg> Salva modifiche</button>
+      </div>
+      <div id="profiloStatus" role="status" class="avatar-status"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-password" aria-label="Password">
+    <div class="card">
+      <h2><svg class="icona" aria-hidden="true"><use href="#i-password"></use></svg> Modifica password</h2>
+      <p class="card-subtitle">Scegli una nuova password da 6 a 100 caratteri, diversa da quella attuale.</p>
+      <div class="form-grid">
+        <div class="field full">
+          <label for="vecchiaPassword">Password attuale</label>
+          <div class="campo-password"><input id="vecchiaPassword" type="password" autocomplete="current-password"><button type="button" class="rivela" aria-label="Mostra password" aria-controls="vecchiaPassword" aria-pressed="false"><svg class="icona" aria-hidden="true"><use href="#i-eye"></use></svg></button></div>
+        </div>
+        <div class="field">
+          <label for="nuovaPassword">Nuova password</label>
+          <div class="campo-password"><input id="nuovaPassword" type="password" autocomplete="new-password"><button type="button" class="rivela" aria-label="Mostra password" aria-controls="nuovaPassword" aria-pressed="false"><svg class="icona" aria-hidden="true"><use href="#i-eye"></use></svg></button></div>
+        </div>
+        <div class="field">
+          <label for="confermaPassword">Conferma nuova password</label>
+          <div class="campo-password"><input id="confermaPassword" type="password" autocomplete="new-password"><button type="button" class="rivela" aria-label="Mostra password" aria-controls="confermaPassword" aria-pressed="false"><svg class="icona" aria-hidden="true"><use href="#i-eye"></use></svg></button></div>
+        </div>
+      </div>
+      <p class="confronto" id="confrontoPassword" role="status"></p>
+      <div class="inline-actions">
+        <button type="button" class="btn btn-primary" onclick="cambiaPassword()"><svg class="icona" aria-hidden="true"><use href="#i-save"></use></svg> Cambia password</button>
+      </div>
+      <div id="passwordStatus" role="status" class="avatar-status"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-nickname" aria-label="Nickname">
+    <div class="card">
+      <h2><svg class="icona" aria-hidden="true"><use href="#i-nick"></use></svg> Nome di gioco</h2>
+      <div class="anteprima-nome">
+        <div class="piccolo-avatar" id="avatarNickname" aria-hidden="true"></div>
+        <div><small id="etichettaNome">Nickname attuale</small><strong id="anteprimaNickname"></strong></div>
+      </div>
+      <div class="field">
+        <label for="nuovoNickname">Nuovo nickname <span id="contaNickname">0 / 15</span></label>
+        <input id="nuovoNickname" type="text" maxlength="15" autocomplete="nickname" aria-describedby="regolaNickname">
+        <small id="regolaNickname">Da 5 a 15 caratteri. Puoi usare lettere dalla A alla Z, numeri, spazi e trattini bassi.</small>
+      </div>
+      <div class="inline-actions">
+        <button type="button" class="btn btn-primary" onclick="cambiaNickname()"><svg class="icona" aria-hidden="true"><use href="#i-save"></use></svg> Cambia nickname</button>
+      </div>
+      <div id="nicknameStatus" role="status" class="avatar-status"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-email" aria-label="E-mail">
+    <div class="card">
+      <h2><svg class="icona" aria-hidden="true"><use href="#i-mail"></use></svg> Indirizzo associato all’account</h2>
+      <div class="info-email">
+        <span class="icona-box blue"><svg class="icona" aria-hidden="true"><use href="#i-mail"></use></svg></span>
+        <div><small>E-mail attuale</small><strong id="currentEmail">—</strong></div>
+      </div>
+      <div id="gestioneEmailGoogle" hidden>
+        <p class="card-subtitle">Modifica l’indirizzo su Google, poi sincronizzalo qui selezionando lo stesso account.</p>
+        <div class="inline-actions">
+          <a class="btn btn-secondary" href="https://myaccount.google.com/google-account-email" target="_blank" rel="noopener">Modifica su Google <svg class="icona" aria-hidden="true"><use href="#i-public"></use></svg></a>
+          <a class="btn btn-primary" href="/auth/google/aggiorna-email">Sincronizza da Google</a>
+        </div>
+        <p class="avatar-status" id="esitoEmailGoogle" role="status"></p>
+      </div>
+      <p class="card-subtitle" id="emailSenzaGoogle" hidden>Per aggiornare questo indirizzo, contatta l’assistenza di Giochi Società.</p>
+    </div>
+  </section>
 
             <!-- =============================================
                  AVATAR
@@ -2782,26 +1100,7 @@ body {
                 id="panel-avatar"
             >
 
-                <div class="avatar-upload-card">
-
-                    <div class="avatar-upload-head">
-
-                        <div class="avatar-upload-icon">
-                            🖼️
-                        </div>
-
-                        <div>
-                            <h2>
-                                Modifica avatar
-                            </h2>
-
-                            <p>
-                                Scegli un'immagine che rappresenti il tuo profilo.
-                            </p>
-                        </div>
-
-                    </div>
-
+                <div class="avatar-upload-card card">
 
                     <div
                         class="avatar-dropzone"
@@ -2915,7 +1214,7 @@ body {
 
                     <div
                         class="avatar-status"
-                        id="avatarStatus"
+                        id="avatarStatus" role="status"
                     ></div>
 
                 </div>
@@ -2932,17 +1231,7 @@ body {
                 id="panel-foto"
             >
 
-                <div class="album-card">
-
-                    <div class="album-intro">
-                        <div>
-                            <h2>Album foto</h2>
-                            <p>
-                                Puoi inserire fino a <strong>15 immagini pubbliche</strong>
-                                e fino a <strong>15 immagini private</strong> nel tuo album.
-                            </p>
-                        </div>
-                    </div>
+                <div class="album-card card">
 
                     <div class="album-section">
 
@@ -2952,7 +1241,7 @@ body {
                                     Foto pubbliche
                                 </h3>
                                 <p class="album-section-description">
-                                    Queste foto sono visibili da <strong>tutti gli utenti</strong>.
+                                    Visibili a <strong>tutti i giocatori</strong>.
                                 </p>
                             </div>
 
@@ -2977,7 +1266,7 @@ body {
                                     Foto private
                                 </h3>
                                 <p class="album-section-description">
-                                    Queste foto sono visibili <strong>solo dai tuoi amici</strong>.
+                                    Visibili <strong>solo ai tuoi amici</strong>.
                                 </p>
                             </div>
 
@@ -2996,7 +1285,7 @@ body {
 
                     <div
                         class="album-status"
-                        id="albumFotoStatus"
+                        id="albumFotoStatus" role="status"
                     ></div>
 
                     <input
@@ -3010,115 +1299,52 @@ body {
 
             </section>
 
+  <section class="panel" id="panel-preferenze" aria-label="Preferenze">
+    <form class="card" id="formPreferenzeAudio" aria-label="Preferenze dei giochi">
+      <h2><svg class="icona" aria-hidden="true"><use href="#i-music"></use></svg> Musica e chiamate</h2>
+      <label class="riga-scelta">
+        <span class="icona-box lilac"><svg class="icona" aria-hidden="true"><use href="#i-music"></use></svg></span>
+        <span><strong>Player YouTube in tutti i giochi</strong><small>Disponibile su computer e tablet.</small></span>
+        <input id="preferenzaPlayerYouTube" type="checkbox" role="switch" disabled>
+      </label>
+      <label class="riga-scelta">
+        <span class="icona-box blue"><svg class="icona" aria-hidden="true"><use href="#i-audio"></use></svg></span>
+        <span><strong>Abbassa la musica durante le chiamate</strong><small>Il volume si abbassa quando qualcuno parla e torna al livello iniziale durante le pause.</small></span>
+        <input id="preferenzaAbbassaMusica" type="checkbox" role="switch" disabled>
+      </label>
+      <h2 class="gruppo"><svg class="icona" aria-hidden="true"><use href="#i-eye"></use></svg> Spettatori</h2>
+      <div class="riga-scelta">
+        <span class="icona-box teal"><svg class="icona" aria-hidden="true"><use href="#i-personal"></use></svg></span>
+        <label for="preferenzaAccettaSpettatori"><strong>Chi può assistere alle partite?</strong><small id="descrizioneAccettaSpettatori">La scelta vale per le tue partite pubbliche.</small></label>
+        <select id="preferenzaAccettaSpettatori" aria-describedby="descrizioneAccettaSpettatori" disabled>
+          <option value="si">Tutti</option>
+          <option value="no">Nessuno</option>
+          <option value="eccetto">Solo chi scegli</option>
+        </select>
+      </div>
+      <button class="btn btn-secondary" id="apriEccezioniSpettatori" aria-haspopup="dialog" type="button" hidden>Gestisci eccezioni</button>
+      <div class="inline-actions">
+        <button type="submit" class="btn btn-primary" disabled><svg class="icona" aria-hidden="true"><use href="#i-save"></use></svg> Salva preferenze</button>
+      </div>
+      <p class="avatar-status" id="esitoPreferenzeAudio" role="status"></p>
+    </form>
+  </section>
 
-            <!-- =============================================
-                 PREFERENZE
-                 ============================================= -->
-
-            <section
-                class="panel"
-                id="panel-preferenze"
-            >
-
-                <div class="card">
-
-                    <h2 class="card-title">
-                        Preferenze
-                    </h2>
-
-                    <p class="card-subtitle">
-                        Impostazioni personali dell'esperienza sulla piattaforma.
-                    </p>
-
-                    <form id="formPreferenzeAudio" aria-label="Preferenze dei giochi">
-                        <div class="form-grid">
-                            <div class="field">
-                                <label for="preferenzaPlayerYouTube">Player YouTube in tutti i giochi</label>
-                                <select id="preferenzaPlayerYouTube" disabled>
-                                    <option value="si">Sì</option>
-                                    <option value="no">No</option>
-                                </select>
-                                <small>Disponibile su computer e tablet.</small>
-                            </div>
-                            <div class="field">
-                                <label for="preferenzaAbbassaMusica">Abbassa automaticamente la musica quando qualcuno parla</label>
-                                <select id="preferenzaAbbassaMusica" disabled>
-                                    <option value="si">Sì</option>
-                                    <option value="no" selected>No</option>
-                                </select>
-                                <small>Abbassa il volume di YouTube quando qualcuno parla in chiamata e lo ripristina durante le pause.</small>
-                            </div>
-                            <div class="field full">
-                                <label for="preferenzaAccettaSpettatori">Accetta spettatori</label>
-                                <select id="preferenzaAccettaSpettatori" aria-describedby="descrizioneAccettaSpettatori" disabled>
-                                    <option value="si">Sì</option>
-                                    <option value="no">No</option>
-                                    <option value="eccetto">No, eccetto</option>
-                                </select>
-                                <small id="descrizioneAccettaSpettatori">Decidi chi può guardare le tue partite pubbliche. Con «No, eccetto» puoi scegliere i giocatori da ammettere.</small>
-                                <div>
-                                    <button class="btn btn-secondary" id="apriEccezioniSpettatori" aria-haspopup="dialog" type="button" hidden>Gestisci eccezioni</button>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="inline-actions">
-                            <button class="btn btn-primary" type="submit" disabled>Salva preferenze</button>
-                        </div>
-                        <p class="avatar-status" id="esitoPreferenzeAudio" role="status"></p>
-                    </form>
-
-                </div>
-
-            </section>
-
-
-            <!-- =============================================
-                 RIMOZIONE ACCOUNT
-                 ============================================= -->
-
-            <section
-                class="panel"
-                id="panel-rimozione-account"
-            >
-
-                <div class="card danger-box">
-
-                    <h2 class="card-title">
-                        Rimozione account
-                    </h2>
-
-                    <p class="card-subtitle">
-                        Eliminazione definitiva del tuo account.
-                    </p>
-
-                    <div class="warning">
-                        Questa operazione è permanente.
-                        Prima di procedere assicurati di essere consapevole
-                        delle conseguenze. Una volta effettuata, non sarà più possibile tornare indietro e l’account verrà eliminato definitivamente. Nel caso in cui l’operazione fosse stata effettuata per errore o volontariamente ma con un successivo ripensamento, per tentare di riattivare o ricreare nuovamente l’account sarà necessario contattare lo staff di GIOCHI SOCIETÀ, che valuterà la possibilità di procedere con il recupero.
-                    </div>
-
-                    <div class="inline-actions">
-
-                        <button
-                            class="btn btn-danger"
-                            type="button"
-                            onclick="eliminaAccount()"
-                        >
-                            Elimina definitivamente l'account
-                        </button>
-
-                    </div>
-
-                    <div
-                        class="avatar-status"
-                        id="deleteStatus"
-                    ></div>
-
-                </div>
-
-            </section>
-
-        </main>
+  <section class="panel" id="panel-rimozione-account" aria-label="Rimozione account">
+    <div class="card danger-box">
+      <h2><svg class="icona" aria-hidden="true"><use href="#i-trash"></use></svg> Eliminazione definitiva</h2>
+      <div class="warning">
+        <strong>Questa operazione è permanente.</strong>
+        <p>Verranno eliminati il tuo account e i dati associati. Se cambi idea, puoi contattare lo staff di Giochi Società per chiedere se è possibile recuperare o ricreare l’account. Il recupero non è garantito.</p>
+      </div>
+      <div class="inline-actions">
+        <a class="btn btn-secondary" href="#profilo">Torna al profilo</a>
+        <button type="button" class="btn btn-danger" onclick="eliminaAccount()">Elimina definitivamente l’account</button>
+      </div>
+      <div id="deleteStatus" class="avatar-status" role="status"></div>
+    </div>
+  </section>
+</main>
 
     </div>
 
@@ -3204,22 +1430,15 @@ const SERVER =
 const HOME_URL =
     "https://solfriniluca1.wixstudio.com/giochisocieta";
 
-// =========================================================
-// ICONE PERSONALIZZATE
-// Cambia solo questi due URL se i tuoi file hanno nomi diversi.
-// =========================================================
-const ICONA_ELIMINA_AVATAR_URL =
-    SERVER + "/Immagini/Eliminaavatar.png";
+function iconaImmagine(tratto, colore) {
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="' + colore + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="' + tratto + '"/></svg>';
+    return "data:image/svg+xml," + encodeURIComponent(svg);
+}
 
-const ICONA_PROFILO_NON_TROVATO_URL =
-    SERVER + "/Immagini/Profilonontrovato.png";
-
-const ICONA_AGGIUNGI_FOTO_URL =
-    SERVER + "/Immagini/Aggiungifoto.png";
-
-const ICONA_ELIMINA_FOTO_URL =
-    SERVER + "/Immagini/Eliminafoto.png";
-
+const ICONA_ELIMINA_AVATAR_URL = iconaImmagine("M3 6h18m-15 0 1 14h10l1-14m-9 0 1-3h4l1 3m-5 4v6m4-6v6", "#b12d42");
+const ICONA_ELIMINA_FOTO_URL = ICONA_ELIMINA_AVATAR_URL;
+const ICONA_PROFILO_NON_TROVATO_URL = iconaImmagine("M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a7 7 0 0 1 7-6h2a7 7 0 0 1 7 6", "#204fc9");
+const ICONA_AGGIUNGI_FOTO_URL = iconaImmagine("M12 5v14M5 12h14", "#204fc9");
 
 const PALETTE = [
     "#6a2c70",
@@ -3352,8 +1571,8 @@ nicknameSpettatore.addEventListener("input", () => {
 formPreferenzeAudio.addEventListener("submit", async evento => {
     evento.preventDefault();
     const esito = document.getElementById("esitoPreferenzeAudio");
-    const playerYouTube = document.getElementById("preferenzaPlayerYouTube").value === "si";
-    const abbassaMusicaConVoci = document.getElementById("preferenzaAbbassaMusica").value === "si";
+    const playerYouTube = document.getElementById("preferenzaPlayerYouTube").checked;
+    const abbassaMusicaConVoci = document.getElementById("preferenzaAbbassaMusica").checked;
     const accettaSpettatori = preferenzaAccettaSpettatori.value;
     for (const controllo of formPreferenzeAudio.elements) controllo.disabled = true;
     esito.className = "avatar-status";
@@ -3526,10 +1745,7 @@ function mostraConferma({
         "false"
     );
 
-    setTimeout(
-        () => modalConfermaOk.focus(),
-        0
-    );
+    setTimeout(() => (pericoloso ? modalConfermaAnnulla : modalConfermaOk).focus(), 0);
 
     return new Promise(resolve => {
         risolviModalConferma = resolve;
@@ -3740,8 +1956,9 @@ async function caricaProfilo() {
             await risposta.json();
 
 
-        aggiornaInterfaccia();
+        aggiornaInterfaccia(true);
 
+        if (location.hash === "#messaggi") caricaConversazioni();
         await caricaAlbumFoto();
 
 
@@ -3768,7 +1985,7 @@ async function caricaProfilo() {
    AGGIORNA INTERFACCIA
    ========================================================= */
 
-function aggiornaInterfaccia() {
+function aggiornaInterfaccia(primoCaricamento = false) {
 
     if (!datiUtente) {
         return;
@@ -3839,6 +2056,13 @@ function aggiornaInterfaccia() {
         );
 
 
+    const pubblico = document.getElementById("vediPubblico");
+    pubblico.href = "profilo-pubblico.html?nickname=" + encodeURIComponent(nickname);
+    pubblico.hidden = !document.getElementById("panel-profilo").classList.contains("active");
+    const iscrizione = new Date(Number(datiUtente.creatoIl));
+    document.getElementById("heroBio").textContent = datiUtente.creatoIl && !isNaN(iscrizione)
+        ? "Iscrizione " + iscrizione.toLocaleDateString("it-IT", {month:"long",year:"numeric"}) : "";
+
     /* RATING ELO */
 
     const elo = Number.isFinite(Number(datiUtente.elo))
@@ -3900,22 +2124,10 @@ function aggiornaInterfaccia() {
         nickname;
 
 
-    document.getElementById(
-        "summaryElo"
-    ).textContent =
-        elo + " ELO";
-
-
-    document.getElementById(
-        "summaryGames"
-    ).textContent =
-        giocate;
-
-
-    document.getElementById(
-        "summaryWins"
-    ).textContent =
-        vinte;
+    aggiornaSchede();
+    aggiornaAnteprimaAvatarSalvato();
+    // La modifica di nome o avatar non deve cancellare i campi in corso di modifica.
+    if (!primoCaricamento) return;
 
 
     document.getElementById(
@@ -3925,8 +2137,8 @@ function aggiornaInterfaccia() {
 
     document.getElementById("gestioneEmailGoogle").hidden = !datiUtente.accountGoogle;
     document.getElementById("emailSenzaGoogle").hidden = Boolean(datiUtente.accountGoogle);
-    document.getElementById("preferenzaPlayerYouTube").value = datiUtente.preferenze?.playerYouTube === false ? "no" : "si";
-    document.getElementById("preferenzaAbbassaMusica").value = datiUtente.preferenze?.abbassaMusicaConVoci ? "si" : "no";
+    document.getElementById("preferenzaPlayerYouTube").checked = datiUtente.preferenze?.playerYouTube !== false;
+    document.getElementById("preferenzaAbbassaMusica").checked = Boolean(datiUtente.preferenze?.abbassaMusicaConVoci);
     caricaPreferenzeSpettatori(datiUtente.preferenze);
     for (const controllo of document.getElementById("formPreferenzeAudio").elements) controllo.disabled = false;
 
@@ -3968,8 +2180,6 @@ function aggiornaInterfaccia() {
     ).value =
         datiUtente.provincia || "";
 
-
-    aggiornaAnteprimaAvatarSalvato();
 
     creaBadge(
         datiUtente.badge || []
@@ -4048,75 +2258,18 @@ const pannelli = [
 
 
 const metadatiPannelli = {
-
-    profilo: {
-        titolo: "Profilo",
-        sottotitolo:
-            "La tua area personale e la tua progressione."
-    },
-
-    resoconto: {
-        titolo: "Resoconto",
-        sottotitolo:
-            "Una panoramica del tuo account."
-    },
-
-    messaggi: {
-        titolo: "Messaggi privati",
-        sottotitolo:
-            "Gestisci le tue conversazioni private."
-    },
-
-    "dati-personali": {
-        titolo: "Dati personali",
-        sottotitolo:
-            "Gestisci le informazioni personali."
-    },
-
-    password: {
-        titolo: "Password",
-        sottotitolo:
-            "Aggiorna la password del tuo account."
-    },
-
-    nickname: {
-        titolo: "Nickname",
-        sottotitolo:
-            "Gestisci il nome con cui vieni mostrato."
-    },
-
-    email: {
-        titolo: "E-mail",
-        sottotitolo:
-            "Visualizza le informazioni e-mail del tuo account."
-    },
-
-    avatar: {
-        titolo: "Avatar",
-        sottotitolo:
-            "Personalizza l'immagine del tuo profilo."
-    },
-
-    foto: {
-        titolo: "Foto",
-        sottotitolo:
-            "Gestisci le fotografie del profilo."
-    },
-
-    preferenze: {
-        titolo: "Preferenze",
-        sottotitolo:
-            "Gestisci le preferenze della tua esperienza."
-    },
-
-    "rimozione-account": {
-        titolo: "Rimozione account",
-        sottotitolo:
-            "Gestisci la rimozione definitiva del tuo account."
-    }
-
+    profilo: ["Il mio profilo"],
+    resoconto: ["Resoconto", "Scegli un gioco per vedere il tuo punteggio e i risultati."],
+    messaggi: ["Messaggi privati", "Riprendi una conversazione o apri la posta per scrivere a un giocatore."],
+    "dati-personali": ["Dati personali", "Aggiorna le informazioni del tuo account."],
+    password: ["Password"],
+    nickname: ["Nickname", "È il nome che gli altri giocatori vedono nelle partite e nella Community."],
+    email: ["E-mail"],
+    avatar: ["Avatar", "Scegli l’immagine che gli altri giocatori vedranno accanto al tuo nickname."],
+    foto: ["Album foto", "Fino a 15 foto per sezione. Formati JPG, PNG e WEBP, massimo 3 MB per foto."],
+    preferenze: ["Preferenze", "Personalizza l’audio e scegli chi può guardare le tue partite."],
+    "rimozione-account": ["Rimozione account"]
 };
-
 
 function apriSezione(nome) {
 
@@ -4178,30 +2331,19 @@ function cambiaPannello(nome) {
         });
 
 
-    const meta =
-        metadatiPannelli[nome] ||
-        metadatiPannelli.profilo;
-
-
-    document.getElementById(
-        "pageTitle"
-    ).textContent =
-        meta.titolo;
-
-
-    document.getElementById(
-        "pageSubtitle"
-    ).textContent =
-        meta.sottotitolo;
-
-
-    document.getElementById(
-        "breadcrumbCurrent"
-    ).textContent =
-        meta.titolo;
-
-
+    if (nome !== "password") resetVistaPassword();
+    const [titolo, sottotitolo] = metadatiPannelli[nome];
+    const intestazione = document.getElementById("pageTitle");
+    intestazione.textContent = titolo;
+    document.title = titolo + " - Giochi Società";
+    document.getElementById("pageSubtitle").textContent = sottotitolo || "";
+    document.getElementById("pageSubtitle").hidden = !sottotitolo;
+    document.querySelector(".ritorno").hidden = nome === "profilo";
+    document.getElementById("vediPubblico").hidden = nome !== "profilo" || !datiUtente;
     chiudiMenuMobile();
+    window.scrollTo(0, 0);
+    if (location.hash) intestazione.focus({preventScroll:true});
+    if (nome === "messaggi" && datiUtente) caricaConversazioni();
 }
 
 
@@ -4308,6 +2450,157 @@ mobileOverlay.addEventListener(
 /* =========================================================
    MESSAGGI
    ========================================================= */
+
+const sceltaGioco = document.getElementById("giocoResoconto");
+const datiResoconto = document.getElementById("datiResoconto");
+const statoResoconto = document.getElementById("statoResoconto");
+const riprovaResoconto = document.getElementById("riprovaResoconto");
+const statisticheGiochi = new Map();
+let richiestaStatistiche;
+
+function aggiornaSchede() {
+    sceltaGioco.disabled = false;
+    statisticheGiochi.set("oca", datiUtente);
+    document.getElementById("serieRecord").textContent = datiUtente.streakVittorieMassima || 0;
+    const secondi = datiUtente.vittoriaPiuVeloceSecondi;
+    document.getElementById("tempoRecord").textContent = secondi == null ? "—" : secondi + " s";
+    aggiornaResoconto();
+    aggiornaAnteprimaNome();
+}
+
+async function aggiornaResoconto() {
+    const gioco = sceltaGioco.value;
+    richiestaStatistiche?.abort();
+    riprovaResoconto.hidden = true;
+    if (!statisticheGiochi.has(gioco)) {
+        const richiesta = new AbortController();
+        richiestaStatistiche = richiesta;
+        datiResoconto.hidden = true;
+        statoResoconto.hidden = false;
+        statoResoconto.textContent = "Caricamento statistiche…";
+        try {
+            const risposta = await fetch(SERVER + "/api/giochi/" + gioco + "/me", {
+                credentials: "include", signal: richiesta.signal
+            });
+            if (!risposta.ok) throw new Error();
+            const dati = await risposta.json();
+            if (richiesta.signal.aborted) return;
+            statisticheGiochi.set(gioco, dati);
+        } catch (errore) {
+            if (richiesta.signal.aborted) return;
+            statoResoconto.textContent = "Statistiche non disponibili per questo gioco.";
+            riprovaResoconto.hidden = false;
+            return;
+        }
+    }
+    const dati = statisticheGiochi.get(gioco);
+    const giocate = Number(dati.partiteGiocate) || 0;
+    const vinte = Number(dati.partiteVinte) || 0;
+    const percentuale = giocate ? Math.round(100 * vinte / giocate) : 0;
+    document.getElementById("summaryElo").textContent = Math.round(dati.elo ?? 1500) + " ELO";
+    document.getElementById("summaryGames").textContent = giocate;
+    document.getElementById("summaryWins").textContent = vinte;
+    document.getElementById("summaryRate").textContent = percentuale + "%";
+    datiResoconto.style.setProperty("--percentuale", percentuale + "%");
+    statoResoconto.hidden = true;
+    datiResoconto.hidden = false;
+}
+
+sceltaGioco.addEventListener("change", aggiornaResoconto);
+riprovaResoconto.addEventListener("click", aggiornaResoconto);
+
+async function caricaConversazioni() {
+    const elenco = document.getElementById("ultimeChat");
+    if (elenco.hasAttribute("aria-busy")) return;
+    elenco.setAttribute("aria-busy", "true");
+    elenco.textContent = "Caricamento conversazioni…";
+    try {
+        const risposta = await fetch(SERVER + "/api/conversazioni", {
+            credentials: "include", cache: "no-store"
+        });
+        if (!risposta.ok) throw new Error();
+        const dati = await risposta.json();
+        if (!dati.conversazioni?.length) {
+            elenco.textContent = "Non hai ancora conversazioni.";
+            return;
+        }
+        elenco.replaceChildren();
+        for (const chat of dati.conversazioni.slice(0, 5)) {
+            const nome = chat.altroNome || "Giocatore";
+            const voce = document.createElement("a");
+            voce.href = "messaggi-privati.html?" + new URLSearchParams({con:chat.altroUid, nome});
+            const avatar = document.createElement("span");
+            avatar.className = "piccolo-avatar";
+            avatar.setAttribute("aria-hidden", "true");
+            avatar.style.background = coloreDaNome(nome);
+            avatar.textContent = nome.charAt(0).toUpperCase();
+            const autore = document.createElement("strong");
+            autore.textContent = nome;
+            voce.append(avatar, autore);
+            if (chat.nonLetti > 0) {
+                const numero = document.createElement("span");
+                numero.className = "non-letti";
+                numero.textContent = chat.nonLetti === 1 ? "1 da leggere" : chat.nonLetti + " da leggere";
+                voce.appendChild(numero);
+            }
+            const data = document.createElement("small");
+            const quando = new Date(Number(chat.ultimaData));
+            if (chat.ultimaData && !isNaN(quando)) {
+                data.textContent = quando.toLocaleDateString("it-IT", {day:"numeric", month:"short"});
+            }
+            voce.appendChild(data);
+            elenco.appendChild(voce);
+        }
+    } catch (errore) {
+        elenco.textContent = "Non è stato possibile aggiornare le conversazioni.";
+    } finally {
+        elenco.removeAttribute("aria-busy");
+    }
+}
+
+const campoNickname = document.getElementById("nuovoNickname");
+function aggiornaAnteprimaNome() {
+    const nuovo = campoNickname.value.trim();
+    const nome = nuovo || datiUtente?.nickname || "";
+    const avatar = document.getElementById("avatarNickname");
+    document.getElementById("contaNickname").textContent = campoNickname.value.length + " / " + campoNickname.maxLength;
+    document.getElementById("etichettaNome").textContent = nuovo ? "Anteprima" : "Nickname attuale";
+    document.getElementById("anteprimaNickname").textContent = nome;
+    if (datiUtente?.avatar) {
+        const immagine = new Image();
+        immagine.alt = "";
+        immagine.src = datiUtente.avatar;
+        avatar.replaceChildren(immagine);
+    } else {
+        avatar.textContent = nome.charAt(0).toUpperCase();
+        avatar.style.background = coloreDaNome(nome);
+    }
+}
+campoNickname.addEventListener("input", aggiornaAnteprimaNome);
+
+const confrontoPassword = document.getElementById("confrontoPassword");
+const pulsantiPassword = document.querySelectorAll(".rivela");
+function vistaPassword(pulsante, visibile) {
+    const campo = document.getElementById(pulsante.getAttribute("aria-controls"));
+    campo.type = visibile ? "text" : "password";
+    pulsante.setAttribute("aria-pressed", String(visibile));
+    pulsante.title = (visibile ? "Nascondi" : "Mostra") + " password";
+}
+function resetVistaPassword() {
+    for (const pulsante of pulsantiPassword) vistaPassword(pulsante, false);
+    confrontoPassword.textContent = "";
+}
+for (const pulsante of pulsantiPassword) {
+    pulsante.addEventListener("click", () => vistaPassword(pulsante, pulsante.getAttribute("aria-pressed") !== "true"));
+}
+document.getElementById("panel-password").addEventListener("input", () => {
+    const nuova = document.getElementById("nuovaPassword").value;
+    const conferma = document.getElementById("confermaPassword").value;
+    const coincidono = nuova === conferma;
+    document.getElementById("passwordStatus").textContent = "";
+    confrontoPassword.textContent = !conferma ? "" : coincidono ? "Le password coincidono." : "Le password non coincidono.";
+    confrontoPassword.classList.toggle("success", coincidono);
+});
 
 function apriMessaggi() {
 
@@ -4535,9 +2828,8 @@ async function cambiaNickname() {
         );
 
 
-        document.getElementById(
-            "nuovoNickname"
-        ).value = "";
+        document.getElementById("nuovoNickname").value = "";
+        aggiornaAnteprimaNome();
 
 
     } catch (errore) {
@@ -4675,6 +2967,7 @@ async function cambiaPassword() {
 
         status.textContent =
             "Password cambiata correttamente.";
+        resetVistaPassword();
 
         status.classList.add(
             "success"
@@ -5216,18 +3509,8 @@ avatarSaveBtn.addEventListener(
             datiUtente.avatar =
                 dati.avatar;
 
+            avatarFileSelezionato = null;
             aggiornaInterfaccia();
-
-            avatarPreview.innerHTML =
-                `
-                <img
-                    src="${dati.avatar}"
-                    alt="Avatar aggiornato"
-                >
-                `;
-
-            avatarFileSelezionato =
-                null;
 
             avatarInput.value =
                 "";

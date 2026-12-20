@@ -1,0 +1,448 @@
+/* Stili dell'area di destra e delle sue finestre. */
+.main,.eccezioni-spettatori,.custom-modal-overlay {
+  --ink: #152341;
+  --blue: #204fc9;
+  --muted: #566a87;
+  --line: #e0e6f0;
+  --pale: #f3f6fc;
+  --green: #067654;
+  --red: #b12d42;
+  color: var(--ink);
+  font: 15px/1.48 "Segoe UI", system-ui, sans-serif;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.main [hidden],.eccezioni-spettatori [hidden],.custom-modal-overlay[hidden] {display: none !important}
+.main :where(a,button),.eccezioni-spettatori button {text-decoration: none; color: inherit; cursor: pointer}
+.main :where(button,input,select),.eccezioni-spettatori :where(button,input) {font: inherit; min-width: 0}
+:where(.main,.eccezioni-spettatori) button {background: none; border: 0; padding: 0}
+.main :disabled,.eccezioni-spettatori :disabled {cursor: default; opacity: .58}
+.main :focus-visible,.eccezioni-spettatori :focus-visible,.custom-modal-overlay :focus-visible {outline: 3px solid #639bfd; outline-offset: 3px}
+.main :where(h1,h2,h3,p,dl,dd),.eccezioni-spettatori :where(h2,p) {margin: 0}
+.main :where(h1,h2,h3),.eccezioni-spettatori h2 {line-height: 1.2; letter-spacing: -.03em}
+.main h2,.eccezioni-spettatori h2 {font-size: 20px; font-weight: 730}
+.main .icona {
+  width: 1.22em; height: 1.22em; stroke: currentColor; fill: none; stroke-width: 1.9;
+  stroke-linejoin: round; stroke-linecap: round; vertical-align: middle; flex: none;
+}
+.main h2 > .icona {color: var(--blue); margin: -4px 4px 0 0}
+.main .panel {display: none}
+.main .panel.active {display: grid; gap: 18px; grid-template-columns: minmax(0,1fr)}
+.main .card,.main .opzioni-grid {
+  background: white; border: 1px solid var(--line); border-radius: 18px;
+  min-width: 0; box-shadow: 0 4px 16px #0e233507;
+}
+.main .card {padding: 25px}
+.main :where(.page-header,.riga-titolo,.inline-actions,.ritorno,.link-blu,.nome-stato,.status-row,.btn,.link-rimozione),
+.eccezioni-spettatori :where(header,.btn) {display: flex; align-items: center; gap: 9px}
+.main .page-header,.main .riga-titolo,.eccezioni-spettatori header {justify-content: space-between}
+.main .page-header {margin-bottom: 18px}
+.main h1 {font-size: 29px; letter-spacing: -.04em; font-weight: 750; outline: none}
+.main .ritorno,.main .link-blu,.main .link-rimozione {width: fit-content; font-size: 14px; font-weight: 650; color: var(--blue); gap: 5px}
+.main .ritorno {margin-bottom: 14px; color: var(--muted)}
+.main :is(.ritorno,.link-blu,.link-rimozione):hover {text-decoration: underline}
+.main .btn,.eccezioni-spettatori .btn {
+  min-height: 43px; padding: 10px 17px; font-size: 14px; font-weight: 650; line-height: 1.35;
+  justify-content: center; border-radius: 11px; text-align: center;
+}
+.main .btn-primary,.eccezioni-spettatori .btn-primary {background: var(--blue); color: white}
+.main .btn-primary:hover,.eccezioni-spettatori .btn-primary:hover {background: #183da2}
+.main .btn-gold {background: #ffd357; color: #152342; font-weight: 700}
+.main .btn-gold:hover {background: #ffca31}
+.main .btn-secondary,.eccezioni-spettatori .btn-secondary {background: white; border: 1px solid #d5deeb; color: var(--blue)}
+.main .btn-secondary:hover,.eccezioni-spettatori .btn-secondary:hover {background: #eaf1ff}
+.main .btn-danger {background: var(--red); color: white}
+.main .btn-danger:hover {background: #941f31}
+.main .hero-profile {
+  display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center; column-gap: 26px; row-gap: 17px;
+  position: relative; isolation: isolate; overflow: hidden; min-height: 212px; border-radius: 20px;
+  padding: 28px 33% 28px 4%; color: white;
+  background: radial-gradient(ellipse at 75% 106%,#214589 0,transparent 58%),linear-gradient(110deg,#101d37,#1a3469);
+}
+.main .pedina {position: absolute; z-index: -1; height: 100%; max-height: 270px; max-width: 44%; right: 0; bottom: 0; pointer-events: none}
+.ritratto {position: relative; grid-row: span 2}
+.hero-avatar,.piccolo-avatar {
+  border-radius: 50%; overflow: hidden; display: grid; place-items: center; color: white;
+  height: 116px; width: 116px; font-size: 50px; background: #2451b1;
+}
+.hero-avatar {border: 4px solid white; box-shadow: 0 0 0 6px #ffffff18}
+.main :is(.hero-avatar,.piccolo-avatar) img {width: 100%; height: 100%; object-fit: cover; min-width: 0; min-height: 0}
+.cambia-avatar {
+  position: absolute; right: 0; bottom: 0; display: grid; place-items: center; border-radius: 50%;
+  width: 38px; height: 38px; border: 3px solid #162b53; color: var(--ink); background: white; font-size: 16px;
+}
+.cambia-avatar:hover {background: #dceaff}
+.nome-stato {flex-wrap: wrap; gap: 7px 12px}
+.main .hero-name {font-size: clamp(32px,3.8vw,42px); letter-spacing: -.04em; line-height: 1.1}
+.plan-pill {font-size: 12px; background: #ffffff19; border: 1px solid #ffffff3b; font-weight: 650; color: white; padding: 2px 10px; border-radius: 15px}
+.hero-email {margin-top: 6px; color: #d4e3ff; font-size: 15px}
+.status-row {margin-top: 8px; flex-wrap: wrap; font-size: 13px; font-weight: 550; color: #e8f4ff}
+.status-dot {border-radius: 50%; background: #43de9c; width: 8px; height: 8px; box-shadow: 0 0 0 3px #43de9c1e}
+#heroBio:not(:empty) {border-left: 1px solid #ffffff3d; padding-left: 11px; margin-left: 2px; color: #d0def5}
+.main .sintesi {padding: 19px 24px 23px}
+.riga-titolo {flex-wrap: wrap; margin-bottom: 18px}
+.main .sintesi h2 {font-size: 18px}
+.stats-grid {display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 10px 0}
+.stat-box {position: relative; padding-left: 53px; min-width: 0; display: flex; flex-direction: column-reverse; justify-content: center}
+.stat-box + .stat-box {border-left: 1px solid var(--line); margin-left: 6px; padding-left: 66px}
+.stat-box dt {font-size: 13px; color: var(--muted); font-weight: 550}
+.stat-box dd {font-size: 25px; font-weight: 750; letter-spacing: -.04em; line-height: 1.15}
+.icona-box {
+  width: 41px; height: 41px; border-radius: 12px; display: grid; place-items: center; flex: none; font-size: 18px;
+}
+.stat-box .icona-box {position: absolute; left: 0; top: 50%; transform: translateY(-50%)}
+.stat-box + .stat-box .icona-box {left: 14px}
+.icona-box.blue {color: #255acb; background: #eaf1ff}
+.icona-box.teal {color: #008166; background: #e3f7ef}
+.icona-box.lilac {color: #7343c8; background: #f0ebff}
+.icona-box.amber {color: #aa6604; background: #fff3d4}
+.icona-box.orange {color: #c04c13; background: #ffede1}
+.opzioni h2 {margin: 4px 0 14px}
+.opzioni-grid {display: grid; grid-template-columns: 1fr 1fr; overflow: hidden}
+.opzione {display: flex; align-items: center; gap: 14px; padding: 16px 21px; min-width: 0}
+.opzione:nth-child(even) {border-left: 1px solid var(--line)}
+.opzione:nth-child(n+3) {border-top: 1px solid var(--line)}
+.opzione > .icona {color: #8394ae; margin-left: auto}
+.opzione:hover {background: #f8faff; color: var(--blue)}
+.opzione:hover > .icona {color: var(--blue)}
+.main .opzione:focus-visible {outline-offset: -3px}
+.main small {display: block; font-size: 13px; font-weight: 450; color: var(--muted); margin-top: 2px}
+.main .link-rimozione {margin: 14px 0 0 auto; color: var(--red); font-size: 13px; font-weight: 600}
+.ambito {font-size: 13px; color: var(--muted)}
+.badges-grid {display: grid; grid-template-columns: repeat(auto-fit,minmax(min(178px,100%),1fr)); gap: 12px}
+.badge-card {display: flex; gap: 8px; align-items: center; border: 1px solid var(--line); border-radius: 12px; padding: 11px 12px; font-size: 14px; font-weight: 600}
+.badge-icon {font-size: 24px}
+.empty-state {font-size: 14px; color: var(--muted)}
+@container opzioni (max-width: 850px) {
+  .stat-box,.stat-box + .stat-box {align-items: center; text-align: center; padding: 0; margin: 0}
+  .stat-box .icona-box {display: none}
+  .main .pedina {right: -3%}
+  .main .hero-profile {padding-right: 29%; column-gap: 19px}
+  .hero-avatar {width: 94px; height: 94px; font-size: 41px}
+}
+.main {container: opzioni / inline-size}
+@container opzioni (max-width: 660px) {
+  .main .card {padding: 19px}
+  .main .panel.active {gap: 14px}
+  .main .hero-profile {padding: 23px 20px; row-gap: 21px}
+  .main .pedina {right: -3%; height: auto; width: 40%; top: 0; mask-image: linear-gradient(0deg,transparent 0%,black 40%)}
+  .hero-avatar {width: 79px; height: 79px; font-size: 33px; border-width: 3px}
+  .cambia-avatar {width: 33px; height: 33px; font-size: 14px; right: -3px; bottom: -3px}
+  .hero-email {font-size: 14px; max-width: 74%}
+  .ritratto {grid-row: auto}
+  .nome-stato {max-width: 72%}
+  .azioni-hero {grid-column: 1/-1}
+  .azioni-hero button {width: 100%}
+  .stats-grid {grid-template-columns: repeat(3,minmax(0,1fr)); row-gap: 15px}
+  .stat-box:nth-child(4) {border: 0}
+  .opzioni-grid {grid-template-columns: 1fr}
+  .opzione {padding: 14px 17px}
+  .opzione:nth-child(even) {border-left: none}
+  .opzione + .opzione {border-top: 1px solid var(--line)}
+  .main h1 {font-size: 25px}
+}
+@container opzioni (max-width: 485px) {
+  .main .page-header {margin: 2px 4px 13px}
+  .main h1 {font-size: 22px}
+  .main #vediPubblico {padding: 8px 10px; gap: 5px; font-size: 13px; min-height: 38px}
+  .main .hero-profile {border-radius: 17px; column-gap: 15px; padding: 22px 18px 17px; min-height: auto}
+  .main .hero-name {font-size: 28px}
+  .main .pedina {width: 42%; max-width: 153px; top: 0; right: -5%}
+  .main .nome-stato {max-width: 71%}
+  .hero-email {font-size: 13px; max-width: none}
+  .main .status-row {font-size: 12px; gap: 5px}
+  #heroBio:not(:empty) {padding-left: 7px}
+  .main .card {padding: 17px 15px}
+  .main h2 {font-size: 18px}
+  .stats-grid {grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px 0}
+  .stat-box,.stat-box + .stat-box {text-align: left; align-items: start; padding-left: 44px}
+  .stat-box .icona-box,.stat-box + .stat-box .icona-box {display: grid; width: 34px; height: 34px; font-size: 16px; left: 0}
+  .stat-box:nth-child(1) {grid-column: span 2; background: #fff6de; padding: 11px; border-radius: 11px; flex-direction: row; align-items: center; justify-content: space-between}
+  .stat-box:nth-child(1) dt {padding-left: 37px; color: #83470b; font-weight: 650; font-size: 14px}
+  .stat-box:nth-child(1) .icona-box {background: none; left: 8px}
+  .stat-box + .stat-box {border: 0}
+  .stat-box dd {font-size: 21px}
+  .stat-box dt {font-size: 12px}
+  .opzioni h2 {margin-left: 5px}
+  .riga-titolo {margin-bottom: 13px}
+}
+@container opzioni (max-width: 344px) {
+  .main h1 {font-size: 20px}
+  .main #vediPubblico {font-size: 12px; padding-inline: 8px}
+  .hero-avatar {width: 65px; height: 65px}
+  .main .hero-name {font-size: 23px}
+  .main .pedina {display: none}
+  .main .nome-stato {max-width: none}
+  .main .hero-profile {padding-inline: 15px}
+  .main #heroBio {padding: 0; margin: 0; border: 0; flex-basis: 100%}
+  .main .sintesi h2 {font-size: 16px}
+}
+
+/* Moduli */
+#pageSubtitle,.card-subtitle,.main details p,.eccezioni-spettatori p {
+  margin-top: 8px; color: var(--muted); font-size: 15px; line-height: 1.55;
+}
+.main .form-grid {display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; margin-top: 21px}
+.main .gruppo,.main .inline-actions {margin-top: 25px; padding-top: 23px; border-top: 1px solid var(--line)}
+.main .inline-actions {flex-wrap: wrap; justify-content: flex-end; gap: 12px}
+.field {min-width: 0}
+.field.full {grid-column: 1/-1}
+.field label {font-size: 14px; font-weight: 650; display: block; margin-bottom: 7px}
+.field input,.main select {
+  border: 1px solid #c9d4e4; border-radius: 11px; color: var(--ink);
+  padding: 11px 13px; font-size: 16px; width: 100%; max-width: 100%; min-height: 46px; background: white;
+}
+.main select {cursor: pointer}
+.main .field small {margin-top: 7px}
+.main input:focus,.main select:focus {border-color: var(--blue)}
+.anteprima-nome,.info-email {
+  display: flex; align-items: center; gap: 15px; border-radius: 14px;
+  background: var(--pale); padding: 18px; margin: 20px 0;
+}
+.anteprima-nome strong,.info-email strong {font-size: 18px}
+.piccolo-avatar {flex: none; width: 50px; height: 50px; font-size: 21px; font-weight: 700}
+#contaNickname {float: right; font-size: 13px; color: var(--muted); font-weight: 500}
+.campo-password {position: relative}
+.campo-password input {padding-right: 48px}
+.main .rivela {
+  position: absolute; display: grid; place-items: center; top: 50%; transform: translateY(-50%);
+  right: 4px; height: 37px; width: 37px; border-radius: 8px; color: var(--muted);
+}
+.main .rivela[aria-pressed=true],.main .rivela:hover {color: var(--blue); background: #eaf1ff}
+.rivela[aria-pressed=true]::after {
+  content: ""; height: 2px; width: 21px; background: currentColor;
+  transform: rotate(45deg); position: absolute; box-shadow: 0 -2px #eaf1ff;
+}
+.main .avatar-status:not(:empty),.main .album-status:not(:empty),.main .confronto:not(:empty) {
+  margin-top: 15px; padding: 12px 15px; font-size: 14px; font-weight: 550; color: var(--ink); background: var(--pale); border-radius: 11px;
+}
+.main :is(.avatar-status,.album-status).error:not(:empty),.main .confronto:not(:empty),.warning {background: #fff1f2; color: var(--red)}
+.main :is(.avatar-status,.album-status,.confronto).success:not(:empty) {background: #e5f8ee; color: var(--green)}
+.main .danger-box h2,.danger-box h2 .icona {color: var(--red)}
+.warning {border-radius: 13px; padding: 18px; margin-top: 20px}
+.warning p {font-size: 15px; line-height: 1.6; margin-top: 7px; color: #682d3b}
+
+/* Resoconto e posta */
+.main #giocoResoconto,.main #preferenzaAccettaSpettatori {
+  background: #ecf2ff; padding: 10px 12px; min-width: 160px; color: var(--blue);
+  width: auto; font-size: 14px; font-weight: 650; border-color: #d3e2fe; min-height: 43px;
+}
+#statoResoconto {margin-block: 14px; color: var(--muted)}
+.rating,.cifre {border-radius: 15px; overflow: hidden; border: 1px solid var(--line)}
+.rating {
+  display: flex; justify-content: space-around; align-items: center; gap: 12px;
+  border-radius: 15px 15px 0 0; padding: 24px 18px; background: linear-gradient(110deg,#edf3fe,#f9fbff);
+}
+.rating span {font-weight: 600; color: #355286}
+.rating .icona {color: #a76b00; fill: #ffd357; font-size: 21px; margin: -4px 4px 0 0}
+.rating strong {display: block; font-size: 38px; letter-spacing: -.04em; font-weight: 750; line-height: 1.35}
+.anello {
+  width: 112px; aspect-ratio: 1; position: relative; display: grid; justify-items: center; align-content: center;
+  font-size: 13px; color: var(--muted); font-weight: 550; flex: none;
+}
+.anello strong {font-size: 24px; color: var(--ink)}
+.anello::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(#2c60e3 var(--percentuale),#dce6fa 0);
+  mask: radial-gradient(closest-side,transparent 80%,#000 82%);
+}
+.cifre {display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); border-radius: 0 0 15px 15px; border-top: none; text-align: center}
+.cifre > div {display: flex; flex-direction: column-reverse; gap: 3px; padding: 17px}
+.cifre > div + div {border-left: 1px solid var(--line)}
+.cifre dt {font-size: 14px; font-weight: 550; color: var(--muted)}
+.cifre dd {font-size: 27px; letter-spacing: -.035em; font-weight: 700; line-height: 1.2}
+.record {text-align: left; gap: 13px; border: none; border-radius: 0}
+.record > div {flex-direction: column; background: #fff5e3; border-radius: 14px; gap: 9px}
+.record > div + div {background: #e8f8f2; border: none}
+.record dt {color: #80460f}
+.record > div + div dt {color: #096551}
+.record .icona {margin: -3px 4px 0 0}
+.main details {margin-top: 15px}
+.main summary {font-weight: 600; color: var(--blue); font-size: 14px; cursor: pointer}
+#ultimeChat {color: var(--muted)}
+#ultimeChat a {display: flex; align-items: center; gap: 13px; padding: 15px 6px; border-top: 1px solid var(--line); color: var(--ink)}
+#ultimeChat a:hover {color: var(--blue); background: var(--pale)}
+#ultimeChat .piccolo-avatar {width: 43px; height: 43px; font-size: 18px}
+#ultimeChat small {margin-left: auto; flex: none}
+.non-letti {background: #eaf1ff; color: var(--blue); font-size: 12px; font-weight: 650; padding: 5px 9px; border-radius: 18px; flex: none}
+
+/* Preferenze */
+.riga-scelta {display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 16px; padding: 21px 0}
+label.riga-scelta {cursor: pointer}
+.riga-scelta + .riga-scelta {border-top: 1px solid var(--line)}
+.riga-scelta strong {font-size: 16px; font-weight: 650; line-height: 1.32}
+.riga-scelta small {font-size: 14px; margin-top: 5px}
+#formPreferenzeAudio .gruppo,#formPreferenzeAudio .inline-actions {margin-top: 0}
+#formPreferenzeAudio .inline-actions {background: none}
+.main #apriEccezioniSpettatori {margin: 0 0 20px auto}
+.main input[role="switch"] {
+  margin: 0; appearance: none; width: 50px; height: 29px; padding: 3px; border-radius: 18px;
+  background: #75839a; cursor: pointer; border: none;
+}
+.main input[role="switch"]::after {content: ""; display: block; width: 23px; height: 23px; border-radius: 50%; background: white; box-shadow: 0 1px 5px #11244441}
+.main input[role="switch"]:checked {background: var(--blue)}
+.main input[role="switch"]:checked::after {transform: translateX(21px)}
+@media (prefers-reduced-motion: no-preference) {
+  .main input[role="switch"]::after {transition: transform .12s}
+}
+@media (forced-colors: active) {
+  .main input[role="switch"] {appearance: auto}
+  .main input[role="switch"]::after {display: none}
+}
+
+/* Finestre di dialogo */
+.eccezioni-spettatori,.custom-modal-card {
+  width: min(94vw,540px); max-width: 95vw; max-height: 90vh; overflow: auto; color: var(--ink);
+  border: none; border-radius: 20px; padding: 24px; background: white; box-shadow: 0 18px 70px #11244436;
+}
+.eccezioni-spettatori::backdrop,.custom-modal-overlay {background: #0c19389c}
+.eccezioni-spettatori p {font-size: 14px}
+#chiudiEccezioniSpettatori {height: 38px; min-height: 38px; width: 38px; flex: none; font-size: 21px; padding: 0; color: var(--ink)}
+#formCercaSpettatore {margin-top: 18px}
+.ricerca-spettatori,.scelta-spettatore,.custom-modal-actions {display: flex; align-items: center; gap: 10px}
+#listaEccezioniSpettatori {list-style: none; padding: 0; margin-bottom: 0}
+.scelta-spettatore {justify-content: space-between; cursor: pointer; padding: 12px 4px; font-weight: 600; border-top: 1px solid var(--line)}
+.scelta-spettatore input {accent-color: var(--blue); width: 21px; height: 21px; cursor: pointer}
+.custom-modal-overlay {position: fixed; inset: 0; z-index: 500; display: grid; place-items: center}
+.custom-modal-card {text-align: center; width: min(94vw,460px)}
+.custom-modal-title {margin: 10px 0; font-size: 23px; letter-spacing: -.03em}
+.custom-modal-icon {align-items: center; justify-content: center; font-size: 32px}
+.custom-modal-message {font-size: 15px; color: var(--muted); line-height: 1.6}
+.custom-modal-actions {justify-content: center; flex-wrap: wrap; margin-top: 20px}
+.custom-modal-btn {display: inline-flex; cursor: pointer; background: var(--pale); color: var(--ink); font: inherit; font-weight: 650; border: none; border-radius: 11px; padding: 12px 18px}
+.custom-modal-btn.primary {background: var(--blue); color: white}
+.custom-modal-btn.danger {background: var(--red); color: white}
+@media (max-width: 500px) {
+  .eccezioni-spettatori,.custom-modal-card {padding: 20px 16px}
+}
+@container opzioni (max-width: 620px) {
+  .main .form-grid {grid-template-columns: minmax(0,1fr); gap: 15px}
+  .main .inline-actions .btn {width: 100%}
+  .main .inline-actions,.main .gruppo {margin-top: 18px; padding-top: 18px}
+  .main #giocoResoconto {width: 100%}
+  .main .riga-scelta {gap: 11px; padding-block: 20px}
+  .riga-scelta strong {font-size: 15px}
+  .riga-scelta small {font-size: 13px}
+  .main #preferenzaAccettaSpettatori {grid-column: 1/-1; width: 100%}
+  .rating {padding: 19px 10px}
+  .rating strong {font-size: 26px}
+  .rating span {font-size: 13px}
+  .rating .icona {font-size: 16px}
+  .anello {width: 92px; font-size: 12px}
+  .anello strong {font-size: 20px}
+  .cifre > div {padding: 13px 10px}
+  .cifre dd {font-size: 24px}
+  .cifre dt {font-size: 13px}
+  #pageSubtitle {font-size: 14px}
+  #ultimeChat a {gap: 8px; font-size: 14px}
+  #ultimeChat small {font-size: 12px}
+  #panel-messaggi .btn {width: 100%}
+}
+@container opzioni (max-width: 385px) {
+  .riga-scelta .icona-box {width: 34px; height: 34px; font-size: 16px}
+  .riga-scelta {align-items: start}
+  .riga-scelta input {align-self: start}
+  .non-letti {font-size: 11px; padding-inline: 8px}
+  .info-email strong {font-size: 15px}
+  .info-email,.anteprima-nome {padding: 13px; gap: 10px}
+  .record .icona {display: block; margin-block: 0 4px}
+}
+
+/* Avatar */
+#panel-avatar [hidden],#panel-foto [hidden] {display: none !important}
+.avatar-dropzone {
+  display: grid; justify-items: center; gap: 14px; padding: 28px 18px;
+  background: linear-gradient(145deg,#f3f7ff,#fbfcff);
+  border: 2px dashed #c3d3f0; border-radius: 16px; text-align: center;
+}
+.avatar-dropzone.dragover {background: #e6efff; border-color: var(--blue)}
+.avatar-preview-wrap {width: 122px; aspect-ratio: 1}
+.avatar-preview {
+  display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%;
+  border: 4px solid white; box-shadow: 0 0 0 1px var(--line),0 6px 18px #18345818;
+  background: #e3ecff; font-size: 46px; color: var(--blue); overflow: hidden;
+}
+.avatar-preview img {display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: cover}
+.avatar-select-area {display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 100%}
+.avatar-select-area > strong,.avatar-select-area > span {width: 100%}
+.avatar-select-area > strong {font-size: 17px; color: var(--ink); letter-spacing: -.02em}
+.avatar-select-area > span {margin: -5px 0 3px}
+.avatar-select-area > span,.avatar-help,.avatar-file-size {color: var(--muted); font-size: 13px}
+.avatar-select-btn,.avatar-delete-action,.avatar-change-btn,.avatar-save {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 43px;
+  padding: 10px 16px; background: white; border: 1px solid #c6d6f5; color: var(--blue);
+  border-radius: 11px; font-size: 14px; font-weight: 650; line-height: 1.3;
+}
+.avatar-select-btn:hover,.avatar-change-btn:hover {border-color: var(--blue); background: #eef4ff}
+.avatar-delete-action {color: var(--red); border-color: #efcdd2}
+.avatar-delete-action img,.album-delete-photo img {width: 19px; height: 19px; object-fit: contain}
+.avatar-delete-action:hover,.album-delete-photo:hover {background: #fff0f2}
+.avatar-file-info {
+  display: none; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 12px 14px; margin-top: 14px; background: var(--pale); border-radius: 12px;
+}
+.avatar-file-info.show {display: flex}
+.avatar-file-main {min-width: 0}
+.avatar-file-name {font-size: 14px; font-weight: 650; overflow: hidden; white-space: nowrap; text-overflow: ellipsis}
+.avatar-change-btn {flex: none; padding-inline: 12px; min-height: 38px; font-size: 13px}
+.avatar-save {margin-top: 18px; background: var(--blue); color: white; border: 0; padding-inline: 22px}
+.avatar-save:hover:enabled {background: #163eaa}
+.avatar-save:disabled,.avatar-delete-action:disabled {background: #e9eef6; color: var(--muted); cursor: not-allowed; opacity: 1}
+
+/* Album */
+.album-section + .album-section {border-top: 1px solid var(--line); margin-top: 24px; padding-top: 24px}
+.album-section-head {display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 16px}
+.album-section-title-wrap {min-width: 0}
+.album-section-title {display: flex; align-items: center; gap: 8px; margin: 0; font-size: 18px; letter-spacing: -.02em; color: var(--ink)}
+.album-section-title::before {
+  content: ""; flex: none; width: 21px; height: 21px; background: var(--blue);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black' fill='none' stroke-width='1.8'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cellipse cx='12' cy='12' rx='4' ry='9.5'/%3E%3Cpath d='M3 12h18'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.album-section + .album-section .album-section-title::before {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black' fill='none' stroke-width='1.9' stroke-linecap='round'%3E%3Crect x='4' y='10' width='16' height='11' rx='3'/%3E%3Cpath d='M7 10V7a5 5 0 0 1 10 0v3M12 14v3'/%3E%3C/svg%3E");
+}
+.album-section-description {margin: 5px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5}
+.album-counter {
+  flex: none; border-radius: 9px; background: #eaf1ff; color: var(--blue);
+  font-variant-numeric: tabular-nums; font-size: 13px; font-weight: 700; padding: 6px 11px;
+}
+.album-grid {display: grid; gap: 12px; grid-template-columns: repeat(5,minmax(0,1fr))}
+.album-photo-card,.album-add-card {position: relative; aspect-ratio: 1; min-width: 0; border-radius: 14px}
+.album-photo-card {overflow: hidden; background: var(--pale); border: 1px solid var(--line)}
+.album-photo-image {position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover}
+.album-photo-overlay {position: absolute; top: 8px; right: 8px}
+.album-delete-photo {
+  width: 38px; height: 38px; display: grid; place-items: center; border-radius: 11px;
+  background: white; color: var(--red); font-size: 22px; box-shadow: 0 2px 6px #10244430;
+}
+@media (hover: hover) and (pointer: fine) {
+  .album-photo-card:not(:hover,:focus-within) .album-photo-overlay {opacity: 0}
+}
+.album-add-card {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  gap: 9px; padding: 10px 4px; background: #f3f7ff; border: 2px dashed #c3d3f0; color: var(--blue);
+}
+.album-add-card:hover {background: #eaf1ff; border-color: var(--blue)}
+.album-add-icon {display: block; width: 34px; height: 34px; object-fit: contain}
+.album-add-fallback {font-size: 30px; line-height: 1}
+.album-add-text {font-weight: 650; font-size: 13px}
+.album-empty {grid-column: 2/-1; align-self: center; padding: 8px 14px; color: var(--muted); font-size: 14px}
+@media (max-width: 1040px) {
+  .album-grid {grid-template-columns: repeat(4,minmax(0,1fr))}
+}
+@media (max-width: 880px) {
+  .album-grid {grid-template-columns: repeat(3,minmax(0,1fr))}
+}
+@media (max-width: 500px) {
+  .album-grid {gap: 10px; grid-template-columns: repeat(2,minmax(0,1fr))}
+  .album-section-description,.album-empty {font-size: 13px}
+  .album-section-title {font-size: 16px; gap: 6px}
+  .album-counter {font-size: 12px; padding: 5px 9px}
+  .album-empty {padding-inline: 3px}
+  .avatar-dropzone {padding: 20px 10px; gap: 12px}
+  .avatar-preview-wrap {width: 104px}
+  .avatar-select-area > strong {font-size: 15px}
+  .avatar-save,.avatar-select-btn,.avatar-delete-action {width: 100%}
+  .avatar-select-area {width: 100%}
+  .avatar-file-info {padding: 9px 10px}
+}
