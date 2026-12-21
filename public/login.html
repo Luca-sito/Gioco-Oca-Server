@@ -6,284 +6,182 @@
 <title>Accedi - Giochi Società</title>
 
 <style>
-* {
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-}
-
-html,
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+html { background: #edf4ff }
 body {
-    width: 100%;
-    min-height: 100%;
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: clamp(18px, 4vw, 58px) 20px;
+  color: #122952;
+  background: radial-gradient(ellipse at 5% 0%, #d7e8ff, transparent 56%),
+              radial-gradient(ellipse at 95% 100%, #d9e7ff, transparent 55%), #f4f8ff;
+  font: 16px/1.5 "Segoe UI", system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
 }
-
-body {
-    margin: 0;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #101820;
-    color: #fff;
-}
-
-/* =========================================================
-   CONTENITORE LOGIN
-   ========================================================= */
-
 .scatola {
-    width: 340px;
-    max-width: calc(100vw - 30px);
-    padding: 36px;
-    background: #1e2a38;
-    border: 2px solid #ffd700;
-    border-radius: 14px;
+  --side: 45%;
+  --pad: clamp(30px, 5vw, 64px);
+  position: relative;
+  width: min(940px, 100%);
+  min-width: 0;
+  min-height: 592px;
+  padding: 48px var(--pad) 50px calc(min(423px, 45%) + var(--pad));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-radius: 30px;
+  background: white;
+  box-shadow: 0 24px 70px -24px #0f387943, 0 4px 12px #163c770a;
 }
-
-/* =========================================================
-   TITOLO
-   ========================================================= */
-
+.scatola::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--side);
+  border-radius: 30px 0 0 30px;
+  background:
+    url("/logo.png") 50% 63% / 89% auto no-repeat,
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20420%20610%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3Cpath%20id%3D%22star%22%20d%3D%22M0%20-12%20Q1%20-1%2011%200%20Q1%201%200%2012%20Q-1%201%20-11%200%20Q-1%20-1%200%20-12%22%2F%3E%3Cpath%20id%3D%22path%22%20d%3D%22M-23%2095H95C180%2095%20161%2017%20232%2017S309%20147%20373%20147H450%20M-35%20435H18C92%20435%2098%20587%20183%20587S247%20493%20321%20493S372%20565%20458%20565%22%2F%3E%3C%2Fdefs%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23a2d9ff%22%3E%3Cuse%20href%3D%22%23path%22%20opacity%3D%22.10%22%20stroke-width%3D%2244%22%20stroke-dasharray%3D%2243%204%22%2F%3E%3Cuse%20href%3D%22%23path%22%20opacity%3D%22.48%22%20stroke-width%3D%222.4%22%20stroke-dasharray%3D%225%207%22%2F%3E%3Ccircle%20cx%3D%22210%22%20cy%3D%22305%22%20r%3D%22189%22%20opacity%3D%22.2%22%2F%3E%3Ccircle%20cx%3D%22210%22%20cy%3D%22305%22%20r%3D%22208%22%20opacity%3D%22.14%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23ffd353%22%3E%3Cuse%20href%3D%22%23star%22%20x%3D%22189%22%20y%3D%22100%22%2F%3E%3Cuse%20href%3D%22%23star%22%20x%3D%2241%22%20y%3D%22346%22%2F%3E%3Cuse%20href%3D%22%23star%22%20x%3D%22369%22%20y%3D%22446%22%2F%3E%3Ccircle%20cx%3D%2251%22%20cy%3D%22161%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22211%22%20cy%3D%22527%22%20r%3D%223%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23d5faff%22%3E%3Cuse%20href%3D%22%23star%22%20x%3D%22278%22%20y%3D%2265%22%2F%3E%3Cuse%20href%3D%22%23star%22%20x%3D%22124%22%20y%3D%22500%22%2F%3E%3Cuse%20href%3D%22%23star%22%20x%3D%22384%22%20y%3D%22246%22%2F%3E%3Ccircle%20cx%3D%22322%22%20cy%3D%22162%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%2251%22%20cy%3D%22547%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%2285%22%20cy%3D%2251%22%20r%3D%223%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(89%2095)%20rotate(-17)%22%3E%3Crect%20x%3D%22-28%22%20y%3D%22-25%22%20width%3D%2256%22%20height%3D%2259%22%20rx%3D%2213%22%20fill%3D%22%23062d89%22%20opacity%3D%22.6%22%2F%3E%3Crect%20x%3D%22-28%22%20y%3D%22-28%22%20width%3D%2256%22%20height%3D%2259%22%20rx%3D%2213%22%20fill%3D%22%239fcaff%22%2F%3E%3Crect%20x%3D%22-28%22%20y%3D%22-30%22%20width%3D%2256%22%20height%3D%2255%22%20rx%3D%2213%22%20fill%3D%22%23fff%22%2F%3E%3Cg%20fill%3D%22%231d51bb%22%3E%3Ccircle%20cy%3D%22-2%22%20r%3D%225%22%2F%3E%3Ccircle%20cx%3D%22-14%22%20cy%3D%22-16%22%20r%3D%225%22%2F%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%2212%22%20r%3D%225%22%2F%3E%3Ccircle%20cx%3D%22-14%22%20cy%3D%2212%22%20r%3D%225%22%2F%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%22-16%22%20r%3D%225%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(326%20495)%20rotate(15)%22%3E%3Crect%20x%3D%22-30%22%20y%3D%22-23%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%2214%22%20fill%3D%22%23062d89%22%20opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22-30%22%20y%3D%22-28%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%2214%22%20fill%3D%22%23eb9205%22%2F%3E%3Crect%20x%3D%22-30%22%20y%3D%22-31%22%20width%3D%2260%22%20height%3D%2257%22%20rx%3D%2214%22%20fill%3D%22%23ffd038%22%2F%3E%3Cg%20fill%3D%22%23693b09%22%3E%3Ccircle%20cy%3D%22-3%22%20r%3D%225.6%22%2F%3E%3Ccircle%20cx%3D%22-15%22%20cy%3D%22-17%22%20r%3D%225.6%22%2F%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2211%22%20r%3D%225.6%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat,
+    radial-gradient(ellipse at 47% 47%, #2f98f9, #1352c6 56%, #08297d);
+}
 h1 {
-    margin: 0 0 24px;
-    color: #ffd700;
-    text-align: center;
-    font-size: 22px;
-    line-height: 1.2;
+  margin: 0 0 26px;
+  color: #0c2450;
+  font-size: clamp(1.9rem, 3.4vw, 2.25rem);
+  line-height: 1.16;
+  font-weight: 700;
+  letter-spacing: -.042em;
+  text-wrap: balance;
 }
-
-/* =========================================================
-   GOOGLE
-   ========================================================= */
-
-.google-btn {
-    width: 100%;
-    height: 44px;
-    margin: 0;
-    padding: 0 14px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-
-    border: 1px solid #d9d9d9;
-    border-radius: 8px;
-
-    background: #fff;
-    color: #222;
-
-    font-size: 14px;
-    font-weight: bold;
-
-    cursor: pointer;
-    transition: background 0.2s, box-shadow 0.2s;
-}
-
-.google-btn:hover {
-    background: #f5f5f5;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-}
-
-.google-btn:active {
-    transform: translateY(1px);
-}
-
-.google-btn:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-}
-
-.google-icon {
-    width: 20px;
-    height: 20px;
-    flex: 0 0 20px;
-    display: block;
-}
-
-/* =========================================================
-   LINEA SOTTO GOOGLE
-   SOLO LINEA, SENZA "OPPURE"
-   ========================================================= */
-
-.linea-separatrice {
-    width: 100%;
-    height: 1px;
-    margin: 20px 0 6px;
-    background: #3b4652;
-}
-
-/* =========================================================
-   LABEL
-   ========================================================= */
-
+section h1 { font-size: clamp(1.7rem, 3.3vw, 2.1rem) }
 label {
-    display: block;
-    margin: 14px 0 6px;
-
-    color: #ccc;
-
-    font-size: 13px;
-    font-weight: bold;
+  display: block;
+  margin-bottom: 6px;
+  font-size: .9rem;
+  font-weight: 650;
 }
-
-/* =========================================================
-   INPUT
-   ========================================================= */
-
+input, button, .bottone {
+  font: inherit;
+  color: inherit;
+  width: 100%;
+  border-radius: 12px;
+  min-height: 48px;
+  padding: 10px 14px;
+  transition: background-color .15s, border-color .15s, box-shadow .15s;
+}
 input {
-    width: 100%;
-    height: 36px;
-    padding: 0 11px;
-
-    border: none;
-    border-radius: 8px;
-    outline: none;
-
-    background: #101820;
-    color: #fff;
-
-    font-size: 14px;
+  display: block;
+  margin: 0 0 17px;
+  padding-left: 46px;
+  border: 1px solid #c9d6e8;
+  background: #f9fbff var(--icon) 15px center / 20px no-repeat;
 }
-
-input::placeholder {
-    color: #647181;
-}
-
+input[type=email] { --icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%236882a5%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%222%22%20y%3D%224.5%22%20width%3D%2220%22%20height%3D%2215%22%20rx%3D%223%22%2F%3E%3Cpath%20d%3D%22m3%206%209%207%209-7%22%2F%3E%3C%2Fsvg%3E") }
+input[type=password] { --icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%236882a5%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%224%22%20y%3D%2210%22%20width%3D%2216%22%20height%3D%2211%22%20rx%3D%222.4%22%2F%3E%3Cpath%20d%3D%22M7%2010V7a5%205%200%201%201%2010%200v3M12%2014v3%22%2F%3E%3C%2Fsvg%3E") }
+#nickname { --icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%236882a5%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%227.5%22%20r%3D%224%22%2F%3E%3Cpath%20d%3D%22M4.5%2021a7.5%206.5%200%200%201%2015%200%22%2F%3E%3C%2Fsvg%3E") }
+input::placeholder { color: #667995; opacity: 1 }
 input:focus {
-    outline: 1px solid #ffd700;
+  outline: none;
+  border-color: #2163e2;
+  background-color: white;
+  box-shadow: 0 0 0 4px #236af51a;
 }
-
-/* =========================================================
-   BOTTONE ACCEDI
-   ========================================================= */
-
-#btnAccedi {
-    width: 100%;
-    height: 40px;
-
-    margin-top: 22px;
-    padding: 0 13px;
-
-    border: none;
-    border-radius: 8px;
-
-    background: #ffd700;
-    color: #111;
-
-    font-size: 15px;
-    font-weight: bold;
-
-    cursor: pointer;
-
-    transition: background 0.2s, transform 0.1s;
+button, .bottone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  background: #ffcb32;
+  color: #102647;
+  border: 1px solid #f6b510;
+  box-shadow: 0 3px #e89e05;
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: 750;
 }
-
-#btnAccedi:hover {
-    background: #ffaa00;
+#btnAccedi, form button { margin-top: 8px }
+form button { margin-top: 25px }
+button:hover, .bottone:hover { background-color: #ffd655 }
+button:active, .bottone:active { transform: translateY(1px) }
+button:disabled { opacity: .63; cursor: default; transform: none }
+.google-btn, .registrati-btn {
+  background: white;
+  box-shadow: none;
+  border-color: #c9d6e8;
+  font-weight: 650;
 }
-
-#btnAccedi:active {
-    transform: translateY(1px);
-}
-
-#btnAccedi:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-}
-
-/* =========================================================
-   ERRORE
-   ========================================================= */
-
-.errore {
-    min-height: 16px;
-    margin-top: 12px;
-
-    color: #ff6b6b;
-
-    font-size: 13px;
-    text-align: center;
-    line-height: 1.3;
-}
-
-/* =========================================================
-   LINEA CON "OPPURE"
-   ========================================================= */
-
+.google-icon, .google-btn svg { width: 21px; height: 21px; flex: none }
+.google-btn:hover { background: #f6f9ff; border-color: #9eb4d2 }
+.registrati-btn { color: #124dc7; border-color: #95b6f2; font-weight: 700 }
+.registrati-btn:hover { background: #f0f6ff; border-color: #2561d4 }
+.linea-separatrice, .linea-oppure span { height: 1px; background: #dfe7f3 }
+.linea-separatrice { margin: 24px 0 }
 .linea-oppure {
-    width: 100%;
-
-    display: flex;
-    align-items: center;
-
-    gap: 10px;
-
-    margin: 19px 0 0;
-
-    color: #888;
-
-    font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 20px 0 16px;
+  color: #5a6e8c;
+  font-size: .85rem;
 }
-
-.linea-oppure span {
-    flex: 1;
-    height: 1px;
-    background: #3b4652;
+.linea-oppure span { flex: 1 }
+.linea-oppure b { font-weight: 500 }
+a, .link-testo { color: #144fc5; font-weight: 700; text-underline-offset: 3px }
+.link-sotto, .link-testo, .piccolo { font-size: .92rem; text-align: center }
+.link-sotto { margin-top: 24px; color: #485e7d }
+.link-testo {
+  padding: 8px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  margin-top: 12px;
 }
-
-.linea-oppure b {
-    color: #888;
-    font-size: 12px;
-    font-weight: normal;
-    white-space: nowrap;
+.link-testo:hover { background: #f2f6ff; text-decoration: underline }
+a:focus-visible, button:focus-visible { outline: 3px solid #2561d4; outline-offset: 4px }
+p, .errore { overflow-wrap: anywhere }
+p { color: #3e5374 }
+.avviso, .errore:not(:empty) {
+  padding: 12px 14px;
+  background: #eff6ff;
+  color: #1043a2;
+  border-radius: 10px;
+  font-size: .92rem;
 }
-
-/* =========================================================
-   BOTTONE REGISTRATI
-   ========================================================= */
-
-.registrati-btn {
-    width: 100%;
-    height: 40px;
-
-    margin-top: 14px;
-    padding: 0 13px;
-
-    border: 1px solid #ffd700;
-    border-radius: 8px;
-
-    background: transparent;
-    color: #ffd700;
-
-    font-size: 15px;
-    font-weight: bold;
-
-    cursor: pointer;
-
-    transition: background 0.2s, color 0.2s, transform 0.1s;
+.errore:not(:empty), .problema { margin-top: 18px; color: #a11b31; background: #fff1f2 }
+.errore:empty, .avviso:empty, .piccolo:empty { display: none }
+@media (max-width: 800px) {
+  body { padding: 18px 12px }
+  .scatola {
+    --pad: clamp(18px, 6vw, 36px);
+    width: min(464px, 100%);
+    min-height: 0;
+    padding: 0 var(--pad) 28px;
+    border-radius: 22px;
+  }
+  .scatola::before {
+    position: static;
+    width: auto;
+    height: 106px;
+    margin: 0 calc(-1 * var(--pad)) 24px;
+    border-radius: 22px 22px 0 0;
+    background-size: 154px auto, 0, auto;
+    background-position: center 30%, center, center;
+  }
+  h1, section h1 { font-size: clamp(1.48rem, 6.7vw, 1.8rem); margin-bottom: 20px }
+  input { margin-bottom: 14px }
+  .linea-separatrice { margin: 18px 0 }
+  .linea-oppure { margin: 16px 0 12px }
+  .link-sotto { margin-top: 20px }
 }
-
-.registrati-btn:hover {
-    background: rgba(255, 215, 0, 0.08);
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none }
 }
-
-.registrati-btn:active {
-    transform: translateY(1px);
-}
-
-/* =========================================================
-   MOBILE
-   ========================================================= */
-
-@media (max-width: 420px) {
-
-    .scatola {
-        width: 340px;
-        max-width: calc(100vw - 24px);
-        padding: 30px 24px;
-    }
-
+@media (forced-colors: active) {
+  input { padding-left: 12px }
 }
 </style>
 <script defer src="/natale/inverno.js?v=1"></script>

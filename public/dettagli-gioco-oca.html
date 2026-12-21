@@ -5,13 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gioco dell’Oca – Dettagli del gioco | Giochi Società</title>
   <meta name="description" content="Raggiungi la casella 63 con un tiro esatto. Se la superi, torna indietro dei punti in eccesso.">
-  <link rel="stylesheet" href="dettagli.css?v=1">
-  <script defer src="dettagli.js?v=1"></script>
+  <link rel="stylesheet" href="dettagli.css?v=2">
+  <script defer src="dettagli.js?v=2"></script>
 </head>
 <body class="oca">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
-  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
   <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 3h12v5c0 5-3 8-6 8S6 13 6 8zm0 2H2c0 5 2 7 5 7m11-7h4c0 5-2 7-5 7M12 16v4m-5 1h10"/><path fill="currentColor" stroke="none" d="m12 5 1 2.2 2.4.3-1.8 1.7.5 2.5L12 10.5l-2.1 1.2.5-2.5-1.8-1.7L11 7.2Z"/></symbol>
   <symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="9" r="7"/><path d="m7 14-2 8 7-4 7 4-2-8M9 9l2 2 4-4"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 11V6a3 3 0 0 0-3-3H5a3 3 0 0 0-3 3v9l4-3h3"/><path d="M21 21l-4-3h-5a3 3 0 0 1-3-3v-4a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v6z"/></symbol>
@@ -26,38 +25,15 @@
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
   <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
   <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></symbol>
 </svg>
 <header class="barra">
   <div class="barra-interno">
     <a class="marchio" href="https://solfriniluca1.wixstudio.com/giochisocieta/" target="_top">
-      <svg viewBox="0 0 48 48" aria-hidden="true">
-        <g transform="rotate(13 30 18)" fill="#152342">
-          <rect x="15" y="3" width="30" height="30" rx="8"/>
-          <circle cx="37" cy="11" r="2.8" fill="white"/>
-        </g>
-        <g transform="rotate(-13 19 28)" fill="#152342">
-          <rect x="3" y="12" width="32" height="32" rx="8" fill="#ffce49" stroke="white" stroke-width="2.5"/>
-          <circle cx="12.5" cy="21.5" r="2.7"/><circle cx="25.5" cy="34.5" r="2.7"/><circle cx="19" cy="28" r="2.7"/>
-        </g>
-      </svg>
+      <img src="logo.png" width="86" height="64" alt="" decoding="async">
       <span>Giochi Società</span>
     </a>
-    <nav class="testata-azioni" aria-label="Navigazione">
-      <details id="cambiaGioco">
-        <summary><svg class="icona" aria-hidden="true"><use href="#i-grid"></use></svg> <span>Cambia gioco</span><svg class="icona" aria-hidden="true"><use href="#i-down"></use></svg></summary>
-        <div class="giochi">
-          <a href="dettagli-gioco-oca.html" aria-current="page"><span class="punto oca"></span>Gioco dell’Oca<svg class="icona" aria-hidden="true"><use href="#i-check"></use></svg></a>
-          <a href="Dama/dettagli-dama.html"><span class="punto dama"></span>Dama italiana</a>
-          <a href="Othello/dettagliothello.html"><span class="punto othello"></span>Othello</a>
-          <a href="Scacchi/dettagli-scacchi.html"><span class="punto scacchi"></span>Scacchi</a>
-          <a href="Scopa/dettagli-scopa.html"><span class="punto scopa"></span>Scopa</a>
-          <a href="dettagli-cluedo.html"><span class="punto cluedo"></span>Cluedo</a>
-        </div>
-      </details>
-      <a class="gioca" href="stanze.html" target="_top" aria-label="Gioca a Gioco dell’Oca">Gioca <svg class="icona" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
-    </nav>
+    <a class="gioca" href="stanze.html" target="_top" aria-label="Gioca a Gioco dell’Oca">Gioca <svg class="icona" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
   </div>
 </header>
 <main>

@@ -1,5 +1,4 @@
 (() => {
-  const gioco = document.getElementById("cambiaGioco");
   const pulsante = document.getElementById("apriIndice");
   const indice = document.getElementById("indiceGuida");
   const ricerca = document.getElementById("cercaRegola");
@@ -23,25 +22,19 @@
   function mostraIndice(aperto) {
     pulsante.setAttribute("aria-expanded", String(aperto));
     indice.classList.toggle("aperto", aperto);
-    if (aperto) gioco.open = false;
   }
 
   pulsante.addEventListener("click", () => mostraIndice(!indice.classList.contains("aperto")));
   mobile.addEventListener("change", () => mostraIndice(false));
   document.addEventListener("click", evento => {
-    if (!gioco.contains(evento.target)) gioco.open = false;
     if (!strumenti.contains(evento.target)) mostraIndice(false);
   });
   document.addEventListener("focusin", evento => {
-    if (!gioco.contains(evento.target)) gioco.open = false;
     if (!strumenti.contains(evento.target)) mostraIndice(false);
   });
   document.addEventListener("keydown", evento => {
     if (evento.key !== "Escape") return;
-    if (gioco.open) {
-      gioco.open = false;
-      gioco.querySelector("summary").focus();
-    } else if (indice.classList.contains("aperto")) {
+    if (indice.classList.contains("aperto")) {
       mostraIndice(false);
       pulsante.focus();
     }

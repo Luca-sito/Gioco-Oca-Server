@@ -25,9 +25,8 @@ body {
 h1,h2,p,ul,ol,figure {margin: 0}
 h1,h2 {line-height: 1.18; letter-spacing: -.032em}
 a {color: inherit; text-decoration: none}
-button,input,summary {font: inherit; color: inherit; min-width: 0}
-button {border: none; background: none; padding: 0}
-button,summary {cursor: pointer}
+button,input {font: inherit; color: inherit; min-width: 0}
+button {border: none; background: none; padding: 0; cursor: pointer}
 button:disabled {opacity: .6; cursor: default}
 :focus-visible {outline: 3px solid #3377ee; outline-offset: 3px}
 .icona {
@@ -36,35 +35,19 @@ button:disabled {opacity: .6; cursor: default}
 }
 .barra-interno,main,.footer {width: min(1120px,94%); margin-inline: auto}
 .barra {position: relative; z-index: 4; background: white; border-bottom: 1px solid var(--linea)}
-.barra-interno,.marchio,.testata-azioni,.gioca,summary,.giochi a,.etichetta,.dati,.dati li,
+.barra-interno,.marchio,.gioca,.etichetta,.dati,.dati li,
 .comandi,.ricerca,.indice a,.sezione h2,.footer,.footer a {
   display: flex; align-items: center; gap: 9px;
 }
 .barra-interno {min-height: 74px; justify-content: space-between}
-.marchio {font-size: 22px; font-weight: 800; letter-spacing: -.045em; line-height: 1; flex: none}
-.marchio svg {width: 43px; height: 43px}
-.testata-azioni {gap: 23px; font-size: 14px; font-weight: 650}
+.marchio {gap: 4px; font-size: 22px; font-weight: 800; letter-spacing: -.045em; line-height: 1; flex: none}
+.marchio img {display: block; width: 86px; height: 64px; object-fit: cover; object-position: center 38%}
+.barra .gioca {font-size: 14px}
 .gioca {
   background: var(--oro); color: var(--ink); border-radius: 12px; padding: 10px 20px;
   min-height: 44px; font-weight: 700; justify-content: center;
 }
 .gioca:hover {background: #ffca33}
-#cambiaGioco {position: relative}
-summary {list-style: none; min-height: 44px; color: #354763}
-summary::-webkit-details-marker {display: none}
-summary .icona:last-child {width: 16px}
-summary:hover,details[open] summary {color: var(--brand)}
-details[open] summary .icona:last-child {transform: rotate(180deg)}
-.giochi {
-  position: absolute; top: calc(100% + 8px); right: 0; padding: 7px;
-  width: 228px; background: white; border-radius: 15px; border: 1px solid var(--linea);
-  box-shadow: 0 10px 36px #0f244629;
-}
-.giochi a {gap: 12px; padding: 10px 13px; border-radius: 10px}
-.giochi a:hover {background: var(--chiaro)}
-.giochi a[aria-current] {background: var(--pallido); color: var(--brand)}
-.giochi .icona {margin-left: auto}
-.punto {width: 10px; height: 10px; border-radius: 50%; background: var(--brand)}
 .copertina {
   position: relative; margin: 24px auto; isolation: isolate; overflow: hidden;
   padding: 32px 42% 33px 4%; border-radius: 24px; color: white;
@@ -201,9 +184,8 @@ mark {background: #ffe085; color: #232c40; border-radius: 3px}
 }
 @media (max-width: 800px) {
   .barra-interno {min-height: 65px}
-  .marchio {font-size: 19px; gap: 6px}
-  .marchio svg {width: 36px; height: 36px}
-  .testata-azioni {gap: 14px}
+  .marchio {font-size: 19px; gap: 2px}
+  .marchio img {width: 74px; height: 56px}
   .gioca {padding-inline: 15px; min-height: 40px}
   .copertina {margin-block: 16px 10px; padding: 27px 36% 25px 4%; border-radius: 20px}
   .copertina p {font-size: 16px}
@@ -225,7 +207,7 @@ mark {background: #ffe085; color: #232c40; border-radius: 3px}
 @media (max-width: 620px) {
   :root {--spazio: 18px}
   .barra-interno,main,.footer {width: calc(100% - 28px)}
-  .testata-azioni {font-size: 13px}
+  .barra .gioca {font-size: 13px}
   .gioca {padding: 8px 13px; gap: 6px}
   .copertina {padding: 23px 20px; margin-top: 14px; border-radius: 18px}
   .illustrazione {top: 3px; right: -6px; transform: none; height: auto; width: 43%; max-width: 211px; mask-image: linear-gradient(to top,transparent,#000 17%)}
@@ -246,11 +228,6 @@ mark {background: #ffe085; color: #232c40; border-radius: 3px}
   .footer {align-items: start; font-size: 13px}
 }
 @media (max-width: 490px) {
-  .marchio span {width: 62px; font-size: 16px; line-height: 1.03}
-  .testata-azioni {gap: 12px}
-  summary {gap: 5px}
-  summary .icona:first-child {display: none}
-  .giochi {right: -45px}
   #apriIndice {padding-inline: 13px; font-size: 14px; gap: 6px}
   .illustrazione {width: 41%; right: -4%; top: 7px}
   h1 {width: 70%; font-size: clamp(26px,7vw,32px); margin-block: 8px 17px}
@@ -262,10 +239,9 @@ mark {background: #ffe085; color: #232c40; border-radius: 3px}
 @media (max-width: 389px) {
   :root {--spazio: 15px}
   .barra-interno,main,.footer {width: calc(100% - 20px)}
-  .testata-azioni {gap: 8px}
+  .marchio {font-size: 17px}
   .gioca {padding-inline: 11px}
-  .testata-azioni .gioca .icona {display: none}
-  .giochi {right: -54px}
+  .barra .gioca .icona {display: none}
   .dati li .icona {display: none}
   .dati li:first-child .icona {display: inline-block}
   .dati li + li {padding-left: 7px; margin-left: 7px}
