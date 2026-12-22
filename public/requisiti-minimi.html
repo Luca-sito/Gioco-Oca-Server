@@ -1,723 +1,68 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Requisiti Minimi | Giochi Società</title>
-
-<style>
-    * {
-        box-sizing: border-box;
-    }
-
-    :root {
-        --verde: #178861;
-        --verde-scuro: #106d4d;
-        --verde-hover: #147954;
-        --verde-chiaro: #eaf7f1;
-        --verde-soft: #f3faf7;
-
-        --testo: #17222b;
-        --testo-2: #55636e;
-        --testo-3: #8b97a1;
-
-        --sfondo: #eef2f5;
-        --superficie: #ffffff;
-        --superficie-2: #f8fafb;
-
-        --bordo: #e1e7eb;
-        --bordo-soft: #edf1f4;
-
-        --ombra-leggera:
-            0 2px 8px rgba(20, 31, 40, 0.05);
-
-        --ombra-media:
-            0 12px 35px rgba(20, 31, 40, 0.08);
-    }
-
-    html,
-    body {
-        width: 100%;
-        min-height: 100%;
-        margin: 0;
-        padding: 0;
-
-        background:
-            linear-gradient(
-                180deg,
-                #f5f7f9 0%,
-                #eef2f5 100%
-            );
-
-        color: var(--testo);
-
-        font-family:
-            Inter,
-            system-ui,
-            -apple-system,
-            BlinkMacSystemFont,
-            "Segoe UI",
-            Arial,
-            Helvetica,
-            sans-serif;
-
-        line-height: 1.65;
-    }
-
-    body {
-        min-height: 100vh;
-    }
-
-    a {
-        color: inherit;
-    }
-
-    /* =========================================================
-       CONTENITORE
-       ========================================================= */
-
-    .pagina-requisiti {
-        width: 100%;
-        min-height: 100vh;
-
-        padding:
-            38px 22px 70px;
-    }
-
-    .contenitore {
-        width: min(100%, 980px);
-
-        margin: 0 auto;
-    }
-
-    /* =========================================================
-       HEADER
-       ========================================================= */
-
-    .intestazione {
-        position: relative;
-
-        padding:
-            30px 32px 29px;
-
-        margin-bottom: 22px;
-
-        border: 1px solid var(--bordo);
-
-        border-radius: 22px;
-
-        background:
-            linear-gradient(
-                135deg,
-                #ffffff 0%,
-                #f9fbfc 100%
-            );
-
-        box-shadow: var(--ombra-media);
-
-        overflow: hidden;
-    }
-
-    .intestazione::before {
-        content: "";
-
-        position: absolute;
-
-        left: 0;
-        top: 0;
-
-        width: 100%;
-        height: 4px;
-
-        background:
-            linear-gradient(
-                90deg,
-                var(--verde),
-                #2a9f78
-            );
-    }
-
-    .intestazione-etichetta {
-        margin-bottom: 8px;
-
-        color: var(--verde);
-
-        font-size: 11px;
-        font-weight: 800;
-
-        letter-spacing: 1.25px;
-
-        text-transform: uppercase;
-    }
-
-    .intestazione h1 {
-        margin: 0;
-
-        color: var(--testo);
-
-        font-size: clamp(28px, 4vw, 36px);
-
-        line-height: 1.15;
-
-        font-weight: 850;
-
-        letter-spacing: -0.8px;
-    }
-
-    .intestazione p {
-        margin: 10px 0 0;
-
-        color: var(--testo-3);
-
-        font-size: 13px;
-    }
-
-    .intestazione-sottotitolo {
-        max-width: 700px;
-
-        margin-top: 12px;
-
-        color: var(--testo-2);
-
-        font-size: 14px;
-
-        line-height: 1.6;
-    }
-
-    /* =========================================================
-       INDICE
-       ========================================================= */
-
-    .indice {
-        margin-bottom: 22px;
-
-        padding: 24px 26px;
-
-        border: 1px solid var(--bordo);
-
-        border-radius: 18px;
-
-        background: rgba(255, 255, 255, 0.94);
-
-        box-shadow: var(--ombra-leggera);
-    }
-
-    .indice-header {
-        display: flex;
-        align-items: center;
-        gap: 11px;
-
-        margin-bottom: 16px;
-    }
-
-    .indice-icona {
-        width: 36px;
-        height: 36px;
-        min-width: 36px;
-
-        display: flex;
-        align-items: center;
-        justify-content: center;
-
-        border-radius: 10px;
-
-        background: var(--verde-chiaro);
-        color: var(--verde);
-
-        font-size: 17px;
-    }
-
-    .indice h2 {
-        margin: 0;
-
-        color: var(--testo);
-
-        font-size: 17px;
-        font-weight: 800;
-    }
-
-    .indice ol {
-        margin: 0;
-        padding-left: 21px;
-
-        columns: 2;
-        column-gap: 42px;
-    }
-
-    .indice li {
-        break-inside: avoid;
-
-        margin-bottom: 8px;
-
-        padding-left: 2px;
-
-        color: var(--testo-2);
-
-        font-size: 13px;
-    }
-
-    .indice a {
-        color: var(--testo-2);
-
-        text-decoration: none;
-
-        transition:
-            color 0.18s ease;
-    }
-
-    .indice a:hover {
-        color: var(--verde);
-    }
-
-    /* =========================================================
-       CONTENUTO
-       ========================================================= */
-
-    .contenuto {
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-    }
-
-    section {
-        scroll-margin-top: 20px;
-
-        padding: 27px 29px;
-
-        border: 1px solid var(--bordo);
-
-        border-radius: 18px;
-
-        background: rgba(255, 255, 255, 0.96);
-
-        box-shadow: var(--ombra-leggera);
-    }
-
-    .titolo-sezione {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-
-        margin-bottom: 15px;
-    }
-
-    .titolo-sezione-numero {
-        width: 34px;
-        height: 34px;
-        min-width: 34px;
-
-        display: flex;
-        align-items: center;
-        justify-content: center;
-
-        border-radius: 10px;
-
-        background: var(--verde-chiaro);
-        color: var(--verde);
-
-        font-size: 12px;
-        font-weight: 800;
-    }
-
-    section h2 {
-        margin: 0;
-
-        color: var(--testo);
-
-        font-size: 19px;
-        line-height: 1.3;
-
-        font-weight: 800;
-
-        letter-spacing: -0.25px;
-    }
-
-    section p {
-        margin:
-            0 0 13px;
-
-        color: var(--testo-2);
-
-        font-size: 14px;
-
-        line-height: 1.75;
-    }
-
-    section p:last-child {
-        margin-bottom: 0;
-    }
-
-    section ul,
-    section ol {
-        margin:
-            9px 0 0;
-
-        padding-left: 21px;
-    }
-
-    section li {
-        margin-bottom: 9px;
-
-        color: var(--testo-2);
-
-        font-size: 14px;
-
-        line-height: 1.7;
-    }
-
-    section li:last-child {
-        margin-bottom: 0;
-    }
-
-    strong {
-        color: var(--testo);
-    }
-
-    /* =========================================================
-       BOX EVIDENZA
-       ========================================================= */
-
-    .box-evidenza {
-        margin-top: 18px;
-
-        padding: 16px 18px;
-
-        border:
-            1px solid #ccebdd;
-
-        border-radius: 14px;
-
-        background:
-            linear-gradient(
-                135deg,
-                #f2fbf7 0%,
-                #ebf8f2 100%
-            );
-
-        color: #346d58;
-
-        font-size: 13px;
-
-        line-height: 1.65;
-    }
-
-    /* =========================================================
-       TABELLA
-       ========================================================= */
-
-    .contenitore-tabella {
-        width: 100%;
-
-        margin-top: 16px;
-
-        overflow-x: auto;
-
-        border:
-            1px solid var(--bordo);
-
-        border-radius: 14px;
-
-        background: var(--superficie);
-
-        -webkit-overflow-scrolling: touch;
-    }
-
-    .tabella {
-        width: 100%;
-
-        border-collapse: collapse;
-
-        font-size: 13px;
-    }
-
-    .tabella th,
-    .tabella td {
-        padding:
-            13px 15px;
-
-        border-bottom:
-            1px solid var(--bordo-soft);
-
-        text-align: left;
-
-        vertical-align: top;
-    }
-
-    .tabella th {
-        background:
-            linear-gradient(
-                180deg,
-                #f3faf7 0%,
-                #edf7f3 100%
-            );
-
-        color: var(--verde-scuro);
-
-        font-size: 12px;
-
-        font-weight: 800;
-    }
-
-    .tabella td {
-        color: var(--testo-2);
-
-        background: #ffffff;
-    }
-
-    .tabella tr:last-child td {
-        border-bottom: none;
-    }
-
-    .tabella tr:nth-child(even) td {
-        background: #fbfcfd;
-    }
-
-    /* =========================================================
-       AZIONI FINALI
-       ========================================================= */
-
-    .azioni-finali {
-        display: flex;
-        justify-content: flex-start;
-
-        margin-top: 2px;
-    }
-
-    .link-home {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-
-        min-height: 44px;
-
-        padding: 0 18px;
-
-        border-radius: 11px;
-
-        background: var(--verde);
-
-        color: #ffffff;
-
-        text-decoration: none;
-
-        font-size: 13px;
-        font-weight: 750;
-
-        box-shadow:
-            0 5px 14px rgba(23, 136, 97, 0.17);
-
-        transition:
-            background 0.18s ease,
-            transform 0.18s ease,
-            box-shadow 0.18s ease;
-    }
-
-    .link-home:hover {
-        background: var(--verde-scuro);
-
-        transform: translateY(-1px);
-
-        box-shadow:
-            0 8px 18px rgba(23, 136, 97, 0.21);
-    }
-
-    .link-home:active {
-        transform: scale(0.98);
-    }
-
-    /* =========================================================
-       FOOTER
-       ========================================================= */
-
-    footer {
-        margin-top: 28px;
-
-        padding:
-            22px 10px 0;
-
-        border-top:
-            1px solid var(--bordo);
-
-        text-align: center;
-
-        color: var(--testo-3);
-
-        font-size: 11px;
-    }
-
-    /* =========================================================
-       TABLET
-       ========================================================= */
-
-    @media (max-width: 760px) {
-
-        .pagina-requisiti {
-            padding:
-                22px 14px 45px;
-        }
-
-        .intestazione {
-            padding:
-                26px 22px 24px;
-
-            border-radius: 18px;
-        }
-
-        .indice {
-            padding:
-                21px 20px;
-        }
-
-        .indice ol {
-            columns: 1;
-        }
-
-        section {
-            padding:
-                23px 21px;
-        }
-    }
-
-    /* =========================================================
-       MOBILE
-       ========================================================= */
-
-    @media (max-width: 520px) {
-
-        .pagina-requisiti {
-            padding:
-                12px 9px 30px;
-        }
-
-        .intestazione {
-            padding:
-                23px 18px 21px;
-
-            margin-bottom: 13px;
-
-            border-radius: 16px;
-        }
-
-        .intestazione h1 {
-            font-size: 25px;
-        }
-
-        .intestazione p {
-            font-size: 11px;
-        }
-
-        .intestazione-sottotitolo {
-            font-size: 12px;
-        }
-
-        .indice {
-            padding:
-                18px 17px;
-
-            margin-bottom: 13px;
-
-            border-radius: 15px;
-        }
-
-        .indice li {
-            font-size: 12px;
-            margin-bottom: 7px;
-        }
-
-        .contenuto {
-            gap: 11px;
-        }
-
-        section {
-            padding:
-                19px 17px;
-
-            border-radius: 15px;
-        }
-
-        .titolo-sezione {
-            gap: 9px;
-
-            margin-bottom: 12px;
-        }
-
-        .titolo-sezione-numero {
-            width: 30px;
-            height: 30px;
-            min-width: 30px;
-
-            border-radius: 9px;
-
-            font-size: 10px;
-        }
-
-        section h2 {
-            font-size: 17px;
-        }
-
-        section p,
-        section li {
-            font-size: 13px;
-        }
-
-        .box-evidenza {
-            padding:
-                14px 15px;
-
-            font-size: 12px;
-
-            border-radius: 12px;
-        }
-
-        .tabella {
-            min-width: 560px;
-
-            font-size: 12px;
-        }
-
-        .tabella th,
-        .tabella td {
-            padding:
-                11px 12px;
-        }
-
-        .link-home {
-            width: 100%;
-        }
-
-        footer {
-            font-size: 10px;
-        }
-    }
-</style>
-<script defer src="/natale/inverno.js?v=1"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Requisiti Minimi | Giochi Società</title>
+  <link rel="stylesheet" href="guide/pagine.css?v=1">
+  <script defer src="guide/pagine.js?v=1"></script>
+  <script defer src="/natale/inverno.js?v=1"></script>
 </head>
-
-<body>
-
-<div class="pagina-requisiti">
-    <div class="contenitore">
-
-        <header class="intestazione">
-            <div class="intestazione-etichetta">GIOCHI SOCIETÀ</div>
-            <h1>Requisiti Minimi</h1>
-            <p>Ultimo aggiornamento: agosto 2026</p>
-            <div class="intestazione-sottotitolo">Informazioni sui dispositivi, browser, connessione e requisiti necessari anche per microfono e videocamera.</div>
-        </header>
-
-        <nav class="indice">
-            <div class="indice-header">
-                <div class="indice-icona">☰</div>
-                <h2>Indice</h2>
-            </div>
-            <ol><li><a href="#generali">Requisiti generali</a></li><li><a href="#browser">Browser supportati</a></li><li><a href="#dispositivo">Dispositivi compatibili</a></li><li><a href="#connessione">Connessione internet</a></li><li><a href="#javascript">JavaScript e tecnologie necessarie</a></li><li><a href="#permessi">Permessi microfono e videocamera</a></li><li><a href="#prestazioni">Prestazioni consigliate</a></li><li><a href="#problemi">Risoluzione problemi</a></li><li><a href="#contatti">Contatti</a></li></ol>
-        </nav>
-
-        <main class="contenuto">
-            
-            <section id="generali">
+<body data-tema="requisiti" id="inizio">
+<a class="salta" href="#testo">Vai al contenuto</a>
+<header class="barra">
+  <div class="larghezza">
+    <a class="marchio" href="https://solfriniluca1.wixstudio.com/giochisocieta/" target="_top">
+      <img src="logo.png" width="86" height="64" alt="" decoding="async">
+      <span>Giochi Società</span>
+    </a>
+    <div class="comandi">
+      <button type="button" class="stampa" aria-label="Stampa questa pagina" title="Stampa questa pagina" hidden><svg class="icona" width="20" height="20" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M18 12h1"/><path d="M6 15h12v6H6z"/></svg><span>Stampa</span></button>
+      <a href="https://solfriniluca1.wixstudio.com/giochisocieta/contattaci" target="_top" class="contatta"><svg class="icona" width="20" height="20" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 8 12 14 2 8"/><rect x="2" y="5" width="20" height="15" rx="3"/></svg>Contattaci</a>
+    </div>
+  </div>
+</header>
+<div class="larghezza">
+  <header class="copertina">
+    <div class="presentazione">
+      <h1>Requisiti Minimi</h1>
+      <p>Informazioni sui dispositivi, browser, connessione e requisiti necessari anche per microfono e videocamera.</p>
+      <div class="data"><svg class="icona" width="20" height="20" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M7 3v4m10-4v4M3 10h18m-14 4h3m4 0h3m-10 3h3"/></svg>Ultimo aggiornamento: agosto 2026</div>
+    </div>
+    <img class="disegno" src="guide/requisiti.svg" alt="" width="400" height="264" fetchpriority="high">
+  </header>
+  <div class="documento">
+    <aside class="strumenti" aria-label="Strumenti di lettura">
+      <div class="controlli">
+        <h2 class="titolo-indice"><svg class="icona" width="20" height="20" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h12M9 12h12M9 18h12M3 6h.5M3 12h.5M3 18h.5"/></svg>Indice</h2>
+        <form role="search" class="ricerca" hidden>
+          <svg class="icona" width="20" height="20" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+          <input type="search" placeholder="Cerca nella pagina" aria-label="Cerca nella pagina" maxlength="100" autocomplete="off" enterkeyhint="search">
+        </form>
+        <button type="button" class="apri-indice" aria-expanded="false" aria-controls="indice" hidden>Indice<svg class="icona" width="20" height="20" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      </div>
+      <p class="esito" role="status"></p>
+      <nav id="indice" aria-label="Indice della pagina">
+        <ol>
+          <li><a href="#generali"><span class="numero" aria-hidden="true">01</span><span>Requisiti generali</span></a></li>
+          <li><a href="#browser"><span class="numero" aria-hidden="true">02</span><span>Browser supportati</span></a></li>
+          <li><a href="#dispositivo"><span class="numero" aria-hidden="true">03</span><span>Dispositivi compatibili</span></a></li>
+          <li><a href="#connessione"><span class="numero" aria-hidden="true">04</span><span>Connessione internet</span></a></li>
+          <li><a href="#javascript"><span class="numero" aria-hidden="true">05</span><span>JavaScript e tecnologie necessarie</span></a></li>
+          <li><a href="#permessi"><span class="numero" aria-hidden="true">06</span><span>Permessi microfono e videocamera</span></a></li>
+          <li><a href="#prestazioni"><span class="numero" aria-hidden="true">07</span><span>Prestazioni consigliate</span></a></li>
+          <li><a href="#problemi"><span class="numero" aria-hidden="true">08</span><span>Risoluzione problemi</span></a></li>
+          <li><a href="#contatti"><span class="numero" aria-hidden="true">09</span><span>Contatti</span></a></li>
+        </ol>
+      </nav>
+    </aside>
+    <main id="testo" tabindex="-1">
+      <div class="nessuna" hidden>
+        <h2>Nessun risultato</h2>
+        <p>Prova con un’altra parola o torna al testo completo.</p>
+        <button type="button">Mostra tutte le sezioni</button>
+      </div>
+      <section id="generali" tabindex="-1">
                 <div class="titolo-sezione">
                     <div class="titolo-sezione-numero">01</div>
                     <h2>Requisiti generali</h2>
@@ -725,7 +70,7 @@
                 <p>Per utilizzare Giochi Società è necessario un dispositivo con accesso a Internet, un browser moderno con JavaScript abilitato e supporto alle tecnologie web richieste dalla piattaforma.</p><p>Per utilizzare le funzioni vocali o video sono inoltre necessari un microfono e/o una videocamera funzionanti e l'autorizzazione del browser ad accedervi.</p>
             </section>
 
-            <section id="browser">
+            <section id="browser" tabindex="-1">
                 <div class="titolo-sezione">
                     <div class="titolo-sezione-numero">02</div>
                     <h2>Browser supportati</h2>
@@ -733,7 +78,7 @@
                 <p>È consigliato utilizzare una versione recente di Google Chrome, Microsoft Edge, Mozilla Firefox o Safari. Versioni obsolete o browser integrati in applicazioni di terze parti potrebbero non supportare correttamente tutte le funzionalità.</p><p>Per audio e video il browser deve supportare le API multimediali moderne e le tecnologie di comunicazione in tempo reale utilizzate dalla piattaforma.</p>
             </section>
 
-            <section id="dispositivo">
+            <section id="dispositivo" tabindex="-1">
                 <div class="titolo-sezione">
                     <div class="titolo-sezione-numero">03</div>
                     <h2>Dispositivi compatibili</h2>
@@ -741,7 +86,7 @@
                 <p>La piattaforma è progettata per computer desktop e notebook e, per le funzioni compatibili, smartphone e tablet moderni.</p><ul><li><strong>Computer:</strong> tastiera o dispositivo di puntamento, browser aggiornato e risorse sufficienti per gestire il gioco in tempo reale.</li><li><strong>Smartphone/tablet:</strong> browser aggiornato, orientamento e dimensioni dello schermo adeguati alla modalità di gioco.</li><li><strong>Audio/video:</strong> microfono, altoparlanti o cuffie e videocamera compatibili quando si desiderano utilizzare le relative funzioni.</li></ul>
             </section>
 
-            <section id="connessione">
+            <section id="connessione" tabindex="-1">
                 <div class="titolo-sezione">
                     <div class="titolo-sezione-numero">04</div>
                     <h2>Connessione internet</h2>
@@ -749,7 +94,7 @@
                 <p>Le partite multiplayer e le comunicazioni audio/video richiedono una connessione stabile e con latenza contenuta. Una rete instabile può causare ritardi, disconnessioni, audio intermittente, video bloccato o riduzione della qualità.</p><p>Per l'uso simultaneo del gioco e della videocamera è consigliata una connessione a banda larga stabile. Le prestazioni effettive dipendono dal numero di partecipanti, dalla qualità video, dal dispositivo e dalle condizioni della rete.</p>
             </section>
 
-            <section id="javascript">
+            <section id="javascript" tabindex="-1">
                 <div class="titolo-sezione">
                     <div class="titolo-sezione-numero">05</div>
                     <h2>JavaScript e tecnologie necessarie</h2>
@@ -757,7 +102,7 @@
                 <p>JavaScript deve essere abilitato. Il browser deve inoltre consentire cookie tecnici o altri meccanismi di sessione necessari all'autenticazione e supportare le connessioni in tempo reale utilizzate dal gioco.</p><p>Per microfono e videocamera devono essere disponibili le API del browser per l'acquisizione multimediale e, quando utilizzata, la tecnologia WebRTC o equivalente. L'accesso può richiedere una connessione HTTPS e un'autorizzazione esplicita dell'utente.</p>
             </section>
 
-            <section id="permessi">
+            <section id="permessi" tabindex="-1">
                 <div class="titolo-sezione">
                     <div class="titolo-sezione-numero">06</div>
                     <h2>Permessi per microfono e videocamera</h2>
@@ -765,7 +110,7 @@
                 <p>Alla prima attivazione delle funzioni audio/video, il browser può mostrare una richiesta di autorizzazione. Se il permesso viene negato, la partita può continuare nelle modalità che non richiedono tali dispositivi, ma la relativa funzione di comunicazione non sarà disponibile.</p><ul><li>controllare che sia selezionato il microfono corretto;</li><li>controllare che sia selezionata la videocamera corretta;</li><li>verificare che nessun'altra applicazione stia bloccando il dispositivo;</li><li>controllare i permessi del sito nelle impostazioni del browser e del sistema operativo.</li></ul>
             </section>
 
-            <section id="prestazioni">
+            <section id="prestazioni" tabindex="-1">
                 <div class="titolo-sezione">
                     <div class="titolo-sezione-numero">07</div>
                     <h2>Prestazioni consigliate</h2>
@@ -773,7 +118,7 @@
                 <p>Per una migliore esperienza è consigliato mantenere aggiornati sistema operativo e browser, chiudere applicazioni pesanti non necessarie e utilizzare una rete stabile.</p><p>Durante le comunicazioni video, dispositivi con risorse limitate possono aumentare il consumo di CPU, memoria, batteria e traffico dati. In caso di rallentamenti è consigliabile disattivare la videocamera o ridurre il carico delle altre applicazioni.</p>
             </section>
 
-            <section id="problemi">
+            <section id="problemi" tabindex="-1">
                 <div class="titolo-sezione">
                     <div class="titolo-sezione-numero">08</div>
                     <h2>Risoluzione problemi</h2>
@@ -781,7 +126,7 @@
                 <p>Se il gioco, il microfono o la videocamera non funzionano correttamente, ricaricare la pagina, verificare la connessione, controllare i permessi del browser, riavviare il dispositivo multimediale e provare con un browser aggiornato.</p><p>Per procedure più dettagliate consulta la pagina dedicata alla Risoluzione dei problemi.</p>
             </section>
 
-            <section id="contatti">
+            <section id="contatti" tabindex="-1">
                 <div class="titolo-sezione">
                     <div class="titolo-sezione-numero">09</div>
                     <h2>Contatti</h2>
@@ -791,11 +136,12 @@
                     <a href="https://solfriniluca1.wixstudio.com/giochisocieta" class="link-home">← Torna alla home</a>
                 </div>
             </section>
-        </main>
-
-        <footer>© 2026 Giochi Società — Tutti i diritti riservati</footer>
-    </div>
+    </main>
+  </div>
+  <footer>
+    <span>© 2026 Giochi Società — Tutti i diritti riservati</span>
+    <a href="#inizio">Torna su <svg class="icona" width="20" height="20" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </footer>
 </div>
-
 </body>
 </html>

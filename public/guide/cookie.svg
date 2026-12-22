@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="264" viewBox="0 0 400 264"><defs><linearGradient id="carta" x1=".26" y1="0" x2=".76" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="0.5" stop-color="#eaf2ff"/><stop offset="1" stop-color="#b3ccf9"/></linearGradient><linearGradient id="bordo" x1=".26" y1="0" x2=".76" y2="1"><stop offset="0" stop-color="#a8c8ff"/><stop offset="1" stop-color="#618dea"/></linearGradient><linearGradient id="blu" x1=".26" y1="0" x2=".76" y2="1"><stop offset="0" stop-color="#55c3ff"/><stop offset="0.5" stop-color="#217ef1"/><stop offset="1" stop-color="#2141bf"/></linearGradient><linearGradient id="scuro" x1=".26" y1="0" x2=".76" y2="1"><stop offset="0" stop-color="#144dc4"/><stop offset="1" stop-color="#0e2782"/></linearGradient><linearGradient id="oro" x1=".26" y1="0" x2=".76" y2="1"><stop offset="0" stop-color="#fff29b"/><stop offset="0.5" stop-color="#ffca35"/><stop offset="1" stop-color="#ff9714"/></linearGradient><linearGradient id="ombra" x1=".26" y1="0" x2=".76" y2="1"><stop offset="0" stop-color="#fc9e20"/><stop offset="1" stop-color="#c35e1c"/></linearGradient><linearGradient id="biscotto" x1=".26" y1="0" x2=".76" y2="1"><stop offset="0" stop-color="#ffe6a5"/><stop offset="0.5" stop-color="#ffc365"/><stop offset="1" stop-color="#e1862b"/></linearGradient><linearGradient id="cioccolato" x1=".26" y1="0" x2=".76" y2="1"><stop offset="0" stop-color="#995733"/><stop offset="1" stop-color="#482020"/></linearGradient><linearGradient id="rosa" x1=".26" y1="0" x2=".76" y2="1"><stop offset="0" stop-color="#ff909b"/><stop offset="1" stop-color="#f32a5d"/></linearGradient><linearGradient id="verde" x1=".26" y1="0" x2=".76" y2="1"><stop offset="0" stop-color="#60ffe2"/><stop offset="1" stop-color="#08afaa"/></linearGradient><linearGradient id="viola" x1=".26" y1="0" x2=".76" y2="1"><stop offset="0" stop-color="#bd9bff"/><stop offset="1" stop-color="#7654e3"/></linearGradient>
+  <path id="stella" d="M0-15Q1-2 12 0Q1 2 0 15Q-1 2-12 0Q-1-2 0-15"/>
+  <path id="spunta" d="m-20 1 13 13 26-28" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="10"/>
+  <path id="foglio" d="M-65-81a12 12 0 0 1 12-12H22L64-51V80a13 13 0 0 1-13 13H-53a12 12 0 0 1-12-12Z"/>
+  <g id="carta-scritta">
+    <use href="#foglio" y="6" fill="url(#bordo)"/>
+    <use href="#foglio" fill="url(#carta)"/>
+    <path d="M22-93v29q0 13 13 13h29" fill="#9abaf5"/>
+    <path d="M-41-57H-4" stroke="#3476ea" stroke-width="10" stroke-linecap="round"/>
+    <path d="M-41-26H31M-41-5H22M-41 16H34M-41 37H7M-41 58H29" stroke="#87aaeb" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <g id="medaglia">
+    <circle r="42" cy="5" fill="#144bb5"/><circle r="42" fill="url(#blu)" stroke="#97dfff" stroke-width="2"/>
+    <use href="#spunta" stroke="white"/>
+  </g>
+  <path id="scudo" d="M0-81Q23-63 63-57V-16Q63 43 0 77Q-63 43-63-16V-57Q-23-63 0-81Z"/>
+  <g id="pedina">
+    <ellipse rx="25" ry="9" cy="26" fill="#0c1a6c" opacity=".22"/>
+    <path d="M-8-6Q-10 11-22 16Q-29 31 0 31T22 16Q10 11 8-6Z"/>
+    <ellipse rx="19" ry="19" cy="-19"/>
+    <ellipse rx="6" ry="4" cx="-7" cy="-29" fill="white" opacity=".68" transform="rotate(-20 -7 -29)"/>
+    <path d="M-21 20Q0 28 21 20" fill="none" stroke="white" stroke-opacity=".5" stroke-width="2"/>
+  </g>
+</defs>
+<g fill="none" stroke="#c3e3ff">
+  <circle cx="200" cy="138" r="118" opacity=".15"/><circle cx="200" cy="138" r="145" opacity=".12"/>
+  <path d="M12 166Q44 222 80 192T165 68Q231 15 287 63T396 96" stroke-width="2.7" stroke-linecap="round" stroke-dasharray="3 9" opacity=".49"/>
+</g>
+<g fill="#ffda50">
+  <use href="#stella" transform="translate(95 49) scale(.93)"/><use href="#stella" transform="translate(350 169) scale(.64)"/>
+  <circle r="4" cx="70" cy="139"/><circle r="2.7" cx="256" cy="30"/>
+</g>
+<g fill="white">
+  <use href="#stella" transform="translate(305 49) scale(.58)"/><use href="#stella" transform="translate(52 111) scale(.45)"/>
+  <use href="#stella" transform="translate(145 233) scale(.55)"/><circle cx="346" cy="80" r="2.4"/><circle cx="313" cy="209" r="3"/>
+</g>
+<ellipse cx="212" cy="226" rx="102" ry="14" fill="#061a59" opacity=".18"/>
+
+ <g transform="translate(192 127) rotate(-12)">
+ <path id="dolce" d="M20-90Q10-59 35-51Q27-24 56-21Q69-2 91-6A93 93 0 1 1 20-90Z"/>
+ <use href="#dolce" y="9" fill="url(#ombra)"/><use href="#dolce" fill="url(#biscotto)" stroke="#ffe096" stroke-width="3"/>
+ <circle cx="-42" cy="-48" r="14" fill="#ffdd94"/><circle cx="-42" cy="-50" r="13" fill="url(#cioccolato)"/><circle cx="-5" cy="-36" r="10" fill="#ffdd94"/><circle cx="-5" cy="-38" r="9" fill="url(#cioccolato)"/><circle cx="-63" cy="-7" r="11" fill="#ffdd94"/><circle cx="-63" cy="-9" r="10" fill="url(#cioccolato)"/><circle cx="3" cy="5" r="15" fill="#ffdd94"/><circle cx="3" cy="3" r="14" fill="url(#cioccolato)"/><circle cx="43" cy="25" r="10" fill="#ffdd94"/><circle cx="43" cy="23" r="9" fill="url(#cioccolato)"/><circle cx="-32" cy="44" r="13" fill="#ffdd94"/><circle cx="-32" cy="42" r="12" fill="url(#cioccolato)"/><circle cx="15" cy="68" r="9" fill="#ffdd94"/><circle cx="15" cy="66" r="8" fill="url(#cioccolato)"/><circle cx="-15" cy="-69" r="6" fill="#ffdd94"/><circle cx="-15" cy="-71" r="5" fill="url(#cioccolato)"/><circle cx="-42" cy="14" r="6" fill="#ffdd94"/><circle cx="-42" cy="12" r="5" fill="url(#cioccolato)"/>
+ <path d="M-67-35h1m24 8h1m15 19h1m49 39h1m-15 13h1m-66-19h1M6-19h1" fill="none" stroke-linecap="round" stroke="#de8f43" stroke-width="7"/>
+ </g>
+ <path d="m241 39 15-3 6 13-13 8Z M273 79l12-10 17 10-7 11-13 5Z M225 67l7 4-6 7-6-4Z" fill="url(#biscotto)"/>
+ <use href="#medaglia" transform="translate(268 181) rotate(10) scale(.95)"/><g transform="translate(87 202) rotate(-17) scale(.8)"><rect x="-24" y="-19" width="48" height="46" rx="11" fill="#224db9"/><rect x="-24" y="-22" width="48" height="46" rx="11" fill="#b8d5fa"/><rect x="-24" y="-26" width="48" height="44" rx="11" fill="white"/><g fill="#2c5bd6"><circle r="4" cy="-4"/><circle r="4" cx="-11" cy="-15"/><circle r="4" cx="11" cy="7"/></g></g></svg>

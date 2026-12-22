@@ -15,11 +15,17 @@
       aria-controls="pannello-musica-youtube" aria-expanded="false">♫</button>
     <section id="pannello-musica-youtube" aria-labelledby="titolo-musica-youtube" data-vista="elenco" hidden>
       <div class="intestazione-musica-youtube">
-        <strong id="titolo-musica-youtube">Musica YouTube</strong>
+        <strong id="titolo-musica-youtube" aria-label="Musica YouTube">YouTube</strong>
         <div class="comandi-finestra-youtube" role="group" aria-label="Comandi del player">
-          <button type="button" id="riduci-musica-youtube" aria-label="Riduci il player" title="Riduci il player">−</button>
-          <button type="button" id="vista-musica-youtube" aria-label="Mostra solo il video" title="Mostra solo il video" disabled>□</button>
-          <button type="button" id="chiudi-musica-youtube" aria-label="Chiudi e interrompi la musica" title="Chiudi e interrompi la musica">×</button>
+          <button type="button" id="riduci-musica-youtube" aria-label="Riduci il player" title="Riduci il player">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path/></svg>
+          </button>
+          <button type="button" id="vista-musica-youtube" aria-label="Mostra solo il video" title="Mostra solo il video" disabled hidden>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path/></svg>
+          </button>
+          <button type="button" id="chiudi-musica-youtube" aria-label="Ferma la musica e chiudi il player" title="Ferma la musica e chiudi il player">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+          </button>
         </div>
       </div>
       <section id="banner-cookie-youtube" aria-labelledby="titolo-cookie-youtube" hidden>
@@ -35,7 +41,9 @@
         <label class="solo-lettori-schermo" for="cerca-musica-youtube">Cerca su YouTube</label>
         <div class="riga-musica-youtube">
           <input id="cerca-musica-youtube" type="search" maxlength="120" autocomplete="off" placeholder="Cerca su YouTube" required>
-          <button type="submit">Cerca</button>
+          <button type="submit" aria-label="Cerca" title="Cerca">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 5.5 5.5"/></svg>
+          </button>
         </div>
       </form>
       <div id="player-musica-youtube"></div>
@@ -171,6 +179,13 @@
     risultati.hidden = !ricercaVisibile;
     altri.hidden = !ricercaVisibile || !paginaSuccessiva;
     vista.disabled = !bannerCookie.hidden || !contenitore.hasChildNodes();
+    vista.hidden = vista.disabled || modo === "compatto";
+    vista.querySelector("path").setAttribute("d", elenco
+      ? "M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z M10 9l5 3-5 3z"
+      : "M9 6h11M9 12h11M9 18h11M4 6h.25M4 12h.25M4 18h.25");
+    riduci.querySelector("path").setAttribute("d", modo === "compatto"
+      ? "M8 4H4v4M16 4h4v4M4 16v4h4M20 16v4h-4"
+      : "M5 12h14");
     const azioneVista = elenco ? "Mostra solo il video" : "Mostra lista e ricerca";
     vista.setAttribute("aria-label", azioneVista);
     vista.title = azioneVista;
@@ -201,8 +216,10 @@
 
   function rimuoviVideo() {
     impostaMusicaAttiva(false);
-    player?.stopVideo?.();
-    player?.destroy?.();
+    risultati.querySelector("[aria-current]")?.removeAttribute("aria-current");
+    // Anche se YouTube si sta ancora inizializzando, libera sempre il contenitore.
+    try { player?.stopVideo?.(); } catch {}
+    try { player?.destroy?.(); } catch {}
     player = null;
     contenitore.replaceChildren();
   }
@@ -336,7 +353,10 @@
     canale.textContent = testoYouTube(video.canale);
     descrizione.append(titolo, canale);
     bottone.append(miniatura, descrizione);
-    bottone.addEventListener("click", () => riproduci(video));
+    bottone.addEventListener("click", () => {
+      riproduci(video);
+      if (contenitore.hasChildNodes()) bottone.setAttribute("aria-current", "true");
+    });
     voce.append(bottone);
     risultati.append(voce);
   }

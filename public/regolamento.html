@@ -1,975 +1,76 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Regolamento | Giochi Società</title>
-
-<style>
-    * {
-        box-sizing: border-box;
-    }
-
-    :root {
-        --verde: #178861;
-        --verde-scuro: #106d4d;
-        --verde-hover: #147954;
-        --verde-chiaro: #eaf7f1;
-        --verde-soft: #f3faf7;
-
-        --navy: #18232d;
-        --navy-2: #22303b;
-
-        --testo: #17222b;
-        --testo-2: #55636e;
-        --testo-3: #8b97a1;
-
-        --sfondo: #eef2f5;
-        --superficie: #ffffff;
-        --superficie-2: #f8fafb;
-
-        --bordo: #e1e7eb;
-        --bordo-soft: #edf1f4;
-
-        --ombra-leggera: 0 2px 8px rgba(20, 31, 40, 0.05);
-        --ombra-media: 0 8px 30px rgba(20, 31, 40, 0.08);
-    }
-
-    html {
-        scroll-behavior: smooth;
-    }
-
-    body {
-        width: 100%;
-        min-height: 100vh;
-        margin: 0;
-        padding: 0;
-
-        background:
-            linear-gradient(
-                180deg,
-                #f5f7f9 0%,
-                #eef2f5 100%
-            );
-
-        color: var(--testo);
-
-        font-family:
-            Inter,
-            system-ui,
-            -apple-system,
-            BlinkMacSystemFont,
-            "Segoe UI",
-            Arial,
-            Helvetica,
-            sans-serif;
-
-        line-height: 1.65;
-    }
-
-    a {
-        color: inherit;
-    }
-
-    /* =========================================================
-       CONTENITORE
-       ========================================================= */
-
-    .pagina-regolamento {
-        width: 100%;
-        padding: 34px 18px 70px;
-    }
-
-    .contenitore-regolamento {
-        width: min(980px, 100%);
-        margin: 0 auto;
-    }
-
-    /* =========================================================
-       HEADER
-       ========================================================= */
-
-    .intestazione {
-        position: relative;
-
-        padding: 34px 34px 30px;
-        margin-bottom: 22px;
-
-        border: 1px solid var(--bordo);
-        border-radius: 24px;
-
-        background:
-            linear-gradient(
-                135deg,
-                #ffffff 0%,
-                #fbfcfd 100%
-            );
-
-        box-shadow: var(--ombra-media);
-    }
-
-    .intestazione::before {
-        content: "";
-
-        position: absolute;
-        left: 0;
-        top: 0;
-
-        width: 100%;
-        height: 4px;
-
-        border-radius: 24px 24px 0 0;
-
-        background:
-            linear-gradient(
-                90deg,
-                var(--verde),
-                #35a77d
-            );
-    }
-
-    .intestazione-etichetta {
-        margin-bottom: 10px;
-
-        color: var(--verde);
-
-        font-size: 11px;
-        font-weight: 800;
-
-        letter-spacing: 1.4px;
-        text-transform: uppercase;
-    }
-
-    .intestazione h1 {
-        margin: 0;
-
-        color: var(--testo);
-
-        font-size: 34px;
-        line-height: 1.15;
-        font-weight: 850;
-
-        letter-spacing: -1px;
-    }
-
-    .intestazione-sottotitolo {
-        max-width: 720px;
-
-        margin-top: 10px;
-
-        color: var(--testo-3);
-
-        font-size: 14px;
-        line-height: 1.6;
-    }
-
-    .intestazione-meta {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-
-        margin-top: 20px;
-
-        color: var(--testo-3);
-
-        font-size: 11px;
-        font-weight: 600;
-    }
-
-    .intestazione-meta-pallino {
-        width: 6px;
-        height: 6px;
-
-        border-radius: 50%;
-
-        background: var(--verde);
-    }
-
-    /* =========================================================
-       INDICE
-       ========================================================= */
-
-    .indice {
-        margin-bottom: 22px;
-
-        padding: 24px;
-
-        border: 1px solid var(--bordo);
-        border-radius: 20px;
-
-        background: var(--superficie);
-
-        box-shadow: var(--ombra-leggera);
-    }
-
-    .indice-header {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-
-        margin-bottom: 18px;
-    }
-
-    .indice-icon {
-        width: 40px;
-        height: 40px;
-
-        display: flex;
-        align-items: center;
-        justify-content: center;
-
-        flex-shrink: 0;
-
-        border: 1px solid #d8eee5;
-        border-radius: 11px;
-
-        background: var(--verde-chiaro);
-        color: var(--verde);
-    }
-
-    .indice-icon svg {
-        width: 19px;
-        height: 19px;
-    }
-
-    .indice-titolo {
-        margin: 0;
-
-        color: var(--testo);
-
-        font-size: 17px;
-        font-weight: 800;
-    }
-
-    .indice-sottotitolo {
-        margin-top: 2px;
-
-        color: var(--testo-3);
-
-        font-size: 11px;
-    }
-
-    .indice-lista {
-        margin: 0;
-        padding: 0;
-
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px 12px;
-
-        list-style: none;
-    }
-
-    .indice-lista li {
-        margin: 0;
-    }
-
-    .indice-lista a {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-
-        min-height: 44px;
-
-        padding: 8px 11px;
-
-        border: 1px solid var(--bordo-soft);
-        border-radius: 11px;
-
-        background: var(--superficie-2);
-
-        color: var(--testo-2);
-
-        font-size: 12px;
-        font-weight: 650;
-
-        text-decoration: none;
-
-        transition:
-            background 0.18s ease,
-            border-color 0.18s ease,
-            color 0.18s ease,
-            transform 0.18s ease;
-    }
-
-    .indice-lista a:hover {
-        border-color: #cfe3da;
-        background: var(--verde-soft);
-        color: var(--verde-scuro);
-
-        transform: translateY(-1px);
-    }
-
-    .indice-numero {
-        width: 25px;
-        height: 25px;
-
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-
-        flex-shrink: 0;
-
-        border-radius: 8px;
-
-        background: #ffffff;
-        color: var(--verde);
-
-        font-size: 10px;
-        font-weight: 800;
-
-        box-shadow: inset 0 0 0 1px #dfe8e4;
-    }
-
-    /* =========================================================
-       SEZIONI
-       ========================================================= */
-
-    .sezione {
-        margin-bottom: 18px;
-
-        padding: 27px 28px;
-
-        border: 1px solid var(--bordo);
-        border-radius: 20px;
-
-        background: var(--superficie);
-
-        box-shadow: var(--ombra-leggera);
-
-        scroll-margin-top: 20px;
-    }
-
-    .sezione-header {
-        display: flex;
-        align-items: flex-start;
-        gap: 13px;
-
-        margin-bottom: 15px;
-    }
-
-    .sezione-numero {
-        width: 36px;
-        height: 36px;
-
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-
-        flex-shrink: 0;
-
-        border-radius: 10px;
-
-        background: var(--verde-chiaro);
-        color: var(--verde);
-
-        font-size: 12px;
-        font-weight: 850;
-    }
-
-    .sezione h2 {
-        flex: 1;
-
-        margin: 2px 0 0;
-
-        color: var(--testo);
-
-        font-size: 20px;
-        line-height: 1.25;
-        font-weight: 820;
-
-        letter-spacing: -0.3px;
-    }
-
-    .sezione p {
-        margin: 0 0 13px;
-
-        color: var(--testo-2);
-
-        font-size: 14px;
-        line-height: 1.75;
-    }
-
-    .sezione p:last-child {
-        margin-bottom: 0;
-    }
-
-    .sezione ul,
-    .sezione ol {
-        margin: 0;
-        padding-left: 20px;
-    }
-
-    .sezione li {
-        margin-bottom: 9px;
-
-        color: var(--testo-2);
-
-        font-size: 14px;
-        line-height: 1.7;
-    }
-
-    .sezione li:last-child {
-        margin-bottom: 0;
-    }
-
-    .sezione strong {
-        color: var(--testo);
-    }
-
-    /* =========================================================
-       BOX EVIDENZA
-       ========================================================= */
-
-    .box-evidenza {
-        display: flex;
-        gap: 13px;
-        align-items: flex-start;
-
-        margin-top: 18px;
-        padding: 15px 17px;
-
-        border: 1px solid #cfe8dd;
-        border-radius: 14px;
-
-        background:
-            linear-gradient(
-                135deg,
-                #f1faf6 0%,
-                #eaf7f1 100%
-            );
-
-        color: var(--verde-scuro);
-
-        font-size: 13px;
-        line-height: 1.65;
-    }
-
-    .box-evidenza-icon {
-        width: 28px;
-        height: 28px;
-
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-
-        flex-shrink: 0;
-
-        border-radius: 8px;
-
-        background: #ffffff;
-        color: var(--verde);
-
-        font-size: 14px;
-    }
-
-    /* =========================================================
-       TABELLA SANZIONI
-       ========================================================= */
-
-    .tabella-wrap {
-        width: 100%;
-
-        margin-top: 17px;
-
-        overflow-x: auto;
-
-        border: 1px solid var(--bordo);
-        border-radius: 15px;
-    }
-
-    .tabella-sanzioni {
-        width: 100%;
-        min-width: 650px;
-
-        border-collapse: collapse;
-
-        background: #ffffff;
-
-        font-size: 13px;
-    }
-
-    .tabella-sanzioni th,
-    .tabella-sanzioni td {
-        padding: 13px 15px;
-
-        border-bottom: 1px solid var(--bordo-soft);
-
-        text-align: left;
-        vertical-align: top;
-    }
-
-    .tabella-sanzioni th {
-        background: #f5f8f9;
-
-        color: var(--testo);
-
-        font-size: 11px;
-        font-weight: 800;
-
-        letter-spacing: 0.2px;
-    }
-
-    .tabella-sanzioni td {
-        color: var(--testo-2);
-        line-height: 1.6;
-    }
-
-    .tabella-sanzioni tbody tr:last-child td {
-        border-bottom: 0;
-    }
-
-    .tabella-sanzioni tbody tr:hover {
-        background: #fbfcfd;
-    }
-
-    .tabella-sanzioni td:first-child {
-        width: 220px;
-
-        color: var(--testo);
-        font-weight: 750;
-    }
-
-    /* =========================================================
-       LINK HOME
-       ========================================================= */
-
-    .azioni-finali {
-        display: flex;
-        justify-content: center;
-
-        margin-top: 28px;
-    }
-
-    .link-home {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-
-        min-height: 45px;
-
-        padding: 0 20px;
-
-        border: 1px solid var(--verde);
-        border-radius: 11px;
-
-        background: var(--verde);
-        color: #ffffff;
-
-        font-size: 13px;
-        font-weight: 750;
-
-        text-decoration: none;
-
-        box-shadow:
-            0 6px 18px rgba(23, 136, 97, 0.16);
-
-        transition:
-            background 0.18s ease,
-            border-color 0.18s ease,
-            transform 0.18s ease,
-            box-shadow 0.18s ease;
-    }
-
-    .link-home:hover {
-        background: var(--verde-scuro);
-        border-color: var(--verde-scuro);
-
-        transform: translateY(-1px);
-
-        box-shadow:
-            0 8px 22px rgba(23, 136, 97, 0.2);
-    }
-
-    /* =========================================================
-       FOOTER
-       ========================================================= */
-
-    footer {
-        margin-top: 34px;
-        padding-top: 22px;
-
-        border-top: 1px solid var(--bordo);
-
-        text-align: center;
-
-        color: var(--testo-3);
-
-        font-size: 11px;
-        line-height: 1.6;
-    }
-
-    /* =========================================================
-       TABLET
-       ========================================================= */
-
-    @media (max-width: 760px) {
-
-        .pagina-regolamento {
-            padding: 20px 12px 50px;
-        }
-
-        .intestazione {
-            padding: 27px 22px 24px;
-            border-radius: 20px;
-        }
-
-        .intestazione h1 {
-            font-size: 28px;
-        }
-
-        .indice {
-            padding: 19px;
-            border-radius: 17px;
-        }
-
-        .indice-lista {
-            grid-template-columns: 1fr;
-        }
-
-        .sezione {
-            padding: 22px 20px;
-            border-radius: 17px;
-        }
-
-        .sezione h2 {
-            font-size: 18px;
-        }
-    }
-
-    /* =========================================================
-       MOBILE
-       ========================================================= */
-
-    @media (max-width: 520px) {
-
-        body {
-            font-size: 14px;
-        }
-
-        .pagina-regolamento {
-            padding: 10px 8px 35px;
-        }
-
-        .intestazione {
-            padding: 24px 17px 21px;
-            margin-bottom: 12px;
-
-            border-radius: 17px;
-        }
-
-        .intestazione h1 {
-            font-size: 24px;
-            letter-spacing: -0.6px;
-        }
-
-        .intestazione-sottotitolo {
-            font-size: 12px;
-        }
-
-        .intestazione-meta {
-            margin-top: 15px;
-            font-size: 10px;
-        }
-
-        .indice {
-            margin-bottom: 12px;
-            padding: 15px;
-
-            border-radius: 15px;
-        }
-
-        .indice-header {
-            margin-bottom: 13px;
-        }
-
-        .indice-icon {
-            width: 35px;
-            height: 35px;
-        }
-
-        .indice-titolo {
-            font-size: 15px;
-        }
-
-        .indice-sottotitolo {
-            font-size: 10px;
-        }
-
-        .indice-lista {
-            gap: 6px;
-        }
-
-        .indice-lista a {
-            min-height: 40px;
-            padding: 7px 9px;
-
-            font-size: 11px;
-        }
-
-        .indice-numero {
-            width: 23px;
-            height: 23px;
-        }
-
-        .sezione {
-            margin-bottom: 10px;
-            padding: 18px 16px;
-
-            border-radius: 15px;
-        }
-
-        .sezione-header {
-            gap: 10px;
-            margin-bottom: 12px;
-        }
-
-        .sezione-numero {
-            width: 32px;
-            height: 32px;
-
-            border-radius: 9px;
-
-            font-size: 10px;
-        }
-
-        .sezione h2 {
-            font-size: 16px;
-        }
-
-        .sezione p,
-        .sezione li {
-            font-size: 12.5px;
-            line-height: 1.7;
-        }
-
-        .sezione ul,
-        .sezione ol {
-            padding-left: 18px;
-        }
-
-        .sezione li {
-            margin-bottom: 7px;
-        }
-
-        .box-evidenza {
-            gap: 10px;
-            margin-top: 15px;
-            padding: 12px 13px;
-
-            font-size: 11.5px;
-        }
-
-        .box-evidenza-icon {
-            width: 25px;
-            height: 25px;
-        }
-
-        .tabella-sanzioni {
-            min-width: 570px;
-            font-size: 11px;
-        }
-
-        .tabella-sanzioni th,
-        .tabella-sanzioni td {
-            padding: 10px 11px;
-        }
-
-        .tabella-sanzioni td:first-child {
-            width: 180px;
-        }
-
-        .link-home {
-            width: 100%;
-            min-height: 43px;
-
-            font-size: 12px;
-        }
-
-        footer {
-            margin-top: 24px;
-            padding-top: 17px;
-
-            font-size: 10px;
-        }
-    }
-</style>
-<script defer src="/natale/inverno.js?v=1"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Regolamento | Giochi Società</title>
+  <link rel="stylesheet" href="guide/pagine.css?v=1">
+  <script defer src="guide/pagine.js?v=1"></script>
+  <script defer src="/natale/inverno.js?v=1"></script>
 </head>
+<body data-tema="regole" id="inizio">
+<a class="salta" href="#testo">Vai al contenuto</a>
+<header class="barra">
+  <div class="larghezza">
+    <a class="marchio" href="https://solfriniluca1.wixstudio.com/giochisocieta/" target="_top">
+      <img src="logo.png" width="86" height="64" alt="" decoding="async">
+      <span>Giochi Società</span>
+    </a>
+    <div class="comandi">
+      <button type="button" class="stampa" aria-label="Stampa questa pagina" title="Stampa questa pagina" hidden><svg class="icona" width="20" height="20" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M18 12h1"/><path d="M6 15h12v6H6z"/></svg><span>Stampa</span></button>
+      <a href="https://solfriniluca1.wixstudio.com/giochisocieta/contattaci" target="_top" class="contatta"><svg class="icona" width="20" height="20" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 8 12 14 2 8"/><rect x="2" y="5" width="20" height="15" rx="3"/></svg>Contattaci</a>
+    </div>
+  </div>
+</header>
+<div class="larghezza">
+  <header class="copertina">
+    <div class="presentazione">
+      <h1>Regolamento della piattaforma</h1>
+      <p>Le regole che garantiscono un ambiente corretto,
+                sicuro e piacevole per tutti i giocatori.</p>
+      <div class="data"><svg class="icona" width="20" height="20" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M7 3v4m10-4v4M3 10h18m-14 4h3m4 0h3m-10 3h3"/></svg>Ultimo aggiornamento: novembre 2026</div>
+    </div>
+    <img class="disegno" src="guide/regole.svg" alt="" width="400" height="264" fetchpriority="high">
+  </header>
+  <div class="documento">
+    <aside class="strumenti" aria-label="Strumenti di lettura">
+      <div class="controlli">
+        <h2 class="titolo-indice"><svg class="icona" width="20" height="20" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h12M9 12h12M9 18h12M3 6h.5M3 12h.5M3 18h.5"/></svg>Indice</h2>
+        <form role="search" class="ricerca" hidden>
+          <svg class="icona" width="20" height="20" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+          <input type="search" placeholder="Cerca nella pagina" aria-label="Cerca nella pagina" maxlength="100" autocomplete="off" enterkeyhint="search">
+        </form>
+        <button type="button" class="apri-indice" aria-expanded="false" aria-controls="indice" hidden>Indice<svg class="icona" width="20" height="20" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      </div>
+      <p class="esito" role="status"></p>
+      <nav id="indice" aria-label="Indice della pagina">
+        <ol>
+          <li><a href="#accettazione"><span class="numero" aria-hidden="true">01</span><span>Accettazione del regolamento</span></a></li>
+          <li><a href="#account"><span class="numero" aria-hidden="true">02</span><span>Registrazione e account</span></a></li>
+          <li><a href="#comportamento"><span class="numero" aria-hidden="true">03</span><span>Comportamento in chat e in partita</span></a></li>
+          <li><a href="#staff"><span class="numero" aria-hidden="true">04</span><span>Divieto di spacciarsi per lo staff</span></a></li>
+          <li><a href="#fairplay"><span class="numero" aria-hidden="true">05</span><span>Fair play e correttezza</span></a></li>
+          <li><a href="#partite"><span class="numero" aria-hidden="true">06</span><span>Partite pubbliche e private</span></a></li>
+          <li><a href="#sanzioni"><span class="numero" aria-hidden="true">07</span><span>Sistema di avvisi, sospensioni e ban</span></a></li>
+          <li><a href="#ricorso"><span class="numero" aria-hidden="true">08</span><span>Contestare un provvedimento</span></a></li>
+          <li><a href="#minori"><span class="numero" aria-hidden="true">09</span><span>Età minima e tutela dei minori</span></a></li>
+          <li><a href="#dati"><span class="numero" aria-hidden="true">10</span><span>Dati personali</span></a></li>
+          <li><a href="#modifiche"><span class="numero" aria-hidden="true">11</span><span>Modifiche al regolamento</span></a></li>
+          <li><a href="#contatti"><span class="numero" aria-hidden="true">12</span><span>Contatti</span></a></li>
+        </ol>
+      </nav>
+    </aside>
+    <main id="testo" tabindex="-1">
+      <div class="nessuna" hidden>
+        <h2>Nessun risultato</h2>
+        <p>Prova con un’altra parola o torna al testo completo.</p>
+        <button type="button">Mostra tutte le sezioni</button>
+      </div>
+      <section id="accettazione" tabindex="-1">
 
-<body>
+            <div class="titolo-sezione">
 
-<div class="pagina-regolamento">
-
-    <main class="contenitore-regolamento">
-
-        <!-- =====================================================
-             INTESTAZIONE
-             ===================================================== -->
-
-        <header class="intestazione">
-
-            <div class="intestazione-etichetta">
-                Giochi Società
-            </div>
-
-            <h1>
-                Regolamento della piattaforma
-            </h1>
-
-            <div class="intestazione-sottotitolo">
-                Le regole che garantiscono un ambiente corretto,
-                sicuro e piacevole per tutti i giocatori.
-            </div>
-
-            <div class="intestazione-meta">
-                <span class="intestazione-meta-pallino"></span>
-                <span>Ultimo aggiornamento: novembre 2026</span>
-            </div>
-
-        </header>
-
-
-        <!-- =====================================================
-             INDICE
-             ===================================================== -->
-
-        <section class="indice">
-
-            <div class="indice-header">
-
-                <div class="indice-icon">
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.8"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                    >
-                        <line x1="8" y1="6" x2="21" y2="6"></line>
-                        <line x1="8" y1="12" x2="21" y2="12"></line>
-                        <line x1="8" y1="18" x2="21" y2="18"></line>
-                        <line x1="3" y1="6" x2="3.01" y2="6"></line>
-                        <line x1="3" y1="12" x2="3.01" y2="12"></line>
-                        <line x1="3" y1="18" x2="3.01" y2="18"></line>
-                    </svg>
-                </div>
-
-                <div>
-                    <h2 class="indice-titolo">
-                        Indice del regolamento
-                    </h2>
-
-                    <div class="indice-sottotitolo">
-                        Vai direttamente alla sezione che ti interessa.
-                    </div>
-                </div>
-
-            </div>
-
-            <ol class="indice-lista">
-
-                <li>
-                    <a href="#accettazione">
-                        <span class="indice-numero">01</span>
-                        Accettazione del regolamento
-                    </a>
-                </li>
-
-                <li>
-                    <a href="#account">
-                        <span class="indice-numero">02</span>
-                        Registrazione e account
-                    </a>
-                </li>
-
-                <li>
-                    <a href="#comportamento">
-                        <span class="indice-numero">03</span>
-                        Comportamento in chat e in partita
-                    </a>
-                </li>
-
-                <li>
-                    <a href="#staff">
-                        <span class="indice-numero">04</span>
-                        Divieto di spacciarsi per lo staff
-                    </a>
-                </li>
-
-                <li>
-                    <a href="#fairplay">
-                        <span class="indice-numero">05</span>
-                        Fair play e correttezza
-                    </a>
-                </li>
-
-                <li>
-                    <a href="#partite">
-                        <span class="indice-numero">06</span>
-                        Partite pubbliche e private
-                    </a>
-                </li>
-
-                <li>
-                    <a href="#sanzioni">
-                        <span class="indice-numero">07</span>
-                        Sistema di avvisi, sospensioni e ban
-                    </a>
-                </li>
-
-                <li>
-                    <a href="#ricorso">
-                        <span class="indice-numero">08</span>
-                        Contestare un provvedimento
-                    </a>
-                </li>
-
-                <li>
-                    <a href="#minori">
-                        <span class="indice-numero">09</span>
-                        Età minima e tutela dei minori
-                    </a>
-                </li>
-
-                <li>
-                    <a href="#dati">
-                        <span class="indice-numero">10</span>
-                        Dati personali
-                    </a>
-                </li>
-
-                <li>
-                    <a href="#modifiche">
-                        <span class="indice-numero">11</span>
-                        Modifiche al regolamento
-                    </a>
-                </li>
-
-                <li>
-                    <a href="#contatti">
-                        <span class="indice-numero">12</span>
-                        Contatti
-                    </a>
-                </li>
-
-            </ol>
-
-        </section>
-
-
-        <!-- =====================================================
-             1
-             ===================================================== -->
-
-        <section class="sezione" id="accettazione">
-
-            <div class="sezione-header">
-
-                <div class="sezione-numero">01</div>
+                <div class="titolo-sezione-numero">01</div>
 
                 <h2>
                     Accettazione del regolamento
@@ -990,15 +91,11 @@
         </section>
 
 
-        <!-- =====================================================
-             2
-             ===================================================== -->
+        <section id="account" tabindex="-1">
 
-        <section class="sezione" id="account">
+            <div class="titolo-sezione">
 
-            <div class="sezione-header">
-
-                <div class="sezione-numero">02</div>
+                <div class="titolo-sezione-numero">02</div>
 
                 <h2>
                     Registrazione e account
@@ -1045,15 +142,11 @@
         </section>
 
 
-        <!-- =====================================================
-             3
-             ===================================================== -->
+        <section id="comportamento" tabindex="-1">
 
-        <section class="sezione" id="comportamento">
+            <div class="titolo-sezione">
 
-            <div class="sezione-header">
-
-                <div class="sezione-numero">03</div>
+                <div class="titolo-sezione-numero">03</div>
 
                 <h2>
                     Comportamento in chat e in partita
@@ -1126,15 +219,11 @@
         </section>
 
 
-        <!-- =====================================================
-             4
-             ===================================================== -->
+        <section id="staff" tabindex="-1">
 
-        <section class="sezione" id="staff">
+            <div class="titolo-sezione">
 
-            <div class="sezione-header">
-
-                <div class="sezione-numero">04</div>
+                <div class="titolo-sezione-numero">04</div>
 
                 <h2>
                     Divieto di spacciarsi per lo staff
@@ -1176,15 +265,11 @@
         </section>
 
 
-        <!-- =====================================================
-             5
-             ===================================================== -->
+        <section id="fairplay" tabindex="-1">
 
-        <section class="sezione" id="fairplay">
+            <div class="titolo-sezione">
 
-            <div class="sezione-header">
-
-                <div class="sezione-numero">05</div>
+                <div class="titolo-sezione-numero">05</div>
 
                 <h2>
                     Fair play e correttezza nelle partite
@@ -1221,15 +306,11 @@
         </section>
 
 
-        <!-- =====================================================
-             6
-             ===================================================== -->
+        <section id="partite" tabindex="-1">
 
-        <section class="sezione" id="partite">
+            <div class="titolo-sezione">
 
-            <div class="sezione-header">
-
-                <div class="sezione-numero">06</div>
+                <div class="titolo-sezione-numero">06</div>
 
                 <h2>
                     Partite pubbliche e private
@@ -1262,15 +343,11 @@
         </section>
 
 
-        <!-- =====================================================
-             7
-             ===================================================== -->
+        <section id="sanzioni" tabindex="-1">
 
-        <section class="sezione" id="sanzioni">
+            <div class="titolo-sezione">
 
-            <div class="sezione-header">
-
-                <div class="sezione-numero">07</div>
+                <div class="titolo-sezione-numero">07</div>
 
                 <h2>
                     Sistema di avvisi, sospensioni e ban
@@ -1354,15 +431,11 @@
         </section>
 
 
-        <!-- =====================================================
-             8
-             ===================================================== -->
+        <section id="ricorso" tabindex="-1">
 
-        <section class="sezione" id="ricorso">
+            <div class="titolo-sezione">
 
-            <div class="sezione-header">
-
-                <div class="sezione-numero">08</div>
+                <div class="titolo-sezione-numero">08</div>
 
                 <h2>
                     Contestare un provvedimento
@@ -1382,15 +455,11 @@
         </section>
 
 
-        <!-- =====================================================
-             9
-             ===================================================== -->
+        <section id="minori" tabindex="-1">
 
-        <section class="sezione" id="minori">
+            <div class="titolo-sezione">
 
-            <div class="sezione-header">
-
-                <div class="sezione-numero">09</div>
+                <div class="titolo-sezione-numero">09</div>
 
                 <h2>
                     Età minima e tutela dei minori
@@ -1423,15 +492,11 @@
         </section>
 
 
-        <!-- =====================================================
-             10
-             ===================================================== -->
+        <section id="dati" tabindex="-1">
 
-        <section class="sezione" id="dati">
+            <div class="titolo-sezione">
 
-            <div class="sezione-header">
-
-                <div class="sezione-numero">10</div>
+                <div class="titolo-sezione-numero">10</div>
 
                 <h2>
                     Dati personali
@@ -1450,15 +515,11 @@
         </section>
 
 
-        <!-- =====================================================
-             11
-             ===================================================== -->
+        <section id="modifiche" tabindex="-1">
 
-        <section class="sezione" id="modifiche">
+            <div class="titolo-sezione">
 
-            <div class="sezione-header">
-
-                <div class="sezione-numero">11</div>
+                <div class="titolo-sezione-numero">11</div>
 
                 <h2>
                     Modifiche al regolamento
@@ -1479,15 +540,11 @@
         </section>
 
 
-        <!-- =====================================================
-             12
-             ===================================================== -->
+        <section id="contatti" tabindex="-1">
 
-        <section class="sezione" id="contatti">
+            <div class="titolo-sezione">
 
-            <div class="sezione-header">
-
-                <div class="sezione-numero">12</div>
+                <div class="titolo-sezione-numero">12</div>
 
                 <h2>
                     Contatti
@@ -1514,19 +571,12 @@
             </div>
 
         </section>
-
-
-        <!-- =====================================================
-             FOOTER
-             ===================================================== -->
-
-        <footer>
-            © 2026 Giochi Società — Tutti i diritti riservati
-        </footer>
-
     </main>
-
+  </div>
+  <footer>
+    <span>© 2026 Giochi Società — Tutti i diritti riservati</span>
+    <a href="#inizio">Torna su <svg class="icona" width="20" height="20" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </footer>
 </div>
-
 </body>
 </html>

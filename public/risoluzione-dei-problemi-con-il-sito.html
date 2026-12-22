@@ -1,659 +1,70 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Risoluzione dei problemi | Giochi Società</title>
-
-<style>
-    * {
-        box-sizing: border-box;
-    }
-
-    :root {
-        --verde: #178861;
-        --verde-scuro: #106d4d;
-        --verde-hover: #147954;
-        --verde-chiaro: #eaf7f1;
-        --verde-soft: #f3faf7;
-
-        --testo: #17222b;
-        --testo-2: #55636e;
-        --testo-3: #8b97a1;
-
-        --sfondo: #eef2f5;
-        --superficie: #ffffff;
-        --superficie-2: #f8fafb;
-
-        --bordo: #e1e7eb;
-        --bordo-soft: #edf1f4;
-
-        --ombra-leggera:
-            0 2px 8px rgba(20, 31, 40, 0.05);
-
-        --ombra-media:
-            0 12px 35px rgba(20, 31, 40, 0.08);
-    }
-
-    html,
-    body {
-        width: 100%;
-        min-height: 100%;
-        margin: 0;
-        padding: 0;
-
-        background:
-            linear-gradient(
-                180deg,
-                #f5f7f9 0%,
-                #eef2f5 100%
-            );
-
-        color: var(--testo);
-
-        font-family:
-            Inter,
-            system-ui,
-            -apple-system,
-            BlinkMacSystemFont,
-            "Segoe UI",
-            Arial,
-            Helvetica,
-            sans-serif;
-
-        line-height: 1.65;
-    }
-
-    body {
-        min-height: 100vh;
-    }
-
-    a {
-        color: inherit;
-    }
-
-    /* =========================================================
-       CONTENITORE
-       ========================================================= */
-
-    .pagina-problemi {
-        width: 100%;
-        min-height: 100vh;
-
-        padding:
-            38px 22px 70px;
-    }
-
-    .contenitore {
-        width: min(100%, 980px);
-
-        margin: 0 auto;
-    }
-
-    /* =========================================================
-       HEADER
-       ========================================================= */
-
-    .intestazione {
-        position: relative;
-
-        padding:
-            30px 32px 29px;
-
-        margin-bottom: 22px;
-
-        border: 1px solid var(--bordo);
-
-        border-radius: 22px;
-
-        background:
-            linear-gradient(
-                135deg,
-                #ffffff 0%,
-                #f9fbfc 100%
-            );
-
-        box-shadow: var(--ombra-media);
-
-        overflow: hidden;
-    }
-
-    .intestazione::before {
-        content: "";
-
-        position: absolute;
-
-        left: 0;
-        top: 0;
-
-        width: 100%;
-        height: 4px;
-
-        background:
-            linear-gradient(
-                90deg,
-                var(--verde),
-                #2a9f78
-            );
-    }
-
-    .intestazione-etichetta {
-        margin-bottom: 8px;
-
-        color: var(--verde);
-
-        font-size: 11px;
-        font-weight: 800;
-
-        letter-spacing: 1.25px;
-
-        text-transform: uppercase;
-    }
-
-    .intestazione h1 {
-        margin: 0;
-
-        color: var(--testo);
-
-        font-size: clamp(28px, 4vw, 36px);
-
-        line-height: 1.15;
-
-        font-weight: 850;
-
-        letter-spacing: -0.8px;
-    }
-
-    .intestazione p {
-        margin: 10px 0 0;
-
-        color: var(--testo-3);
-
-        font-size: 13px;
-    }
-
-    .intestazione-sottotitolo {
-        max-width: 700px;
-
-        margin-top: 12px;
-
-        color: var(--testo-2);
-
-        font-size: 14px;
-
-        line-height: 1.6;
-    }
-
-    /* =========================================================
-       INDICE
-       ========================================================= */
-
-    .indice {
-        margin-bottom: 22px;
-
-        padding: 24px 26px;
-
-        border: 1px solid var(--bordo);
-
-        border-radius: 18px;
-
-        background: rgba(255, 255, 255, 0.94);
-
-        box-shadow: var(--ombra-leggera);
-    }
-
-    .indice-header {
-        display: flex;
-        align-items: center;
-        gap: 11px;
-
-        margin-bottom: 16px;
-    }
-
-    .indice-icona {
-        width: 36px;
-        height: 36px;
-        min-width: 36px;
-
-        display: flex;
-        align-items: center;
-        justify-content: center;
-
-        border-radius: 10px;
-
-        background: var(--verde-chiaro);
-        color: var(--verde);
-
-        font-size: 17px;
-    }
-
-    .indice h2 {
-        margin: 0;
-
-        color: var(--testo);
-
-        font-size: 17px;
-        font-weight: 800;
-    }
-
-    .indice ol {
-        margin: 0;
-        padding-left: 21px;
-
-        columns: 2;
-        column-gap: 42px;
-    }
-
-    .indice li {
-        break-inside: avoid;
-
-        margin-bottom: 8px;
-
-        padding-left: 2px;
-
-        color: var(--testo-2);
-
-        font-size: 13px;
-    }
-
-    .indice a {
-        color: var(--testo-2);
-
-        text-decoration: none;
-
-        transition:
-            color 0.18s ease;
-    }
-
-    .indice a:hover {
-        color: var(--verde);
-    }
-
-    /* =========================================================
-       CONTENUTO
-       ========================================================= */
-
-    .contenuto {
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-    }
-
-    section {
-        scroll-margin-top: 20px;
-
-        padding: 27px 29px;
-
-        border: 1px solid var(--bordo);
-
-        border-radius: 18px;
-
-        background: rgba(255, 255, 255, 0.96);
-
-        box-shadow: var(--ombra-leggera);
-    }
-
-    .titolo-sezione {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-
-        margin-bottom: 15px;
-    }
-
-    .titolo-sezione-numero {
-        width: 34px;
-        height: 34px;
-        min-width: 34px;
-
-        display: flex;
-        align-items: center;
-        justify-content: center;
-
-        border-radius: 10px;
-
-        background: var(--verde-chiaro);
-        color: var(--verde);
-
-        font-size: 12px;
-        font-weight: 800;
-    }
-
-    section h2 {
-        margin: 0;
-
-        color: var(--testo);
-
-        font-size: 19px;
-        line-height: 1.3;
-
-        font-weight: 800;
-
-        letter-spacing: -0.25px;
-    }
-
-    section p {
-        margin:
-            0 0 13px;
-
-        color: var(--testo-2);
-
-        font-size: 14px;
-
-        line-height: 1.75;
-    }
-
-    section p:last-child {
-        margin-bottom: 0;
-    }
-
-    section ul,
-    section ol {
-        margin:
-            9px 0 0;
-
-        padding-left: 21px;
-    }
-
-    section li {
-        margin-bottom: 9px;
-
-        color: var(--testo-2);
-
-        font-size: 14px;
-
-        line-height: 1.7;
-    }
-
-    section li:last-child {
-        margin-bottom: 0;
-    }
-
-    section ul ul {
-        margin-top: 8px;
-    }
-
-    strong {
-        color: var(--testo);
-    }
-
-    /* =========================================================
-       BOX EVIDENZA
-       ========================================================= */
-
-    .box-evidenza {
-        margin-top: 18px;
-
-        padding: 16px 18px;
-
-        border:
-            1px solid #ccebdd;
-
-        border-radius: 14px;
-
-        background:
-            linear-gradient(
-                135deg,
-                #f2fbf7 0%,
-                #ebf8f2 100%
-            );
-
-        color: #346d58;
-
-        font-size: 13px;
-
-        line-height: 1.65;
-    }
-
-    /* =========================================================
-       LINK STAFF
-       ========================================================= */
-
-    .link-staff {
-        color: var(--verde);
-
-        text-decoration: none;
-
-        font-weight: 750;
-
-        transition:
-            color 0.18s ease;
-    }
-
-    .link-staff:hover {
-        color: var(--verde-scuro);
-
-        text-decoration: underline;
-    }
-
-    /* =========================================================
-       AZIONI FINALI
-       ========================================================= */
-
-    .azioni-finali {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-
-        margin-top: 2px;
-    }
-
-    .link-home,
-    .link-contatti {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-
-        min-height: 44px;
-
-        padding: 0 18px;
-
-        border-radius: 11px;
-
-        background: var(--verde);
-
-        color: #ffffff;
-
-        text-decoration: none;
-
-        font-size: 13px;
-        font-weight: 750;
-
-        box-shadow:
-            0 5px 14px rgba(23, 136, 97, 0.17);
-
-        transition:
-            background 0.18s ease,
-            transform 0.18s ease,
-            box-shadow 0.18s ease;
-    }
-
-    .link-home:hover,
-    .link-contatti:hover {
-        background: var(--verde-scuro);
-
-        transform: translateY(-1px);
-
-        box-shadow:
-            0 8px 18px rgba(23, 136, 97, 0.21);
-    }
-
-    .link-home:active,
-    .link-contatti:active {
-        transform: scale(0.98);
-    }
-
-    /* =========================================================
-       FOOTER
-       ========================================================= */
-
-    footer {
-        margin-top: 28px;
-
-        padding:
-            22px 10px 0;
-
-        border-top:
-            1px solid var(--bordo);
-
-        text-align: center;
-
-        color: var(--testo-3);
-
-        font-size: 11px;
-    }
-
-    /* =========================================================
-       TABLET
-       ========================================================= */
-
-    @media (max-width: 760px) {
-
-        .pagina-problemi {
-            padding:
-                22px 14px 45px;
-        }
-
-        .intestazione {
-            padding:
-                26px 22px 24px;
-
-            border-radius: 18px;
-        }
-
-        .indice {
-            padding:
-                21px 20px;
-        }
-
-        .indice ol {
-            columns: 1;
-        }
-
-        section {
-            padding:
-                23px 21px;
-        }
-    }
-
-    /* =========================================================
-       MOBILE
-       ========================================================= */
-
-    @media (max-width: 520px) {
-
-        .pagina-problemi {
-            padding:
-                12px 9px 30px;
-        }
-
-        .intestazione {
-            padding:
-                23px 18px 21px;
-
-            margin-bottom: 13px;
-
-            border-radius: 16px;
-        }
-
-        .intestazione h1 {
-            font-size: 25px;
-        }
-
-        .intestazione p {
-            font-size: 11px;
-        }
-
-        .intestazione-sottotitolo {
-            font-size: 12px;
-        }
-
-        .indice {
-            padding:
-                18px 17px;
-
-            margin-bottom: 13px;
-
-            border-radius: 15px;
-        }
-
-        .indice li {
-            font-size: 12px;
-            margin-bottom: 7px;
-        }
-
-        .contenuto {
-            gap: 11px;
-        }
-
-        section {
-            padding:
-                19px 17px;
-
-            border-radius: 15px;
-        }
-
-        .titolo-sezione {
-            gap: 9px;
-
-            margin-bottom: 12px;
-        }
-
-        .titolo-sezione-numero {
-            width: 30px;
-            height: 30px;
-            min-width: 30px;
-
-            border-radius: 9px;
-
-            font-size: 10px;
-        }
-
-        section h2 {
-            font-size: 17px;
-        }
-
-        section p,
-        section li {
-            font-size: 13px;
-        }
-
-        .box-evidenza {
-            padding:
-                14px 15px;
-
-            font-size: 12px;
-
-            border-radius: 12px;
-        }
-
-        .link-home,
-        .link-contatti {
-            width: 100%;
-        }
-
-        footer {
-            font-size: 10px;
-        }
-    }
-</style>
-<script defer src="/natale/inverno.js?v=1"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Risoluzione dei problemi | Giochi Società</title>
+  <link rel="stylesheet" href="guide/pagine.css?v=1">
+  <script defer src="guide/pagine.js?v=1"></script>
+  <script defer src="/natale/inverno.js?v=1"></script>
 </head>
-
-<body>
-<div class="pagina-problemi">
-<div class="contenitore">
-<header class="intestazione">
-<div class="intestazione-etichetta">GIOCHI SOCIETÀ</div>
-<h1>Risoluzione dei problemi</h1>
-<p>Ultimo aggiornamento: agosto 2026</p>
-<div class="intestazione-sottotitolo">Guida per risolvere gli errori più comuni del sito, delle partite e delle nuove funzioni con microfono e videocamera.</div>
+<body data-tema="aiuto" id="inizio">
+<a class="salta" href="#testo">Vai al contenuto</a>
+<header class="barra">
+  <div class="larghezza">
+    <a class="marchio" href="https://solfriniluca1.wixstudio.com/giochisocieta/" target="_top">
+      <img src="logo.png" width="86" height="64" alt="" decoding="async">
+      <span>Giochi Società</span>
+    </a>
+    <div class="comandi">
+      <button type="button" class="stampa" aria-label="Stampa questa pagina" title="Stampa questa pagina" hidden><svg class="icona" width="20" height="20" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M18 12h1"/><path d="M6 15h12v6H6z"/></svg><span>Stampa</span></button>
+      <a href="https://solfriniluca1.wixstudio.com/giochisocieta/contattaci" target="_top" class="contatta"><svg class="icona" width="20" height="20" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 8 12 14 2 8"/><rect x="2" y="5" width="20" height="15" rx="3"/></svg>Contattaci</a>
+    </div>
+  </div>
 </header>
-<nav class="indice"><div class="indice-header"><div class="indice-icona">☰</div><h2>Indice</h2></div><ol><li><a href="#accesso">Problemi di accesso</a></li><li><a href="#account">Problemi con l'account</a></li><li><a href="#caricamento">Il sito non carica</a></li><li><a href="#partite">Problemi durante le partite</a></li><li><a href="#microfono">Problemi con il microfono</a></li><li><a href="#videocamera">Problemi con la videocamera</a></li><li><a href="#audio-video">Audio/video instabili</a></li><li><a href="#browser">Problemi del browser</a></li><li><a href="#server">Problemi del server</a></li><li><a href="#sicurezza">Privacy e sicurezza</a></li><li><a href="#contatti">Contattare assistenza</a></li></ol></nav>
-<main class="contenuto">
-            <section id="accesso">
+<div class="larghezza">
+  <header class="copertina">
+    <div class="presentazione">
+      <h1>Risoluzione dei problemi</h1>
+      <p>Guida per risolvere gli errori più comuni del sito, delle partite e delle nuove funzioni con microfono e videocamera.</p>
+      <div class="data"><svg class="icona" width="20" height="20" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M7 3v4m10-4v4M3 10h18m-14 4h3m4 0h3m-10 3h3"/></svg>Ultimo aggiornamento: agosto 2026</div>
+    </div>
+    <img class="disegno" src="guide/aiuto.svg" alt="" width="400" height="264" fetchpriority="high">
+  </header>
+  <div class="documento">
+    <aside class="strumenti" aria-label="Strumenti di lettura">
+      <div class="controlli">
+        <h2 class="titolo-indice"><svg class="icona" width="20" height="20" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h12M9 12h12M9 18h12M3 6h.5M3 12h.5M3 18h.5"/></svg>Indice</h2>
+        <form role="search" class="ricerca" hidden>
+          <svg class="icona" width="20" height="20" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+          <input type="search" placeholder="Cerca nella pagina" aria-label="Cerca nella pagina" maxlength="100" autocomplete="off" enterkeyhint="search">
+        </form>
+        <button type="button" class="apri-indice" aria-expanded="false" aria-controls="indice" hidden>Indice<svg class="icona" width="20" height="20" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      </div>
+      <p class="esito" role="status"></p>
+      <nav id="indice" aria-label="Indice della pagina">
+        <ol>
+          <li><a href="#accesso"><span class="numero" aria-hidden="true">01</span><span>Problemi di accesso</span></a></li>
+          <li><a href="#account"><span class="numero" aria-hidden="true">02</span><span>Problemi con l'account</span></a></li>
+          <li><a href="#caricamento"><span class="numero" aria-hidden="true">03</span><span>Il sito non carica</span></a></li>
+          <li><a href="#partite"><span class="numero" aria-hidden="true">04</span><span>Problemi durante le partite</span></a></li>
+          <li><a href="#microfono"><span class="numero" aria-hidden="true">05</span><span>Problemi con il microfono</span></a></li>
+          <li><a href="#videocamera"><span class="numero" aria-hidden="true">06</span><span>Problemi con la videocamera</span></a></li>
+          <li><a href="#audio-video"><span class="numero" aria-hidden="true">07</span><span>Audio/video instabili</span></a></li>
+          <li><a href="#browser"><span class="numero" aria-hidden="true">08</span><span>Problemi del browser</span></a></li>
+          <li><a href="#server"><span class="numero" aria-hidden="true">09</span><span>Problemi del server</span></a></li>
+          <li><a href="#sicurezza"><span class="numero" aria-hidden="true">10</span><span>Privacy e sicurezza</span></a></li>
+          <li><a href="#contatti"><span class="numero" aria-hidden="true">11</span><span>Contattare assistenza</span></a></li>
+        </ol>
+      </nav>
+    </aside>
+    <main id="testo" tabindex="-1">
+      <div class="nessuna" hidden>
+        <h2>Nessun risultato</h2>
+        <p>Prova con un’altra parola o torna al testo completo.</p>
+        <button type="button">Mostra tutte le sezioni</button>
+      </div>
+      <section id="accesso" tabindex="-1">
                 <div class="titolo-sezione">
                     <div class="titolo-sezione-numero">01</div>
                     <h2>Problemi di accesso</h2>
@@ -661,7 +72,7 @@
                 <p>Se non riesci ad accedere, verifica email e password, connessione Internet, cookie tecnici e stato del browser. Prova quindi a ricaricare la pagina o a effettuare nuovamente il login.</p><p>Se utilizzi un sistema di autenticazione esterno, verifica che il browser non stia bloccando la procedura o i cookie necessari.</p>
             </section>
 
-            <section id="account">
+            <section id="account" tabindex="-1">
                 <div class="titolo-sezione">
                     <div class="titolo-sezione-numero">02</div>
                     <h2>Problemi con l'account</h2>
@@ -669,7 +80,7 @@
                 <p>Se il profilo, l'avatar, il nickname, i messaggi o altri dati dell'account non vengono caricati correttamente, prova a ricaricare la pagina, uscire e rientrare nell'account e verificare la connessione.</p><p>Se il problema persiste, evita di creare account duplicati e contatta l'assistenza indicando cosa accade e, se possibile, il messaggio di errore visualizzato.</p>
             </section>
 
-            <section id="caricamento">
+            <section id="caricamento" tabindex="-1">
                 <div class="titolo-sezione">
                     <div class="titolo-sezione-numero">03</div>
                     <h2>Il sito non carica correttamente</h2>
@@ -677,7 +88,7 @@
                 <p>Svuota la cache se necessario, aggiorna il browser, disattiva temporaneamente estensioni che bloccano script o connessioni e prova una finestra privata per verificare eventuali conflitti.</p><p>Assicurati che JavaScript sia abilitato e che il browser non stia bloccando le connessioni necessarie al gioco in tempo reale.</p>
             </section>
 
-            <section id="partite">
+            <section id="partite" tabindex="-1">
                 <div class="titolo-sezione">
                     <div class="titolo-sezione-numero">04</div>
                     <h2>Problemi durante le partite</h2>
@@ -685,7 +96,7 @@
                 <p>Se la partita si blocca, il turno non si aggiorna o perdi la connessione, verifica prima la stabilità della rete. Attendi l'eventuale riconnessione automatica e ricarica la pagina solo se necessario.</p><ul><li>evita di aprire contemporaneamente più copie della stessa partita;</li><li>non chiudere la pagina durante un'operazione di riconnessione se il gioco sta tentando di ripristinare la sessione;</li><li>se il problema riguarda solo un giocatore, confronta la qualità della sua connessione con quella degli altri partecipanti.</li></ul>
             </section>
 
-            <section id="microfono">
+            <section id="microfono" tabindex="-1">
                 <div class="titolo-sezione">
                     <div class="titolo-sezione-numero">05</div>
                     <h2>Il microfono non funziona</h2>
@@ -693,7 +104,7 @@
                 <p>Se gli altri giocatori non ti sentono:</p><ul><li>verifica che il microfono non sia disattivato nei controlli del gioco;</li><li>controlla che il browser abbia il permesso di utilizzare il microfono;</li><li>verifica nelle impostazioni del sistema operativo che il browser possa accedere al microfono;</li><li>seleziona il dispositivo di ingresso corretto e controlla che non sia disattivato fisicamente;</li><li>chiudi applicazioni che potrebbero utilizzare il microfono in modo esclusivo e ricarica la pagina;</li><li>prova cuffie o un altro microfono per escludere un problema hardware.</li></ul><div class="box-evidenza">🎙️ Se avevi scelto «Blocca» nella richiesta del browser, normalmente devi riabilitare il microfono dalle autorizzazioni del sito prima di riprovare.</div>
             </section>
 
-            <section id="videocamera">
+            <section id="videocamera" tabindex="-1">
                 <div class="titolo-sezione">
                     <div class="titolo-sezione-numero">06</div>
                     <h2>La videocamera non funziona</h2>
@@ -701,7 +112,7 @@
                 <p>Se la tua immagine non compare o gli altri non riescono a vederti:</p><ul><li>verifica che la videocamera sia attivata nei controlli della partita;</li><li>controlla il permesso della videocamera nelle impostazioni del sito del browser;</li><li>verifica i permessi della fotocamera nelle impostazioni di privacy del sistema operativo;</li><li>chiudi programmi di videoconferenza o altre applicazioni che stanno usando la webcam;</li><li>se sono presenti più videocamere, seleziona quella corretta;</li><li>riavvia il browser o il dispositivo se la webcam rimane occupata o non viene rilevata.</li></ul>
             </section>
 
-            <section id="audio-video">
+            <section id="audio-video" tabindex="-1">
                 <div class="titolo-sezione">
                     <div class="titolo-sezione-numero">07</div>
                     <h2>Audio o video scattano, si bloccano o hanno ritardo</h2>
@@ -709,7 +120,7 @@
                 <p>Le comunicazioni in tempo reale sono sensibili alla qualità della rete. Se audio o video sono instabili:</p><ul><li>avvicinati al router o utilizza una connessione cablata quando possibile;</li><li>interrompi download, streaming o sincronizzazioni pesanti in background;</li><li>chiudi schede e programmi non necessari;</li><li>prova a disattivare la videocamera mantenendo solo l'audio per ridurre il traffico e il carico del dispositivo;</li><li>se utilizzi una rete mobile, verifica copertura e stabilità del segnale.</li></ul>
             </section>
 
-            <section id="browser">
+            <section id="browser" tabindex="-1">
                 <div class="titolo-sezione">
                     <div class="titolo-sezione-numero">08</div>
                     <h2>Problemi del browser</h2>
@@ -717,7 +128,7 @@
                 <p>Aggiorna il browser all'ultima versione disponibile. Se il problema riguarda solo un browser, prova temporaneamente un altro browser moderno per capire se si tratta di incompatibilità, estensioni o impostazioni locali.</p><p>Controlla in particolare cookie, JavaScript, autorizzazioni del sito, microfono, videocamera, riproduzione audio e protezioni che possano bloccare connessioni in tempo reale.</p>
             </section>
 
-            <section id="server">
+            <section id="server" tabindex="-1">
                 <div class="titolo-sezione">
                     <div class="titolo-sezione-numero">09</div>
                     <h2>Problemi del server</h2>
@@ -725,7 +136,7 @@
                 <p>Potrebbero verificarsi interruzioni temporanee dovute a manutenzione, aggiornamenti, problemi tecnici, rete o indisponibilità di servizi esterni. In questi casi alcune funzioni possono risultare temporaneamente non disponibili.</p><p>Se il problema coinvolge contemporaneamente più utenti o più partite, attendi alcuni minuti e riprova prima di modificare le impostazioni del dispositivo.</p>
             </section>
 
-            <section id="sicurezza">
+            <section id="sicurezza" tabindex="-1">
                 <div class="titolo-sezione">
                     <div class="titolo-sezione-numero">10</div>
                     <h2>Privacy e sicurezza durante audio/video</h2>
@@ -733,16 +144,19 @@
                 <p>Se microfono o videocamera sembrano attivi quando non dovrebbero, disattivali immediatamente dai controlli del gioco e revoca il relativo permesso dalle impostazioni del browser. Chiudi la scheda se necessario.</p><p>Non condividere tramite webcam o microfono password, documenti, dati bancari o altre informazioni riservate. Se un altro utente mostra o comunica contenuti inappropriati, interrompi la comunicazione e utilizza gli strumenti di segnalazione disponibili.</p>
             </section>
 
-            <section id="contatti">
+            <section id="contatti" tabindex="-1">
                 <div class="titolo-sezione">
                     <div class="titolo-sezione-numero">11</div>
                     <h2>Contattare assistenza</h2>
                 </div>
                 <p>Se il problema persiste, contatta l'assistenza indicando dispositivo, sistema operativo, browser e versione, tipo di connessione, funzione interessata e messaggio di errore.</p><p>Per problemi di microfono o videocamera specifica anche se il browser ha concesso il permesso e se il dispositivo funziona correttamente in altre applicazioni. Non inviare password o altri dati riservati nelle richieste di assistenza.</p><div class="azioni-finali"><a href="https://solfriniluca1.wixstudio.com/giochisocieta" class="link-home">← Torna alla home</a></div>
             </section>
-</main>
-<footer>© 2026 Giochi Società — Tutti i diritti riservati</footer>
-</div>
+    </main>
+  </div>
+  <footer>
+    <span>© 2026 Giochi Società — Tutti i diritti riservati</span>
+    <a href="#inizio">Torna su <svg class="icona" width="20" height="20" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </footer>
 </div>
 </body>
 </html>

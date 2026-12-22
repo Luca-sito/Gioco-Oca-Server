@@ -2,179 +2,434 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
-<title>Contatti - Giochi Società</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contattaci | Giochi Società</title>
 <style>
-* { box-sizing: border-box; }
+:root {
+  color-scheme:light;
+  --blu:#1956c6;
+  --inchiostro:#112950;
+  --secondario:#425775;
+  --bordo:#dbe4f3;
+  --spazio:clamp(18px,2.4vw,30px);
+}
+* {box-sizing:border-box}
 body {
-  margin: 0;
-  background: #101820;
-  color: #e8e8e8;
-  font-family: Arial, sans-serif;
-  line-height: 1.6;
+  margin:0;
+  background:#f3f6fc;
+  color:var(--inchiostro);
+  font:16px/1.5 "Segoe UI",system-ui,sans-serif;
+  -webkit-text-size-adjust:100%;
+  -webkit-font-smoothing:antialiased;
 }
-.contenitore {
-  max-width: 850px;
-  margin: auto;
-  padding: 40px 24px 80px;
+h1,h2,p {margin:0}
+h1,h2 {line-height:1.16;letter-spacing:-.036em}
+a {color:var(--blu);text-underline-offset:3px}
+button,input,textarea,select {font:inherit;color:inherit}
+button,select {cursor:pointer}
+a:focus-visible,button:focus-visible {outline:3px solid #347be6;outline-offset:3px}
+.icona {
+  display:block;
+  flex:none;
+  width:21px;
+  height:21px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.85;
+  stroke-linecap:round;
+  stroke-linejoin:round;
 }
-.intestazione {
-  text-align: center;
-  margin-bottom: 40px;
-  padding-bottom: 25px;
-  border-bottom: 2px solid #ffd700;
+.barra {background:white;border-bottom:1px solid var(--bordo)}
+.barra-interno,main,footer {width:min(1120px,94%);margin-inline:auto}
+.barra-interno,.marchio,.aiuto,.azioni,.tema,.intestazione,footer,#btnInvia {
+  display:flex;
+  align-items:center;
+  gap:9px;
 }
-.intestazione h1 { color: #ffd700; font-size: 32px; margin: 0 0 10px; }
-.intestazione p { color: #999; }
-
-.box-contatti {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 20px;
-  margin-bottom: 35px;
+.barra-interno,.azioni,footer {justify-content:space-between}
+.barra-interno {min-height:74px}
+.marchio {
+  color:inherit;
+  text-decoration:none;
+  gap:4px;
+  font-size:22px;
+  font-weight:800;
+  letter-spacing:-.045em;
+  line-height:1;
 }
-.card {
-  background: #1e2a38;
-  border: 1px solid #333;
-  border-radius: 12px;
-  padding: 22px;
-  cursor: pointer;
-  transition: .25s;
+.marchio img {display:block;width:86px;height:64px;object-fit:cover;object-position:center 38%}
+.aiuto {
+  gap:6px;
+  font-size:14px;
+  font-weight:650;
+  text-decoration:none;
+  padding:10px 0;
 }
-.card:hover { transform: translateY(-5px); border-color: #ffd700; }
-.card h2 { color: #ffd700; font-size: 20px; }
-.card p { font-size: 14px; color: #ddd; }
-
+.aiuto .icona {width:17px;height:17px}
+.aiuto:hover {text-decoration:underline}
+.testata {
+  position:relative;
+  overflow:hidden;
+  color:white;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  margin-block:var(--spazio);
+  min-height:186px;
+  padding:26px 40% 26px 4%;
+  border-radius:24px;
+  background:radial-gradient(ellipse at 75% 0%,#357bf1,transparent 58%),linear-gradient(112deg,#123787,#1957c9 62%,#1853c2);
+}
+.etichetta {font-size:12px;letter-spacing:.12em;font-weight:750;color:#ffe599;text-transform:uppercase}
+h1 {font-size:clamp(34px,4vw,48px);font-weight:770;margin:6px 0 8px}
+.sottotitolo {max-width:535px;font-size:17px;color:#f2f7ff;text-wrap:pretty}
+.illustrazione {width:min(41%,410px);max-height:100%;position:absolute;right:3%;top:50%;transform:translateY(-50%);overflow:visible}
+.area-form {display:grid;grid-template-columns:minmax(0, .88fr) minmax(0, 1.5fr);gap:var(--spazio);align-items:start}
 .modulo {
-  background: #1e2a38;
-  border: 1px solid #333;
-  border-radius: 12px;
-  padding: 25px;
+  border-radius:23px;
+  background:white;
+  border:1px solid var(--bordo);
+  padding:var(--spazio);
+  box-shadow:0 10px 36px #152f6009;
+  scroll-margin-top:12px;
 }
-.modulo h2 { color: #ffd700; }
-
-label { display: block; margin-top: 15px; color: #ffd700; font-weight: bold; }
-input, select, textarea {
-  width: 100%;
-  padding: 12px;
-  margin-top: 6px;
-  background: #101820;
-  color: white;
-  border: 1px solid #444;
-  border-radius: 8px;
-  font-size: 14px;
+h2 {font-size:clamp(21px,2.2vw,26px);font-weight:720}
+.temi {padding:8px 0}
+.temi p {color:var(--secondario);font-size:15px;margin-top:8px;margin-bottom:18px}
+.tema {
+  text-align:left;
+  gap:14px;
+  width:100%;
+  background:white;
+  border:1px solid var(--bordo);
+  border-radius:17px;
+  padding:17px;
+  margin-top:12px;
+  box-shadow:0 3px 8px #18305204;
+  transition:border-color .15s,background-color .15s;
 }
-textarea { height: 130px; resize: none; }
-
-button {
-  margin-top: 20px;
-  padding: 12px 25px;
-  background: #ffd700;
-  border: none;
-  border-radius: 8px;
-  font-weight: bold;
-  cursor: pointer;
+.tema:hover {border-color:#85adef}
+.tema[aria-pressed=true] {border-color:#3775da;background:#f8fbff;box-shadow:inset 0 0 0 1px #3775da}
+.simbolo {
+  display:grid;
+  place-items:center;
+  width:43px;
+  height:43px;
+  border-radius:14px;
+  flex:none;
+  background:#e5efff;
+  color:var(--blu);
 }
-button:hover { background: #ffaa00; }
-button:disabled { background: #777; cursor: not-allowed; }
-
-#risultato {
-  display: none;
-  margin-top: 20px;
-  background: #162b20;
-  border: 1px solid #00cc66;
-  border-radius: 8px;
-  padding: 15px;
-  color: #baffd0;
+.simbolo .icona {height:24px;width:24px}
+.segnala .simbolo {background:#fff1cf;color:#976100}
+.collabora .simbolo {background:#dcf6ef;color:#07745b}
+.generico .simbolo {background:#eeebff;color:#6351a9}
+.tema strong {display:block;line-height:1.2;font-size:16px}
+.tema small {color:var(--secondario);display:block;font-size:14px;line-height:1.4;margin-top:5px;text-wrap:pretty}
+.indicatore {margin-left:auto;display:grid;place-items:center;flex:none;color:#677e9b}
+.indicatore .icona {width:18px;height:18px}
+.tema[aria-pressed=true] .freccia,.tema[aria-pressed=false] .spunta {display:none}
+.tema[aria-pressed=true] .indicatore {background:var(--blu);color:white;border-radius:50%;height:19px;width:19px}
+.spunta {padding:2px;stroke-width:2.8}
+.intestazione {gap:11px;margin-bottom:22px}
+.intestazione .icona {width:26px;height:26px;color:var(--blu)}
+.form-riga {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.campo {margin-bottom:17px}
+label {display:block;font-weight:650;font-size:15px;margin-bottom:6px}
+label span {color:#b1293f}
+input,textarea,select {
+  display:block;
+  width:100%;
+  border-radius:11px;
+  background:#fbfcff;
+  padding:11px 13px;
+  line-height:1.4;
+  border:1px solid #bfcde0;
+  font-size:16px;
+  transition:border-color .16s,box-shadow .16s;
 }
-#errore {
-  display: none;
-  margin-top: 20px;
-  background: #2b1616;
-  border: 1px solid #cc0000;
-  border-radius: 8px;
-  padding: 15px;
-  color: #ffb3b3;
+textarea {min-height:116px;height:140px;resize:vertical}
+input::placeholder,textarea::placeholder {color:#697993;opacity:1}
+input:focus,textarea:focus,select:focus {outline:0;background:white;border-color:#1d5bc8;box-shadow:0 0 0 3px #286ae21e}
+.selezione {position:relative}
+select {appearance:none;padding-right:37px}
+.selezione .icona {pointer-events:none;position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--blu)}
+.legenda {display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+#conteggio,.obbligatori {color:#5d708c;font-size:13px;font-variant-numeric:tabular-nums}
+.azioni {gap:16px;flex-wrap:wrap}
+#btnInvia {
+  background:#ffd357;
+  box-shadow:0 3px 0 #e7a415;
+  border:1px solid #f4bf24;
+  border-radius:12px;
+  justify-content:center;
+  font-size:16px;
+  min-height:48px;
+  font-weight:720;
+  line-height:1.2;
+  padding:10px 23px;
+  transition:background .15s;
 }
-
-.link-home {
-  display: inline-block;
-  margin-top: 30px;
-  padding: 10px 20px;
-  background: #ffd700;
-  color: #111;
-  text-decoration: none;
-  border-radius: 8px;
-  font-weight: bold;
-}
-.link-home:hover { background: #ffaa00; }
-
+#btnInvia::after {content:"";width:20px;height:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23112950' stroke-linejoin='round' stroke-width='2'%3E%3Cpath d='m3 10 18-7-7 18-3-8-8-3 18-7-10 10'/%3E%3C/svg%3E") center/contain no-repeat}
+#btnInvia:hover {background:#ffde76}
+#btnInvia:active {transform:translateY(1px)}
+#btnInvia:disabled {opacity:.72;cursor:progress}
+#btnInvia:disabled::after {display:none}
+#risultato,#errore {display:none;margin-top:18px;border-radius:11px;padding:12px 14px;font-weight:600;overflow-wrap:anywhere}
+#risultato {background:#dcfaed;color:#085f43}
+#errore {background:#ffedf1;color:#a21632}
 footer {
-  text-align: center;
-  margin-top: 50px;
-  border-top: 1px solid #333;
-  padding-top: 20px;
-  color: #777;
-  font-size: 13px;
+  color:#566985;
+  font-size:14px;
+  border-top:1px solid #d5e0ef;
+  padding-block:20px 30px;
+  margin-top:var(--spazio);
 }
+footer a {font-weight:600}
+@media(min-width:1000px) and (min-height:1050px){
+  :root{--spazio:36px}
+  .testata{min-height:228px}
+  .tema{padding:21px 18px;margin-top:16px}
+  .campo{margin-bottom:23px}
+  textarea{height:185px}
+}
+@media(max-width:980px){
+  .barra-interno{min-height:62px}
+  .marchio{font-size:19px}
+  .marchio img{width:72px;height:54px}
+  .testata{border-radius:20px;min-height:145px;padding-block:20px}
+  .illustrazione{right:1%}
+  .tema{padding:13px;gap:10px}
+  .tema small{font-size:13px}
+  .simbolo{width:36px;height:36px;border-radius:12px}
+  .simbolo .icona{width:21px;height:21px}
+}
+@media(min-width:701px) and (max-height:920px){
+  :root{--spazio:18px}
+  .testata{padding-block:15px;min-height:132px}
+  .etichetta{font-size:11px}
+  .sottotitolo{font-size:15px}
+  h1{font-size:36px;margin-block:4px}
+  .intestazione{margin-bottom:14px}
+  .campo{margin-bottom:12px}
+  label{font-size:14px;margin-bottom:4px}
+  input,textarea,select{padding-block:9px}
+  textarea{height:117px;min-height:88px}
+  .tema{margin-top:10px;padding-block:13px}
+  .temi p{margin-block:5px 13px}
+  .temi{padding-top:2px}
+  footer{padding-block:14px}
+}
+@media(min-width:701px) and (max-height:820px){
+  :root{--spazio:14px}
+  .barra-interno{min-height:52px}
+  .marchio img{width:61px;height:46px}
+  .testata{padding-block:13px;min-height:108px}
+  h1{font-size:30px}
+  .sottotitolo{font-size:14px;line-height:1.34}
+  .etichetta{display:none}
+  .tema{margin-top:8px;padding:11px;gap:10px}
+  .tema small{margin-top:3px;line-height:1.3}
+  .tema strong{font-size:15px}
+  .temi p{font-size:14px;margin-bottom:10px}
+  .campo{margin-bottom:10px}
+  textarea{height:96px}
+  .intestazione{margin-bottom:12px}
+  #btnInvia{padding-inline:13px;min-height:41px;font-size:15px}
+  footer{padding-block:10px;font-size:13px}
+}
+@media(max-width:700px){
+  .barra-interno,main,footer{width:calc(100% - 28px)}
+  .area-form,.form-riga{grid-template-columns:1fr}
+  .form-riga{gap:0}
+  .marchio{gap:2px;font-size:17px}
+  .marchio img{width:62px;height:48px}
+  .aiuto{font-size:13px;gap:4px}
+  .testata{padding:20px 18px;min-height:140px;margin-top:14px}
+  h1{font-size:31px;margin-bottom:12px}
+  .sottotitolo{font-size:15px;max-width:none;line-height:1.4}
+  .illustrazione{width:138px;top:0;right:-8px;transform:none}
+  .etichetta{font-size:10px}
+  .temi{padding-block:0}
+  .temi p{margin:5px 0 13px;font-size:14px}
+  .tema{margin:9px 0 0;gap:11px}
+  .modulo{border-radius:17px}
+  .intestazione{gap:8px;margin-bottom:16px}
+  .intestazione .icona{width:22px;height:22px}
+  .campo{margin-bottom:14px}
+  .azioni{flex-direction:column;align-items:stretch;gap:9px}
+  #btnInvia{width:100%}
+  textarea{height:122px}
+  footer{flex-direction:column-reverse;font-size:12px;text-align:center;padding:17px 0}
+}
+@media(max-width:369px){
+  :root{--spazio:14px}
+  .barra-interno,main,footer{width:calc(100% - 18px)}
+  .illustrazione{width:109px}
+  .testata{padding:16px 13px}
+  .sottotitolo{font-size:14px}
+  .aiuto{font-size:12px}
+  .tema{gap:9px;padding:10px}
+  .tema small{font-size:12.5px}
+  .tema .simbolo{width:32px;height:32px}
+  .tema .indicatore{width:17px}
+  .campo{margin-bottom:10px}
+  .temi p{font-size:13px;margin:6px 0 9px}
+  .intestazione{margin-bottom:12px}
+  #conteggio{font-size:12px}
+  textarea{min-height:88px;height:100px}
+  label{font-size:14px}
+  .obbligatori{font-size:12px}
+}
+@media(min-width:701px) and (max-width:980px) and (max-height:860px),(max-width:369px){
+  .tema:not([aria-pressed=true]) small {display:none}
+  .tema {padding-block:12px}
+}
+@media(max-width:369px){
+  .testata{min-height:110px;padding-block:12px}
+  .testata h1{margin-top:0;font-size:28px}
+  .etichetta{display:none}
+  .illustrazione{width:93px}
+  .sottotitolo{font-size:13px}
+  .tema{padding-block:8px}
+  .temi p{display:none}
+  footer{padding-block:10px;font-size:11px}
+  .barra-interno{min-height:54px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script defer src="/natale/inverno.js?v=1"></script>
 </head>
 <body>
-
-<div class="contenitore">
-
-  <div class="intestazione">
-    <h1>📩 Contatti Giochi Società</h1>
-    <p>Contatta lo staff per assistenza, segnalazioni o informazioni.</p>
+<header class="barra">
+  <div class="barra-interno">
+    <a class="marchio" href="https://solfriniluca1.wixstudio.com/giochisocieta/" target="_top"><img src="logo.png" width="86" height="64" alt="" decoding="async">
+      <span>Giochi Società</span></a>
+    <a class="aiuto" href="lobby.html"><svg aria-hidden="true" focusable="false" class="icona " viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Torna al gioco</a>
   </div>
-
-  <div class="box-contatti">
-    <div class="card" onclick="scegli('Assistenza tecnica')">
-      <h2>🛠 Assistenza</h2>
-      <p>Problemi con il gioco, accesso o errori tecnici.</p>
-    </div>
-    <div class="card" onclick="scegli('Segnalazione')">
-      <h2>⚠️ Segnalazioni</h2>
-      <p>Segnala utenti, problemi nelle partite o comportamenti scorretti.</p>
-    </div>
-    <div class="card" onclick="scegli('Collaborazioni')">
-      <h2>🤝 Collaborazioni</h2>
-      <p>Proposte, partnership o richieste relative ai giochi.</p>
-    </div>
+</header>
+<main>
+  <div class="testata">
+    <p class="etichetta">Centro assistenza</p>
+    <h1>Contattaci</h1>
+    <p class="sottotitolo">Hai una domanda o un problema durante una partita? Scrivi allo staff di Giochi Società.</p>
+    <svg class="illustrazione" viewBox="0 0 400 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="carta" x2=".28" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d8eaff"/></linearGradient>
+    <linearGradient id="busta" x2="0" y2="1"><stop stop-color="#ffe486"/><stop offset="1" stop-color="#ffbf27"/></linearGradient>
+    <linearGradient id="pedina" x1="0" y1="0" x2="1" y2=".75"><stop stop-color="#85ffed"/><stop offset=".5" stop-color="#1cd2ba"/><stop offset="1" stop-color="#068d98"/></linearGradient>
+    <path id="stella" d="M0 -10Q1 -1 9 0Q1 1 0 10Q-1 1 -9 0Q-1 -1 0 -10"/>
+  </defs>
+  <circle cx="205" cy="96" r="141" fill="#c6e7ff" opacity=".09"/>
+  <circle cx="205" cy="96" r="106" fill="#b0d7ff" opacity=".12"/>
+  <path d="M-25 91C33 56 119 23 99 72S37 91 98 67C177 35 283 160 425 79" stroke="#dcf1ff" stroke-width="2.6" stroke-dasharray="4.3 7.5" stroke-linecap="round" opacity=".6"/>
+  <g transform="translate(116 8) rotate(-8 83 92)">
+    <path d="M10 73 74 28Q83 22 92 28L156 73V155Q156 165 146 165H20Q10 165 10 155Z" fill="#0c3595" opacity=".42" transform="translate(3 5)"/>
+    <path d="M10 73 74 28Q83 22 92 28L156 73V155Q156 165 146 165H20Q10 165 10 155Z" fill="#ee9c15"/>
+    <path d="M10 73 74 24Q83 18 92 24L156 73V105H10Z" fill="#ffc030"/>
+    <path d="M10 73H156L83 138Z" fill="#dc8614"/>
+    <rect x="28" y="46" width="110" height="93" rx="8" fill="url(#carta)"/>
+    <path d="M44 62H73M44 75H121M44 87H112M68 100H94" stroke="#7fabf4" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M10 73 83 124 156 73V149Q156 160 146 160H20Q10 160 10 149Z" fill="#ffcf4c"/>
+    <path d="M10 74 75 119 10 151M156 74 90 119 156 151" fill="#ffe487" opacity=".65"/>
+    <path d="M12 154 73 108Q83 100 93 108L154 154Q152 160 146 160H20Q14 160 12 154Z" fill="url(#busta)"/>
+    <path d="M15 151 74 107Q83 100 92 107L151 151" stroke="#fff1ab" stroke-width="2.5"/>
+  </g>
+  <g transform="translate(247 20) rotate(7)">
+    <path d="M15 5H66Q81 5 81 20V43Q81 58 66 58H38L18 72V58H15Q0 58 0 43V20Q0 5 15 5Z" fill="#0a389c" opacity=".38"/>
+    <path d="M15 0H66Q81 0 81 15V38Q81 53 66 53H38L18 67V53H15Q0 53 0 38V15Q0 0 15 0Z" fill="url(#carta)"/>
+    <g fill="#2059c9"><circle cx="23" cy="27" r="5"/><circle cx="40" cy="27" r="5"/><circle cx="57" cy="27" r="5"/></g>
+  </g>
+  <g transform="translate(73 123) rotate(-17)">
+    <rect y="4" width="43" height="43" rx="9" fill="#ae314d"/>
+    <rect width="43" height="43" rx="9" fill="#ff5863"/>
+    <path d="M3 9Q3 3 10 3H33" stroke="#ff9e95" stroke-width="2" stroke-linecap="round"/>
+    <g fill="#fff"><circle cx="11" cy="11" r="4"/><circle cx="32" cy="32" r="4"/><circle cx="21.5" cy="21.5" r="4"/><circle cx="32" cy="11" r="4"/><circle cx="11" cy="32" r="4"/></g>
+  </g>
+  <g transform="translate(310 107) rotate(13)">
+    <path d="M-8 9Q-8 25 -17 34H17Q8 25 8 9Z" fill="url(#pedina)"/>
+    <rect x="-21" y="32" width="42" height="10" rx="5" fill="#046f88"/>
+    <rect x="-21" y="29" width="42" height="10" rx="5" fill="url(#pedina)"/>
+    <circle r="14" fill="url(#pedina)"/><circle cx="-5" cy="-6" r="3" fill="white" opacity=".8"/>
+  </g>
+  <g fill="#ffe386"><use href="#stella" x="48" y="47"/><use href="#stella" x="349" y="137"/><circle cx="269" cy="162" r="4"/></g>
+  <g fill="#fff"><use href="#stella" x="331" y="81"/><use href="#stella" x="127" y="37"/><circle cx="67" cy="95" r="3"/><circle cx="363" cy="40" r="3"/></g>
+</svg>
   </div>
-
-  <div class="modulo">
-    <h2>Invia un messaggio</h2>
-
-    <label>Motivo del contatto</label>
-    <select id="motivo">
-      <option>Assistenza tecnica</option>
-      <option>Segnalazione</option>
-      <option>Collaborazioni</option>
-      <option>Altro (specificare nella descrizione)</option>
-    </select>
-
-    <label>Nickname</label>
-    <input id="nickname" placeholder="Il tuo nome nel gioco">
-
-    <label>Email</label>
-    <input id="email" placeholder="La tua email">
-
-    <label>Messaggio</label>
-    <textarea id="testo" placeholder="Scrivi qui il messaggio..."></textarea>
-
-    <button id="btnInvia" onclick="inviaMessaggio()">Invia richiesta</button>
-
-    <div id="risultato">✅ Messaggio inviato correttamente. Lo staff lo leggerà al più presto.</div>
-    <div id="errore"></div>
+  <div class="area-form">
+    <section class="temi" aria-labelledby="temi-titolo">
+      <h2 id="temi-titolo">Come possiamo aiutarti?</h2>
+      <p>Scegli un argomento.</p>
+      <div class="box-contatti">
+        <button type="button" class="tema supporto" data-tema="Assistenza tecnica" aria-pressed="true" aria-controls="motivo" onclick="scegli('Assistenza tecnica')">
+          <span class="simbolo"><svg aria-hidden="true" focusable="false" class="icona " viewBox="0 0 24 24"><path d="M3 14v-2a9 9 0 0 1 18 0v5a4 4 0 0 1-4 4h-5 M3 12h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h0a2 2 0 0 1-2-2v-5ZM21 12h-2a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1"/></svg></span>
+          <span><strong>Assistenza tecnica</strong><small>Indica la pagina o il gioco e descrivi il problema.</small></span>
+          <span class="indicatore"><svg aria-hidden="true" focusable="false" class="icona freccia" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg><svg aria-hidden="true" focusable="false" class="icona spunta" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span>
+        </button>
+        <button type="button" class="tema segnala" data-tema="Segnalazione" aria-pressed="false" aria-controls="motivo" onclick="scegli('Segnalazione')">
+          <span class="simbolo"><svg aria-hidden="true" focusable="false" class="icona " viewBox="0 0 24 24"><path d="M5 21V4c6-5 8 5 15 0v10c-7 5-9-5-15 0"/></svg></span>
+          <span><strong>Segnalazioni</strong><small>Indica il nickname del giocatore e racconta cosa è successo.</small></span>
+          <span class="indicatore"><svg aria-hidden="true" focusable="false" class="icona freccia" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg><svg aria-hidden="true" focusable="false" class="icona spunta" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span>
+        </button>
+        <button type="button" class="tema collabora" data-tema="Collaborazioni" aria-pressed="false" aria-controls="motivo" onclick="scegli('Collaborazioni')">
+          <span class="simbolo"><svg aria-hidden="true" focusable="false" class="icona " viewBox="0 0 24 24"><path d="M15 20v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1M12 7.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0ZM16 4a3.5 3.5 0 0 1 0 7M18 15a4 4 0 0 1 4 4v1"/></svg></span>
+          <span><strong>Collaborazioni</strong><small>Presenta la tua proposta di collaborazione.</small></span>
+          <span class="indicatore"><svg aria-hidden="true" focusable="false" class="icona freccia" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg><svg aria-hidden="true" focusable="false" class="icona spunta" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span>
+        </button>
+        <button type="button" class="tema generico" data-tema="Altro" aria-pressed="false" aria-controls="motivo" onclick="scegli('Altro')">
+          <span class="simbolo"><svg aria-hidden="true" focusable="false" class="icona " viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-6 4v-4a2 2 0 0 1-1-2V6a2 2 0 0 1 2-2ZM8 9h8M8 13h5"/></svg></span>
+          <span><strong>Altro</strong><small>Per domande o suggerimenti sul sito e sui giochi.</small></span>
+          <span class="indicatore"><svg aria-hidden="true" focusable="false" class="icona freccia" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg><svg aria-hidden="true" focusable="false" class="icona spunta" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span>
+        </button>
+      </div>
+    </section>
+    <section class="modulo" role="form" aria-labelledby="titolo-form">
+      <div class="intestazione">
+        <svg aria-hidden="true" focusable="false" class="icona " viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM3 6l9 7 9-7"/></svg>
+        <h2 id="titolo-form">Invia un messaggio</h2>
+      </div>
+      <div class="form-riga">
+        <div class="campo">
+          <label for="nickname">Nickname <span aria-hidden="true">*</span></label>
+          <input id="nickname" type="text" maxlength="30" autocomplete="nickname" placeholder="Il tuo nickname" required>
+        </div>
+        <div class="campo">
+          <label for="email">Email <span aria-hidden="true">*</span></label>
+          <input id="email" type="email" autocomplete="email" placeholder="La tua email" required>
+        </div>
+      </div>
+      <div class="campo">
+        <label for="motivo">Categoria <span aria-hidden="true">*</span></label>
+        <div class="selezione">
+          <select id="motivo" required>
+            <option value="Assistenza tecnica">Assistenza tecnica</option>
+            <option value="Segnalazione">Segnalazione</option>
+            <option value="Collaborazioni">Collaborazioni</option>
+            <option value="Altro">Altro</option>
+          </select>
+          <svg aria-hidden="true" focusable="false" class="icona " viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+      </div>
+      <div class="campo">
+        <div class="legenda">
+          <label for="testo">Messaggio <span aria-hidden="true">*</span></label>
+          <span id="conteggio">0 / 1000</span>
+        </div>
+        <textarea id="testo" maxlength="1000" placeholder="Descrivi la tua richiesta e aggiungi i dettagli utili…" aria-describedby="conteggio" required></textarea>
+      </div>
+      <div class="azioni">
+        <p class="obbligatori">* Campi obbligatori</p>
+        <button id="btnInvia" type="button" onclick="inviaMessaggio()">Invia richiesta</button>
+      </div>
+      <div id="risultato" role="status">✓ Il tuo messaggio è stato inviato correttamente allo staff.</div>
+      <div id="errore" role="alert"></div>
+    </section>
   </div>
-
-  <a href="lobby.html" class="link-home">← Torna al gioco</a>
-
-  <footer>© 2026 Giochi Società — Tutti i diritti riservati</footer>
-
-</div>
+</main>
+<footer>
+  <span>© 2026 Giochi Società · Tutti i diritti riservati</span>
+  <a href="privacy-policy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+</footer>
 
 <script>
 function scegli(tipo) {
@@ -245,6 +500,26 @@ async function inviaMessaggio() {
   }
 }
 </script>
-
+<script>
+(() => {
+  const categoria = document.getElementById('motivo');
+  const testo = document.getElementById('testo');
+  const conta = document.getElementById('conteggio');
+  const opzioni = document.querySelectorAll('[data-tema]');
+  const aggiornaCategoria = () => {
+    for (const voce of opzioni) {
+      voce.setAttribute('aria-pressed', String(voce.dataset.tema === categoria.value));
+    }
+  };
+  const contaTesto = () => { conta.textContent = testo.value.length + ' / ' + testo.maxLength; };
+  categoria.addEventListener('change', aggiornaCategoria);
+  for (const voce of opzioni) voce.addEventListener('click', aggiornaCategoria);
+  testo.addEventListener('input', contaTesto);
+  new MutationObserver(contaTesto).observe(document.getElementById('risultato'), {
+    attributes: true, attributeFilter: ['style']
+  });
+  window.addEventListener('pageshow', () => { aggiornaCategoria(); contaTesto(); });
+})();
+</script>
 </body>
 </html>

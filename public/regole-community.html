@@ -1,690 +1,67 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Regole Community | Giochi Società</title>
-
-<style>
-    * {
-        box-sizing: border-box;
-    }
-
-    :root {
-        --verde: #178861;
-        --verde-scuro: #106d4d;
-        --verde-hover: #147954;
-        --verde-chiaro: #eaf7f1;
-        --verde-soft: #f3faf7;
-
-        --testo: #17222b;
-        --testo-2: #55636e;
-        --testo-3: #8b97a1;
-
-        --sfondo: #eef2f5;
-        --superficie: #ffffff;
-        --superficie-2: #f8fafb;
-
-        --bordo: #e1e7eb;
-        --bordo-soft: #edf1f4;
-
-        --ombra-leggera:
-            0 2px 8px rgba(20, 31, 40, 0.05);
-
-        --ombra-media:
-            0 12px 35px rgba(20, 31, 40, 0.08);
-    }
-
-    html,
-    body {
-        width: 100%;
-        min-height: 100%;
-        margin: 0;
-        padding: 0;
-
-        background:
-            linear-gradient(
-                180deg,
-                #f5f7f9 0%,
-                #eef2f5 100%
-            );
-
-        color: var(--testo);
-
-        font-family:
-            Inter,
-            system-ui,
-            -apple-system,
-            BlinkMacSystemFont,
-            "Segoe UI",
-            Arial,
-            Helvetica,
-            sans-serif;
-
-        line-height: 1.65;
-    }
-
-    body {
-        min-height: 100vh;
-    }
-
-    a {
-        color: inherit;
-    }
-
-    /* =========================================================
-       CONTENITORE
-       ========================================================= */
-
-    .pagina-community {
-        width: 100%;
-        min-height: 100vh;
-
-        padding:
-            38px 22px 70px;
-    }
-
-    .contenitore {
-        width: min(100%, 980px);
-
-        margin: 0 auto;
-    }
-
-    /* =========================================================
-       HEADER
-       ========================================================= */
-
-    .intestazione {
-        position: relative;
-
-        padding:
-            30px 32px 29px;
-
-        margin-bottom: 22px;
-
-        border: 1px solid var(--bordo);
-
-        border-radius: 22px;
-
-        background:
-            linear-gradient(
-                135deg,
-                #ffffff 0%,
-                #f9fbfc 100%
-            );
-
-        box-shadow: var(--ombra-media);
-
-        overflow: hidden;
-    }
-
-    .intestazione::before {
-        content: "";
-
-        position: absolute;
-
-        left: 0;
-        top: 0;
-
-        width: 100%;
-        height: 4px;
-
-        background:
-            linear-gradient(
-                90deg,
-                var(--verde),
-                #2a9f78
-            );
-    }
-
-    .intestazione-etichetta {
-        margin-bottom: 8px;
-
-        color: var(--verde);
-
-        font-size: 11px;
-        font-weight: 800;
-
-        letter-spacing: 1.25px;
-
-        text-transform: uppercase;
-    }
-
-    .intestazione h1 {
-        margin: 0;
-
-        color: var(--testo);
-
-        font-size: clamp(28px, 4vw, 36px);
-
-        line-height: 1.15;
-
-        font-weight: 850;
-
-        letter-spacing: -0.8px;
-    }
-
-    .intestazione p {
-        margin: 10px 0 0;
-
-        color: var(--testo-3);
-
-        font-size: 13px;
-    }
-
-    .intestazione-sottotitolo {
-        max-width: 700px;
-
-        margin-top: 12px;
-
-        color: var(--testo-2);
-
-        font-size: 14px;
-
-        line-height: 1.6;
-    }
-
-    /* =========================================================
-       INDICE
-       ========================================================= */
-
-    .indice {
-        margin-bottom: 22px;
-
-        padding: 24px 26px;
-
-        border: 1px solid var(--bordo);
-
-        border-radius: 18px;
-
-        background: rgba(255, 255, 255, 0.94);
-
-        box-shadow: var(--ombra-leggera);
-    }
-
-    .indice-header {
-        display: flex;
-        align-items: center;
-        gap: 11px;
-
-        margin-bottom: 16px;
-    }
-
-    .indice-icona {
-        width: 36px;
-        height: 36px;
-        min-width: 36px;
-
-        display: flex;
-        align-items: center;
-        justify-content: center;
-
-        border-radius: 10px;
-
-        background: var(--verde-chiaro);
-        color: var(--verde);
-
-        font-size: 17px;
-    }
-
-    .indice h2 {
-        margin: 0;
-
-        color: var(--testo);
-
-        font-size: 17px;
-        font-weight: 800;
-    }
-
-    .indice ol {
-        margin: 0;
-        padding-left: 21px;
-
-        columns: 2;
-        column-gap: 42px;
-    }
-
-    .indice li {
-        break-inside: avoid;
-
-        margin-bottom: 8px;
-
-        padding-left: 2px;
-
-        color: var(--testo-2);
-
-        font-size: 13px;
-    }
-
-    .indice a {
-        color: var(--testo-2);
-
-        text-decoration: none;
-
-        transition:
-            color 0.18s ease;
-    }
-
-    .indice a:hover {
-        color: var(--verde);
-    }
-
-    /* =========================================================
-       CONTENUTO
-       ========================================================= */
-
-    .contenuto {
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-    }
-
-    section {
-        scroll-margin-top: 20px;
-
-        padding: 27px 29px;
-
-        border: 1px solid var(--bordo);
-
-        border-radius: 18px;
-
-        background: rgba(255, 255, 255, 0.96);
-
-        box-shadow: var(--ombra-leggera);
-    }
-
-    .titolo-sezione {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-
-        margin-bottom: 15px;
-    }
-
-    .titolo-sezione-numero {
-        width: 34px;
-        height: 34px;
-        min-width: 34px;
-
-        display: flex;
-        align-items: center;
-        justify-content: center;
-
-        border-radius: 10px;
-
-        background: var(--verde-chiaro);
-        color: var(--verde);
-
-        font-size: 12px;
-        font-weight: 800;
-    }
-
-    section h2 {
-        margin: 0;
-
-        color: var(--testo);
-
-        font-size: 19px;
-        line-height: 1.3;
-
-        font-weight: 800;
-
-        letter-spacing: -0.25px;
-    }
-
-    section p {
-        margin:
-            0 0 13px;
-
-        color: var(--testo-2);
-
-        font-size: 14px;
-
-        line-height: 1.75;
-    }
-
-    section p:last-child {
-        margin-bottom: 0;
-    }
-
-    section ul,
-    section ol {
-        margin:
-            9px 0 0;
-
-        padding-left: 21px;
-    }
-
-    section li {
-        margin-bottom: 9px;
-
-        color: var(--testo-2);
-
-        font-size: 14px;
-
-        line-height: 1.7;
-    }
-
-    section li:last-child {
-        margin-bottom: 0;
-    }
-
-    strong {
-        color: var(--testo);
-    }
-
-    /* =========================================================
-       BOX EVIDENZA
-       ========================================================= */
-
-    .box-evidenza {
-        margin-top: 18px;
-
-        padding: 16px 18px;
-
-        border:
-            1px solid #ccebdd;
-
-        border-radius: 14px;
-
-        background:
-            linear-gradient(
-                135deg,
-                #f2fbf7 0%,
-                #ebf8f2 100%
-            );
-
-        color: #346d58;
-
-        font-size: 13px;
-
-        line-height: 1.65;
-    }
-
-    /* =========================================================
-       AZIONI FINALI
-       ========================================================= */
-
-    .azioni-finali {
-        display: flex;
-        justify-content: flex-start;
-
-        margin-top: 2px;
-    }
-
-    .link-home {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-
-        min-height: 44px;
-
-        padding: 0 18px;
-
-        border-radius: 11px;
-
-        background: var(--verde);
-
-        color: #ffffff;
-
-        text-decoration: none;
-
-        font-size: 13px;
-        font-weight: 750;
-
-        box-shadow:
-            0 5px 14px rgba(23, 136, 97, 0.17);
-
-        transition:
-            background 0.18s ease,
-            transform 0.18s ease,
-            box-shadow 0.18s ease;
-    }
-
-    .link-home:hover {
-        background: var(--verde-scuro);
-
-        transform: translateY(-1px);
-
-        box-shadow:
-            0 8px 18px rgba(23, 136, 97, 0.21);
-    }
-
-    .link-home:active {
-        transform: scale(0.98);
-    }
-
-    /* =========================================================
-       LINK CONTATTO
-       ========================================================= */
-
-    .link-contatti {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-
-        min-height: 44px;
-
-        padding: 0 18px;
-
-        margin-top: 3px;
-
-        border-radius: 11px;
-
-        background: var(--verde);
-
-        color: #ffffff;
-
-        text-decoration: none;
-
-        font-size: 13px;
-        font-weight: 750;
-
-        box-shadow:
-            0 5px 14px rgba(23, 136, 97, 0.17);
-
-        transition:
-            background 0.18s ease,
-            transform 0.18s ease,
-            box-shadow 0.18s ease;
-    }
-
-    .link-contatti:hover {
-        background: var(--verde-scuro);
-
-        transform: translateY(-1px);
-
-        box-shadow:
-            0 8px 18px rgba(23, 136, 97, 0.21);
-    }
-
-    .link-contatti:active {
-        transform: scale(0.98);
-    }
-
-    /* =========================================================
-       FOOTER
-       ========================================================= */
-
-    footer {
-        margin-top: 28px;
-
-        padding:
-            22px 10px 0;
-
-        border-top:
-            1px solid var(--bordo);
-
-        text-align: center;
-
-        color: var(--testo-3);
-
-        font-size: 11px;
-    }
-
-    /* =========================================================
-       TABLET
-       ========================================================= */
-
-    @media (max-width: 760px) {
-
-        .pagina-community {
-            padding:
-                22px 14px 45px;
-        }
-
-        .intestazione {
-            padding:
-                26px 22px 24px;
-
-            border-radius: 18px;
-        }
-
-        .indice {
-            padding:
-                21px 20px;
-        }
-
-        .indice ol {
-            columns: 1;
-        }
-
-        section {
-            padding:
-                23px 21px;
-        }
-    }
-
-    /* =========================================================
-       MOBILE
-       ========================================================= */
-
-    @media (max-width: 520px) {
-
-        .pagina-community {
-            padding:
-                12px 9px 30px;
-        }
-
-        .intestazione {
-            padding:
-                23px 18px 21px;
-
-            margin-bottom: 13px;
-
-            border-radius: 16px;
-        }
-
-        .intestazione h1 {
-            font-size: 25px;
-        }
-
-        .intestazione p {
-            font-size: 11px;
-        }
-
-        .intestazione-sottotitolo {
-            font-size: 12px;
-        }
-
-        .indice {
-            padding:
-                18px 17px;
-
-            margin-bottom: 13px;
-
-            border-radius: 15px;
-        }
-
-        .indice li {
-            font-size: 12px;
-            margin-bottom: 7px;
-        }
-
-        .contenuto {
-            gap: 11px;
-        }
-
-        section {
-            padding:
-                19px 17px;
-
-            border-radius: 15px;
-        }
-
-        .titolo-sezione {
-            gap: 9px;
-
-            margin-bottom: 12px;
-        }
-
-        .titolo-sezione-numero {
-            width: 30px;
-            height: 30px;
-            min-width: 30px;
-
-            border-radius: 9px;
-
-            font-size: 10px;
-        }
-
-        section h2 {
-            font-size: 17px;
-        }
-
-        section p,
-        section li {
-            font-size: 13px;
-        }
-
-        .box-evidenza {
-            padding:
-                14px 15px;
-
-            font-size: 12px;
-
-            border-radius: 12px;
-        }
-
-        .link-home,
-        .link-contatti {
-            width: 100%;
-        }
-
-        footer {
-            font-size: 10px;
-        }
-    }
-</style>
-<script defer src="/natale/inverno.js?v=1"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Regole Community | Giochi Società</title>
+  <link rel="stylesheet" href="guide/pagine.css?v=1">
+  <script defer src="guide/pagine.js?v=1"></script>
+  <script defer src="/natale/inverno.js?v=1"></script>
 </head>
-
-<body>
-
-<div class="pagina-community">
-    <div class="contenitore">
-
-        <header class="intestazione">
-            <div class="intestazione-etichetta">GIOCHI SOCIETÀ</div>
-            <h1>Regole Community</h1>
-            <p>Ultimo aggiornamento: agosto 2026</p>
-            <div class="intestazione-sottotitolo">Le linee guida per partecipare e comunicare in modo corretto, anche tramite microfono e videocamera.</div>
-        </header>
-
-        <nav class="indice">
-            <div class="indice-header">
-                <div class="indice-icona">☰</div>
-                <h2>Indice</h2>
-            </div>
-            <ol><li><a href="#benvenuto">Benvenuto nella community</a></li><li><a href="#partecipare">Come partecipare</a></li><li><a href="#comportamento">Comportamento nella community</a></li><li><a href="#audio-video">Voce e videocamera</a></li><li><a href="#condivisione">Condivisione e collaborazione</a></li><li><a href="#eventi">Eventi e iniziative</a></li><li><a href="#segnalazioni">Segnalazioni e moderazione</a></li><li><a href="#contatti">Contatti</a></li></ol>
-        </nav>
-
-        <main class="contenuto">
-            
-            <section id="benvenuto">
+<body data-tema="community" id="inizio">
+<a class="salta" href="#testo">Vai al contenuto</a>
+<header class="barra">
+  <div class="larghezza">
+    <a class="marchio" href="https://solfriniluca1.wixstudio.com/giochisocieta/" target="_top">
+      <img src="logo.png" width="86" height="64" alt="" decoding="async">
+      <span>Giochi Società</span>
+    </a>
+    <div class="comandi">
+      <button type="button" class="stampa" aria-label="Stampa questa pagina" title="Stampa questa pagina" hidden><svg class="icona" width="20" height="20" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M18 12h1"/><path d="M6 15h12v6H6z"/></svg><span>Stampa</span></button>
+      <a href="https://solfriniluca1.wixstudio.com/giochisocieta/contattaci" target="_top" class="contatta"><svg class="icona" width="20" height="20" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 8 12 14 2 8"/><rect x="2" y="5" width="20" height="15" rx="3"/></svg>Contattaci</a>
+    </div>
+  </div>
+</header>
+<div class="larghezza">
+  <header class="copertina">
+    <div class="presentazione">
+      <h1>Regole Community</h1>
+      <p>Le linee guida per partecipare e comunicare in modo corretto, anche tramite microfono e videocamera.</p>
+      <div class="data"><svg class="icona" width="20" height="20" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M7 3v4m10-4v4M3 10h18m-14 4h3m4 0h3m-10 3h3"/></svg>Ultimo aggiornamento: agosto 2026</div>
+    </div>
+    <img class="disegno" src="guide/community.svg" alt="" width="400" height="264" fetchpriority="high">
+  </header>
+  <div class="documento">
+    <aside class="strumenti" aria-label="Strumenti di lettura">
+      <div class="controlli">
+        <h2 class="titolo-indice"><svg class="icona" width="20" height="20" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h12M9 12h12M9 18h12M3 6h.5M3 12h.5M3 18h.5"/></svg>Indice</h2>
+        <form role="search" class="ricerca" hidden>
+          <svg class="icona" width="20" height="20" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+          <input type="search" placeholder="Cerca nella pagina" aria-label="Cerca nella pagina" maxlength="100" autocomplete="off" enterkeyhint="search">
+        </form>
+        <button type="button" class="apri-indice" aria-expanded="false" aria-controls="indice" hidden>Indice<svg class="icona" width="20" height="20" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      </div>
+      <p class="esito" role="status"></p>
+      <nav id="indice" aria-label="Indice della pagina">
+        <ol>
+          <li><a href="#benvenuto"><span class="numero" aria-hidden="true">01</span><span>Benvenuto nella community</span></a></li>
+          <li><a href="#partecipare"><span class="numero" aria-hidden="true">02</span><span>Come partecipare</span></a></li>
+          <li><a href="#comportamento"><span class="numero" aria-hidden="true">03</span><span>Comportamento nella community</span></a></li>
+          <li><a href="#audio-video"><span class="numero" aria-hidden="true">04</span><span>Voce e videocamera</span></a></li>
+          <li><a href="#condivisione"><span class="numero" aria-hidden="true">05</span><span>Condivisione e collaborazione</span></a></li>
+          <li><a href="#eventi"><span class="numero" aria-hidden="true">06</span><span>Eventi e iniziative</span></a></li>
+          <li><a href="#segnalazioni"><span class="numero" aria-hidden="true">07</span><span>Segnalazioni e moderazione</span></a></li>
+          <li><a href="#contatti"><span class="numero" aria-hidden="true">08</span><span>Contatti</span></a></li>
+        </ol>
+      </nav>
+    </aside>
+    <main id="testo" tabindex="-1">
+      <div class="nessuna" hidden>
+        <h2>Nessun risultato</h2>
+        <p>Prova con un’altra parola o torna al testo completo.</p>
+        <button type="button">Mostra tutte le sezioni</button>
+      </div>
+      <section id="benvenuto" tabindex="-1">
                 <div class="titolo-sezione">
                     <div class="titolo-sezione-numero">01</div>
                     <h2>Benvenuto nella community</h2>
@@ -692,7 +69,7 @@
                 <p>La community di Giochi Società è dedicata a persone che giocano, comunicano e condividono la propria esperienza sulla piattaforma. Le regole si applicano a post, commenti, profili, chat, messaggi privati, lobby, partite e comunicazioni vocali o video.</p><div class="box-evidenza">🎮 Le stesse regole di rispetto valgono sia per ciò che scrivi sia per ciò che dici o mostri tramite microfono e videocamera.</div>
             </section>
 
-            <section id="partecipare">
+            <section id="partecipare" tabindex="-1">
                 <div class="titolo-sezione">
                     <div class="titolo-sezione-numero">02</div>
                     <h2>Come partecipare</h2>
@@ -700,7 +77,7 @@
                 <p>Partecipa in modo corretto, pertinente e rispettoso. Utilizza le funzioni sociali e multiplayer per giocare, confrontarti e collaborare senza compromettere l'esperienza degli altri.</p><ul><li>usa un nickname e un avatar conformi alle regole;</li><li>non impersonare altre persone o membri dello staff;</li><li>non pubblicare spam, truffe, link ingannevoli o contenuti destinati a disturbare la community;</li><li>non condividere dati personali di altre persone senza averne il diritto.</li></ul>
             </section>
 
-            <section id="comportamento">
+            <section id="comportamento" tabindex="-1">
                 <div class="titolo-sezione">
                     <div class="titolo-sezione-numero">03</div>
                     <h2>Comportamento nella community</h2>
@@ -708,7 +85,7 @@
                 <p>Non sono consentiti comportamenti che rendano la piattaforma ostile, pericolosa o abusiva.</p><ul><li>molestie, minacce, intimidazioni, stalking o persecuzione;</li><li>insulti gravi, discriminazioni o attacchi rivolti a persone o gruppi sulla base di caratteristiche protette dalla legge;</li><li>incitamento alla violenza, minacce credibili o glorificazione di comportamenti pericolosi;</li><li>contenuti sessuali espliciti, nudità intenzionale o atti sessuali mostrati tramite webcam;</li><li>adescamento, sessualizzazione di minori o richieste di immagini, video o conversazioni sessuali a minori;</li><li>diffusione non autorizzata di dati personali, immagini, registrazioni o conversazioni private;</li><li>cheating, exploit, manipolazione delle partite o comportamenti intenzionalmente antisportivi.</li></ul>
             </section>
 
-            <section id="audio-video">
+            <section id="audio-video" tabindex="-1">
                 <div class="titolo-sezione">
                     <div class="titolo-sezione-numero">04</div>
                     <h2>Regole per voce e videocamera</h2>
@@ -716,7 +93,7 @@
                 <p>Quando utilizzi microfono o videocamera stai comunicando direttamente con altri utenti. Devi quindi rispettare la loro privacy e mantenere un comportamento appropriato.</p><ul><li>non urlare intenzionalmente, riprodurre suoni assordanti o usare il microfono per disturbare gli altri;</li><li>non mostrare nudità, atti sessuali, violenza reale o altro materiale illecito o gravemente inappropriato;</li><li>non inquadrare deliberatamente persone estranee alla partita senza rispettarne la volontà e i diritti;</li><li>non utilizzare filtri, immagini o audio per impersonare fraudolentemente un'altra persona;</li><li>non registrare o diffondere conversazioni, immagini o voce di altri utenti in violazione della normativa applicabile;</li><li>se non vuoi essere visto o ascoltato, disattiva videocamera o microfono e verifica i permessi del browser.</li></ul><div class="box-evidenza">📷 Prima di attivare la videocamera controlla anche lo sfondo: documenti, fotografie, indirizzi, schermi e altre persone potrebbero diventare visibili agli altri giocatori.</div>
             </section>
 
-            <section id="condivisione">
+            <section id="condivisione" tabindex="-1">
                 <div class="titolo-sezione">
                     <div class="titolo-sezione-numero">05</div>
                     <h2>Condivisione e collaborazione</h2>
@@ -724,7 +101,7 @@
                 <p>Condividi solo contenuti che hai il diritto di utilizzare. Strategie, consigli e discussioni sono benvenuti quando non violano diritti di terzi, regole dei giochi, proprietà intellettuale o sicurezza della piattaforma.</p><p>Non utilizzare la community per distribuire malware, raccogliere credenziali, organizzare truffe o promuovere attività illecite.</p>
             </section>
 
-            <section id="eventi">
+            <section id="eventi" tabindex="-1">
                 <div class="titolo-sezione">
                     <div class="titolo-sezione-numero">06</div>
                     <h2>Eventi e iniziative</h2>
@@ -732,7 +109,7 @@
                 <p>Eventi, tornei e iniziative possono prevedere regole aggiuntive. I partecipanti devono rispettare sia le presenti Regole Community sia le condizioni specifiche dell'evento.</p><p>Eventuali iniziative che prevedano registrazioni, streaming o pubblicazione di immagini e voce devono comunicarlo chiaramente ai partecipanti e rispettare le regole applicabili.</p>
             </section>
 
-            <section id="segnalazioni">
+            <section id="segnalazioni" tabindex="-1">
                 <div class="titolo-sezione">
                     <div class="titolo-sezione-numero">07</div>
                     <h2>Segnalazioni, moderazione e supporto</h2>
@@ -740,7 +117,7 @@
                 <p>Gli utenti sono invitati a segnalare comportamenti o contenuti che violano queste regole. Le segnalazioni devono essere effettuate in buona fede e non devono essere utilizzate per molestare o danneggiare altri utenti.</p><p>Lo staff può valutare le informazioni disponibili e adottare, in base alla gravità del caso, avvisi, rimozioni, limitazioni, sospensioni o ban. Le situazioni che comportano un rischio immediato per una persona devono essere gestite anche attraverso i canali di emergenza competenti, quando necessario.</p>
             </section>
 
-            <section id="contatti">
+            <section id="contatti" tabindex="-1">
                 <div class="titolo-sezione">
                     <div class="titolo-sezione-numero">08</div>
                     <h2>Contatti</h2>
@@ -750,11 +127,12 @@
                     <a href="https://solfriniluca1.wixstudio.com/giochisocieta" class="link-home">← Torna alla home</a>
                 </div>
             </section>
-        </main>
-
-        <footer>© 2026 Giochi Società — Tutti i diritti riservati</footer>
-    </div>
+    </main>
+  </div>
+  <footer>
+    <span>© 2026 Giochi Società — Tutti i diritti riservati</span>
+    <a href="#inizio">Torna su <svg class="icona" width="20" height="20" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </footer>
 </div>
-
 </body>
 </html>
